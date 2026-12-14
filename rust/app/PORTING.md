@@ -197,4 +197,4 @@ Image requests require an embedded live session, an enabled firmware setting and
 
 ## Remaining boundaries
 
-See [device integration](../DEVICE.md) for opt-in networking, native updates and supervised recovery. Device transport settings are explicit. The default launch keeps listeners on loopback. Swagger UI and generated-schema validation remain absent. The simulator can publish state earlier than the original. Socket backpressure uses bounded queues. Slow firmware can delay subsequent commands and MQTT reads.
+See [device integration](../DEVICE.md) for opt-in networking, native updates and supervised recovery. Linux profiles can import vendor settings. The default launch keeps listeners on loopback. Set `VALETUDO_OPENAPI=1` to validate writes and expose the filtered JSON contract. The simulator can publish state earlier than the original. Socket backpressure uses bounded queues. Slow firmware can delay subsequent commands and MQTT reads.

@@ -26,6 +26,7 @@ Linux can use the following device file with a configured vendor transport.
 
 | Variable | Behavior when enabled |
 | --- | --- |
+| `VALETUDO_OPENAPI=1` | Enables the generated Valetudo request schemas and returns the active model’s filtered API document at `/swagger/openapi.json`. The default follows the checkout without a generated schema. |
 | `VALETUDO_BIND_ADDRESS` | Binds an additional HTTP listener on a specific interface address, using the loopback service's port. Vendor callbacks stay on loopback. An embedded IPv4 listener uses multicast mDNS and SSDP when network advertising is enabled. Select a trusted LAN interface and configure authentication before binding. |
 | `VALETUDO_ALLOW_REMOTE_MQTT=1` | Allows the configured broker hostname or address. TLS uses normal trust roots or the supplied CA. Certificate exceptions remain limited to literal loopback IPs. |
 | `VALETUDO_NTP_MODE=network` | On an embedded profile with NTP enabled, resolves the configured server and applies replies to the scheduling clock. The default mode is off. |
@@ -52,6 +53,7 @@ To run extended comparisons, set `VALETUDO_ORIGINAL` to the JavaScript repositor
 
 ```sh
 sh rust/checks/references.sh "$VALETUDO_ORIGINAL"
+sh rust/checks/openapi.sh "$VALETUDO_ORIGINAL"
 VALETUDO_EXTENDED_DIFF=1 sh rust/checks/compare-upstream.sh "$VALETUDO_ORIGINAL"
 (cd rust/browser && VALETUDO_TEST_APP="$PWD/../app/target/dist/valetudo" node tests/simulator.mjs)
 ```
@@ -63,7 +65,7 @@ The rejection replay uses a common commit identifier in the temporary copy of th
 * Firmware import requires Linux device mode. Missing or malformed keys fail closed. No distribution image is included.
 * Production updates use an administrator-pinned Rust build. The original public Node release feed cannot safely select compatible native binaries. Boot failure rollback is manual.
 * Browser engines beyond Chrome, multiple network interfaces, external service interoperability and every firmware revision are outside the current comparison. Log views request a 256 KiB tail plus one byte and retry without a range when a short or rotated file cannot satisfy the suffix range.
-* The HTTP comparison uses the original checkout's fallback validation. Optional generated OpenAPI validation remains absent. Auth rejects malformed UTF-8. Timing, queue saturation, clock transitions and invalid inputs can still expose differences.
+* The HTTP comparison uses the original checkout's fallback validation. The separate generated-schema comparison covers all 63 request bodies. Auth rejects malformed UTF-8. Timing, queue saturation, clock transitions and invalid inputs can still expose differences.
 
 ## Software comparison results
 

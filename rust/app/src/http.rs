@@ -2,6 +2,7 @@ mod body;
 mod encoding;
 mod files;
 mod media;
+mod openapi;
 mod quota;
 mod routes;
 
@@ -392,6 +393,9 @@ async fn dispatch(server: &Shared, req: Request, input: Value, next: Next) -> Re
             .insert(header::WWW_AUTHENTICATE, HeaderValue::from_static("Basic"));
         return response;
     }
+    if *openapi::ENABLED && method == "GET" && clean == "/swagger/openapi.json" {
+        return answer(200, openapi::document(server).await);
+    }
     if clean.eq_ignore_ascii_case("/_ssdp/valetudo.xml") && method == "GET" {
         return ssdp(server, req.headers()).await;
     }
@@ -406,6 +410,11 @@ async fn dispatch(server: &Shared, req: Request, input: Value, next: Next) -> Re
                     return options(route.methods);
                 }
                 if route.methods.split(", ").any(|m| m == method) {
+                    if *openapi::ENABLED
+                        && let Some(error) = openapi::validate(method, &route.path, &input)
+                    {
+                        return answer(400, error);
+                    }
                     return request(server, method, &route.path, input, req.headers()).await;
                 }
             }
