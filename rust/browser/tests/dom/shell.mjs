@@ -91,6 +91,17 @@ const server=createServer(async(req,res)=>{
         return res.end();
     }
     if(path===attrs)await sleep(300);
+    if(scenario==="log-range"&&path===log){
+        const bytes=Buffer.from(data[log]);
+        if(count(log)===3){
+            assert.equal(req.headers.range,undefined);
+        }else{
+            assert.equal(req.headers.range,"bytes=-262145");
+            if(bytes.length<262145){res.writeHead(416);return res.end()}
+            res.writeHead(206,{"Content-Type":"text/plain"});
+            return res.end(bytes.subarray(-262145));
+        }
+    }
     if(scenario==="log-window"&&path===log&&count(log)>1){
         await new Promise(resolve=>{releaseLog=resolve});
         releaseLog=undefined;
@@ -234,7 +245,19 @@ async function shellTest(){
 }
 try{
     await mount(base,"dark");
-    if(scenario==="log-window"){
+    if(scenario==="log-range"){
+        const view=()=>find("#log")?.textContent??"";
+        await waitFor(()=>find("#welcome")?.open);
+        await act("hide");
+        data[log]="🧹".repeat(80000)+"\n[2026-12-12T10:11:01.123Z] [INFO] end of log";
+        await route("/valetudo/log");
+        await waitFor(()=>view().includes("end of log"));
+        assert.ok(!view().includes("🧹"));
+        data[log]="[2026-12-12T10:11:02.123Z] [INFO] rotated";
+        await act("refresh-log");
+        await waitFor(()=>view().includes("rotated"));
+        assert.equal(count(log),3);
+    }else if(scenario==="log-window"){
         const view=()=>find("#log")?.textContent??"";
         const open=()=>route("/valetudo/log");
         const line=text=>"[2026-12-12T10:11:01.123Z] [INFO] "+text;

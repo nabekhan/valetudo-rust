@@ -91,13 +91,31 @@ async fn request(path: &str, request: Request<'_>) -> Reply {
             .map_err(failure)?;
         init.set_body(&data.to_string().into());
     }
-    init.set_headers(&headers);
-    let res: Response =
+    let log = method == "GET" && path == Stream::Log.path();
+    // One extra byte lets limit_log discard the first incomplete line.
+    if log {
+        headers
+            .set("Range", &format!("bytes=-{}", crate::shell::LOG_BYTES + 1))
+            .map_err(failure)?;
+    }
+    let fetch = || {
+        init.set_headers(&headers);
         JsFuture::from(window().fetch_with_str_and_init(&format!("./api/v2{path}"), &init))
+    };
+    let mut res: Response = fetch()
+        .await
+        .map_err(failure)?
+        .dyn_into()
+        .map_err(failure)?;
+    // Express returns 416 for an empty log or a suffix longer than the file.
+    if log && res.status() == 416 {
+        headers.delete("Range").map_err(failure)?;
+        res = fetch()
             .await
             .map_err(failure)?
             .dyn_into()
             .map_err(failure)?;
+    }
     if !res.ok() {
         if method == "PUT"
             && path != WIFI
