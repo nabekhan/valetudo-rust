@@ -1,5 +1,6 @@
 """Compare live capability responses with the original JS base classes."""
 import gzip
+from hashlib import sha256
 import http.client
 import json
 import os
@@ -59,6 +60,8 @@ async function run() {
     const first = await publish(payload);
     await assert.rejects(publish(Buffer.from("eAAA")));
     assert.strictEqual(robot.state.map, first);
+    await assert.rejects(publish(payload.subarray(0, Math.floor(payload.length / 2))));
+    assert.strictEqual(robot.state.map, first);
     const second = await publish(payload);
     assert.notEqual(first.metaData.nonce, second.metaData.nonce);
     assert.equal(lookups, family === "Roborock" ? 1 : 0);
@@ -67,6 +70,16 @@ async function run() {
 }
 run().catch(e=>{console.error(e); process.exitCode=1;});
 """
+
+
+def snapshot_digest(snapshot):
+    # JSON.stringify emits integral numbers without a decimal part. Normalize
+    # only those floats, leaving booleans, strings and nonintegers distinct.
+    def number(raw):
+        value = float(raw)
+        return int(value) if value.is_integer() else value
+    normalized = json.loads(json.dumps(snapshot), parse_float=number)
+    return sha256(json.dumps(normalized, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def compare(model, sample, peer, settings):
@@ -114,14 +127,20 @@ def compare(model, sample, peer, settings):
         ).stdout)
         first = upload_map(payload, lookup=roborock)
         assert json.loads(upload_map(b"eAAA")) == json.loads(first)
+        truncated = payload[:len(payload)//2]
+        assert json.loads(upload_map(truncated)) == json.loads(first)
         data = upload_map(payload)
         assert len(reference) == 2
         nonces = set()
+        trace = {"original": [], "rust": []}
         for actual_map, original_map in zip([json.loads(first), json.loads(data)], reference):
             for m in (actual_map, original_map):
                 nonce = uuid.UUID(m["metaData"].pop("nonce"))
                 assert nonce.version == 4
                 nonces.add(nonce)
+            for side, snapshot in (("original",original_map),("rust",actual_map)):
+                trace[side].append(snapshot_digest(snapshot))
+            assert trace["original"][-1] == trace["rust"][-1]
             for key in set(actual_map) | set(original_map):
                 assert actual_map[key] == original_map[key], (model, key)
         assert len(nonces) == 4
@@ -136,6 +155,10 @@ def compare(model, sample, peer, settings):
             actual = json.loads(call(port, "/api/v2/robot/capabilities/" + cap))
             assert actual == value, (model, cap, actual, value)
         print(f"Passed {model} upload, failure recovery, rooms and restrictions for {len(expected[0])} rooms")
+
+        return {"sample":sample,"bytes":len(payload),"truncatedBytes":len(truncated),
+                "commands":["upload","malformed","half-frame","upload","rooms","restrictions"],
+                "rooms":len(expected[0]),"snapshots":trace}
 
 
 if __name__ == "__main__":

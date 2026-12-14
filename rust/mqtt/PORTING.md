@@ -55,3 +55,10 @@ python3 -B rust/checks/mqtt_lifecycle.py --original
 ```
 
 The local MQTT suite passed 26 tests, including broker permission checks and a Home Assistant vacuum command over TLS with localhost DNS and SNI.
+
+A broker can close immediately after sending a command. On poll failure
+rumqttc may still hold decoded publications. Drain them once under the
+ready session's grants before reconnecting. Discard commands awaiting
+authorization on disconnect. The paired replay in checks/traces.py covers
+a partial grant, retained command, final command before EOF, session
+resumption, new grant and explicit disable.

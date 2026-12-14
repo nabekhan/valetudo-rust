@@ -33,7 +33,9 @@ def string(data, pos):
 
 
 class Broker:
-    def __init__(self, listener, prefix):
+    def __init__(self, listener, prefix, denied=()):
+        self.denied = set(denied)
+        self.removed = set()
         self.peer, address = listener.accept()
         assert address[0] == "127.0.0.1"
         self.peer.settimeout(8)
@@ -71,13 +73,14 @@ class Broker:
                 assert topic.startswith(self.prefix) and topic not in self.filters
                 self.filters.add(topic)
                 assert data[pos] == 1
-                grants.append(1)
+                grants.append(128 if topic in self.denied else 1)
                 pos += 1
             self.peer.sendall(bytes([0x90, 2+len(grants)]) + data[:2] + grants)
         elif control == 0xa2:
             pos = 2
             while pos < len(data):
                 topic, pos = string(data, pos)
+                self.removed.add(topic)
                 self.filters.remove(topic)
             self.peer.sendall(b"\xb0\x02" + data[:2])
         elif control >> 4 == 3:

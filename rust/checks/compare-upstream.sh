@@ -10,7 +10,7 @@ unset VALETUDO_PROCESS_LIMITS VALETUDO_TRANSPORT_PATH VALETUDO_SERVICE_FIXTURE V
       VALETUDO_ALLOW_REMOTE_MQTT VALETUDO_BIND_ADDRESS VALETUDO_RUST_UPDATE VALETUDO_EMBED_UI
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/rust/app/target}"
 cargo build --locked --manifest-path rust/app/Cargo.toml
-stage=$(mktemp -d)
+stage=$(mktemp -d "${TMPDIR:-/tmp}/upstream.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 python3 -B rust/checks/parity.py matrix --original "$original" --state "$stage/parity.json"
 mkdir -p "$stage/rust/checks" "$stage/rust/app/target/debug"

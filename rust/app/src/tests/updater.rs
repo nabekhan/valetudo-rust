@@ -117,10 +117,25 @@ async fn update_http_stages_verified_bytes_and_recovers_after_apply() {
         serde_json::from_str(&request(addr, "GET", EVENTS, &[], 200).await).unwrap();
     assert_eq!(events[0]["__class"], "ValetudoUpdatedValetudoEvent");
     assert_eq!(events[0]["newVersion"], "next");
-    assert_eq!(
-        &events.as_array().unwrap()[1..],
-        original_events.as_array().unwrap()
-    );
+    // Phoenix rehydrates into the live store (ValetudoEventStore.js).
+    // Fixed IDs keep their insertion positions. The two random startup
+    // IDs are distinct from the restored ones, so both pairs survive.
+    let saved = original_events.as_array().unwrap();
+    assert_eq!(saved.len(), 4);
+    assert_eq!(events.as_array().unwrap().len(), 7);
+    for (index, previous) in [(1, 0), (2, 3), (4, 1), (5, 2)] {
+        assert_eq!(events[index], saved[previous]);
+    }
+    for (index, previous) in [(3, 0), (6, 3)] {
+        let mut fresh = events[index].clone();
+        assert_ne!(fresh["id"], saved[previous]["id"]);
+        uuid::Uuid::parse_str(fresh["id"].as_str().unwrap()).unwrap();
+        assert!(fresh["timestamp"].is_string());
+        for field in ["id", "timestamp"] {
+            fresh[field] = saved[previous][field].clone();
+        }
+        assert_eq!(fresh, saved[previous]);
+    }
     assert!(!root.path().join("valetudo_phnx_map.json").exists());
     assert!(!root.path().join("valetudo_phnx_events.json").exists());
     app.close().await;

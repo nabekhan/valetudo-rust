@@ -102,7 +102,8 @@ impl Services {
             return;
         }
         if let Some(snapshot) = events {
-            self.events = crate::events::EventStore::default();
+            // Startup may already have raised events. Rehydrate into the same
+            // store so those survive and repeated IDs retain their position.
             self.rehydrate_events(snapshot);
         }
         if let Some(event) = cycle.event() {

@@ -22,6 +22,21 @@ const listen = http.Server.prototype.listen;
 http.Server.prototype.listen = function (port, callback) {
   return listen.call(this, port, "127.0.0.1", callback);
 };
+// Express sendFile treats a hidden worktree ancestor as part of the URL
+// when called with an absolute path. Keep its dotfile policy intact and
+// scope these two known generated fixture paths to their own directories.
+const express = require("express");
+const sendFile = express.response.sendFile;
+const fixtures = new Set([
+  process.env.VALETUDO_LOG_PATH,
+  path.resolve(__dirname,"../../backend/lib/webserver/middlewares/res/egg_term.html")
+]);
+express.response.sendFile = function (file, ...args) {
+  if (fixtures.has(file) && !args.length && path.dirname(file).split(path.sep).some(p=>p.startsWith("."))) {
+    return sendFile.call(this, path.basename(file), {root:path.dirname(file)});
+  }
+  return sendFile.call(this,file,...args);
+};
 // Supply the same deterministic input to the simulator's random Wi-Fi readings.
 Math.random = () => 0.5;
 if (process.argv.includes("--media")) {

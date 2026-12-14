@@ -234,6 +234,17 @@ impl Connection {
                         subscribing = None;
                         unsubscribing.clear();
                         deadline = None;
+                        // rumqttc reads several frames per poll. If the batch ends
+                        // at EOF, valid publications can still be in the event
+                        // queue even though poll returned an error.
+                        while let Some(event) = event_loop.state.events.pop_front() {
+                            if let Event::Incoming(Incoming::Publish(msg)) = event {
+                                if tx.send(Notice::Message(msg)).await.is_err() {
+                                    return;
+                                }
+                                notify.notify_one();
+                            }
+                        }
                         // A resumed broker may have commands for us. Its last
                         // retained state will be rebuilt from the current robot,
                         // so do not replay the old queue (especially stale ready).

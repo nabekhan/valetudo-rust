@@ -164,3 +164,21 @@ native package and verifies the configuration and directory after rejection.
 The replay covers representative behavior per capability, including cold
 map failures and successful edits after map loading. It does not exhaust
 all settings, sequences, transport faults or hardware combinations.
+
+## Protocol and recovery traces
+
+With the original checkout and local build tools configured as above, run
+
+```sh
+python3 -B rust/checks/traces.py --output rust/app/target/traces.json
+python3 -B rust/checks/parity.py observe --state rust/app/target/state.json --observations rust/app/target/traces.json
+```
+
+Use a fresh journal for each revision. Seven lifecycle/replay cases cover
+loopback MiIO retries, MQTT grants and disconnects, interrupted startup,
+clock changes and damaged maps from three vendors. The replay compares
+decoded maps and subsequent reads. The upstream parser rejects damaged
+input internally while the native upload handler acknowledges receipt.
+Both preserve the last valid map. The MQTT comparison checks command
+effects, counters, subscriptions and saved settings. Differences in
+simulator status publications remain open as described in mqtt/PORTING.md.

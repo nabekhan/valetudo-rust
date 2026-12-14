@@ -443,6 +443,107 @@ mod tests {
 
     #[test]
     #[cfg(feature = "simulator")]
+    fn interrupted_recovery_trace() {
+        use serde_json::json;
+        let mut trace = Vec::new();
+        for (bad_map, bad_events) in [(true, false), (false, true), (true, true), (false, false)] {
+            let dir = tempfile::tempdir().unwrap();
+            let path = dir.path().join("config.json");
+            let mut services = Services::new(&path).unwrap();
+            let root = Sandbox::new(&path).unwrap();
+            let mut sim = crate::Simulation::new();
+            let mut map = sim.robot.0.map_checkpoint();
+            map["position"] = json!([1230, 1240]);
+            if bad_map {
+                fs::write(root.path().join(MAP), b"{").unwrap();
+            } else {
+                root.save(MAP, &map).unwrap();
+            }
+            if bad_events {
+                fs::write(root.path().join(EVENTS), b"[").unwrap();
+            } else {
+                let saved = [
+                    ("DustBinFullValetudoEvent", "later"),
+                    ("PendingMapChangeValetudoEvent", "pending_map_change"),
+                    ("DustBinFullValetudoEvent", "earlier"),
+                ]
+                .map(|(class, id)| {
+                    json!({
+                        "__class": class, "id": id,
+                        "timestamp": "2026-01-01T00:00:00.000Z",
+                        "processed": id != "later"
+                    })
+                });
+                root.save(EVENTS, &json!(saved)).unwrap();
+            }
+            let payload = Cycle::default()
+                .prepare(
+                    Rebirth::Memory {
+                        description: "fixture".into(),
+                    },
+                    100,
+                )
+                .unwrap();
+            let cycle = Cycle::resume(&payload).unwrap();
+            let warnings = root.restore(&cycle, Fixture::default(), &mut services, |data| {
+                sim.robot.0.restore_map(data)
+            });
+            assert_eq!(
+                warnings.len(),
+                usize::from(bad_map) + usize::from(bad_events)
+            );
+            let snapshot = |svc: &Services| {
+                svc.event_snapshot()
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|e| {
+                        let id = e["id"]
+                            .as_str()
+                            .filter(|id| matches!(*id, "later" | "earlier" | "pending_map_change"));
+                        json!([e["__class"], e["processed"], e["generation"], id])
+                    })
+                    .collect::<Vec<_>>()
+            };
+            let restored = snapshot(&services);
+            assert_eq!(restored.len(), if bad_events { 5 } else { 7 });
+            assert_eq!(restored[0][0], "ValetudoRuntimeErrorValetudoEvent");
+            assert_eq!(restored.last().unwrap()[0], "DustBinFullValetudoEvent");
+            if !bad_events {
+                services.mark_processed("later");
+                services.mark_processed("later");
+                assert_eq!(restored[1][3], "later");
+                assert_eq!(snapshot(&services)[1][1], true);
+                assert_eq!(restored[2][3], "earlier");
+                assert_eq!(restored[4][3], "pending_map_change");
+                assert_eq!(restored[4][1], true);
+            }
+            assert!(root.consume(MAP).unwrap().is_none());
+            assert!(root.consume(EVENTS).unwrap().is_none());
+            let position = sim.robot.0.map_checkpoint()["position"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|n| n.as_f64().unwrap() as i64)
+                .collect::<Vec<_>>();
+            assert_eq!(
+                position,
+                if bad_map {
+                    vec![1050, 1050]
+                } else {
+                    vec![1230, 1240]
+                }
+            );
+            trace.push(json!({"badMap":bad_map,"badEvents":bad_events,"restored":restored,
+                "after":snapshot(&services),"position":position,"consumed":!root.path().join(MAP).exists()&&!root.path().join(EVENTS).exists()}));
+        }
+        if std::env::var_os("VALETUDO_TRACE_OUTPUT").is_some() {
+            println!("RECOVERY {}", json!(trace));
+        }
+    }
+
+    #[test]
+    #[cfg(feature = "simulator")]
     fn recovery_files_are_independent_and_consumed_on_error() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("config.json");

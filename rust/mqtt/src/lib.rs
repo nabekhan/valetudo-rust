@@ -240,7 +240,14 @@ impl Controller {
                     }
                     session.maps = None;
                     session.prepared.clear();
+                    // Only a ready session may dispatch its final batch. Never
+                    // authorize pending commands against the next session's grants.
+                    let ready = self.state == Phase::Ready;
                     self.state = Phase::Lost;
+                    if ready {
+                        return session.commands(robot, events, stats);
+                    }
+                    session.pending.clear();
                 }
                 Notice::Rejected => self.state = session.alert(stats),
                 Notice::Reconnecting => stats.reconnects += 1,

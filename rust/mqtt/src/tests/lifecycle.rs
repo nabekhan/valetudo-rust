@@ -549,3 +549,47 @@ async fn shutdown_announces_init_while_large_map_awaits_ack() {
     .await
     .unwrap();
 }
+
+#[tokio::test]
+async fn final_publish_before_eof_is_dispatched_once_under_the_old_grants() {
+    let (mut controller, actions) = run_broker(|listener| async move {
+        let mut peer = Peer::accept(&listener, 0, false).await;
+        let topics = peer.subscribe(0x80).await;
+        loop {
+            let Packet::Publish(p) = peer.next().await else {
+                panic!("expected announcement");
+            };
+            peer.ack(&p).await;
+            if p.topic == "lab/unit/$state" && p.payload.as_ref() == b"ready" {
+                break;
+            }
+        }
+        let basic = "lab/unit/BasicControlCapability/operation/set";
+        let hass = "lab/unit/hass/unit_vacuum/command";
+        let allowed = if topics[0] == basic { hass } else { basic };
+        let mut bytes = BytesMut::new();
+        for (topic, action, retain) in [
+            (topics[0].as_str(), "STOP", false),
+            (allowed, "STOP", true),
+            (allowed, "START", false),
+        ] {
+            let mut msg = Publish::new(topic, QoS::AtMostOnce, action);
+            msg.retain = retain;
+            msg.write(&mut bytes).unwrap();
+        }
+        peer.send(&bytes).await;
+        peer.stream.shutdown().await.unwrap();
+        // The controller must process this batch before any reconnection.
+        let mut buf = Vec::new();
+        peer.stream.read_to_end(&mut buf).await.unwrap();
+        sleep(Duration::from_millis(75)).await;
+    })
+    .await;
+    assert_eq!(controller.status()["state"], "lost");
+    assert_eq!(
+        controller.status()["stats"]["messages"]["count"]["received"],
+        3
+    );
+    assert_eq!(actions, vec![json!({"action":"start"})]);
+    controller.shutdown().await;
+}

@@ -750,6 +750,7 @@ fn original_scheduler_clock_and_action_traces() {
     assert_eq!(reference[8].as_array().unwrap().len(), 59);
     let (_dir, mut svc) = new_services();
     svc.config.settings["timers"] = timers;
+    let mut trace = Vec::new();
     for (step, expected) in steps.iter().zip(reference) {
         svc.config.settings["embedded"] = step["embedded"].clone();
         svc.build_ms = step["build"].as_i64();
@@ -768,6 +769,10 @@ fn original_scheduler_clock_and_action_traces() {
             })
             .collect();
         assert_eq!(json!(actual), expected, "{step}");
+        trace.push(actual);
+    }
+    if std::env::var_os("VALETUDO_TRACE_OUTPUT").is_some() {
+        println!("CLOCK {}", json!(trace));
     }
 }
 

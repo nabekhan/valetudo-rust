@@ -1,14 +1,14 @@
 """Independent discovery from the original checkout, never from Rust tables."""
-from collections import Counter, defaultdict
-from hashlib import sha256
-from pathlib import Path
 import json
 import os
 import re
-import shutil
 import shlex
+import shutil
 import subprocess
 import tempfile
+from collections import Counter, defaultdict
+from hashlib import sha256
+from pathlib import Path
 
 CHECKS = Path(__file__).resolve().parent
 ROOT = CHECKS.parents[1]
@@ -34,8 +34,8 @@ def profiles(original):
         tool.parent.mkdir(parents=True)
         (tool.parent.parent/'src').mkdir()
         shutil.copyfile(ROOT/'rust/robot/tools/profiles.cjs', tool)
-        env = dict(PATH=os.environ['PATH'], TMPDIR=tmp, HOME=tmp,
-                   VALETUDO_LOG_PATH=str(stage/'log'), VALETUDO_CONFIG_PATH=str(stage/'config'))
+        env = {'PATH': os.environ['PATH'], 'TMPDIR': tmp, 'HOME': tmp,
+                   'VALETUDO_LOG_PATH': str(stage/'log'), 'VALETUDO_CONFIG_PATH': str(stage/'config')}
         subprocess.run(['node', tool], cwd=stage, check=True, env=env, stdout=subprocess.PIPE, timeout=60)
         return json.loads((stage/'rust/robot/src/profiles.json').read_text())
 
@@ -127,10 +127,10 @@ def discover(original):
             command += 'matrix'
         else:
             command += 'inspect --case ' + shlex.quote(cid)
-        cases[cid] = dict(reference=ref, fixture=fixture, command=command)
+        cases[cid] = {'reference': ref, 'fixture': fixture, 'command': command}
 
     exports = 'backend/lib/core/capabilities/index.js'
-    names = re.findall(r'^\s*(\w+): require\(', (original/exports).read_text(), re.M)
+    names = re.findall(r'^\s*(\w+): require\(', (original/exports).read_text(), re.MULTILINE)
     for name in names:
         add('export/'+name, anchor(original, exports, name+':'), name)
     models = {Path(f).stem: f for f in files if f.startswith('backend/lib/robots/') and f.endswith('ValetudoRobot.js')}
@@ -152,6 +152,18 @@ def discover(original):
     sites.sort(key=lambda site: not site['file'].endswith('/WebServer.js'))
     for route, site in endpoints(original, sites):
         add('endpoint/'+route, f"{site['file']}:{site['line']}", route)
+    # Sequence outcomes have their own IDs. Matching a resulting map or
+    # recovered store alone cannot certify individual event callbacks.
+    for name, path, token in [
+        ('clock', 'scheduler/Scheduler.js', 'evaluateTimers() {'),
+        ('recovery', 'PhoenixManager.js', 'restoreState() {'),
+        ('miio', 'miio/RetryWrapper.js', 'sendMessageHelper(msg, options) {'),
+        ('mqtt', 'mqtt/MqttController.js', 'async handleUncleanDisconnect() {'),
+        *[(model+'ValetudoRobot', f'robots/{vendor.lower()}/{vendor}ValetudoRobot.js',
+           'async parseMap(data) {') for vendor, model in
+          [('Roborock', 'RoborockS7'), ('Dreame', 'DreameD9'), ('Viomi', 'ViomiV8')]],
+    ]:
+        add('lifecycle/replay/'+name, anchor(original, 'backend/lib/'+path, token), name)
     occurrences = Counter()
     for site in sites:
         kind = site['kind']
