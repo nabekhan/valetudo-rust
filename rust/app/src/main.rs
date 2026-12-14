@@ -203,7 +203,6 @@ impl Application {
         let mut warnings = vec![];
         if sandbox.rejected_index {
             services.stop_updater();
-            warnings.push("Native update index rejected. Installation disabled.");
         }
         let block_external = services.config()["webserver"]["blockExternalAccess"] == true;
         let (backend, session, uploads, services) = if let Some(selection) = selection {
@@ -267,6 +266,9 @@ impl Application {
                 )
             }
         };
+        if sandbox.rejected_index {
+            warnings.push("Native update index rejected. Installation disabled.");
+        }
         let (closing, closed) = watch::channel(());
         let server = Arc::new(Server {
             closed,

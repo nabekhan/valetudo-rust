@@ -38,9 +38,16 @@ with tempfile.TemporaryDirectory() as tmp, socket.socket() as broker, \
     settings['ntpClient'].update(server=address, port=ntp.getsockname()[1])
     settings['networkAdvertisement']['enabled'] = False
     config.write_text(json.dumps(settings))
+    # Only the correct variant is eligible. Wrong suffixes must disable updates.
+    index = root/'valetudo-release.json'
+    feed = json.loads(Path('/build/dist/valetudo-release.json').read_text())
+    key = 'valetudo-' + variant
+    feed['sha256sums'] = {key: feed['sha256sums'][key]}
+    index.write_text(json.dumps(feed))
+    index.chmod(0o600)
     env = dict(PATH=os.defpath, TMPDIR=tmp, HOME=tmp, PORT='0', VALETUDO_DEVICE_PATH=str(device),
                VALETUDO_CONFIG_PATH=str(config), VALETUDO_TRANSPORT_PATH=str(transport),
-               VALETUDO_RUST_UPDATE='/build/dist/valetudo-release.json')
+               VALETUDO_RUST_UPDATE=str(index))
     emulator = 'qemu-aarch64' if variant == 'aarch64' else 'qemu-arm'
     with tempfile.TemporaryFile() as log:
         child = subprocess.Popen([emulator, '/build/dist/valetudo-'+variant], env=env, stderr=log, stdout=log)
@@ -65,6 +72,8 @@ with tempfile.TemporaryDirectory() as tmp, socket.socket() as broker, \
                 return result
 
             assert get('robot')['implementation'] == 'ViomiV8ValetudoRobot'
+            assert get('updater/state')['__class'] == 'ValetudoUpdaterIdleState'
+            assert b'Native update index rejected' not in os.pread(log.fileno(), 65536, 0)
             assert robot.recv(1024) == bytes.fromhex('21310020' + 'ff'*28)
             client, _ = broker.accept()
             with client, client.makefile('rb') as stream:

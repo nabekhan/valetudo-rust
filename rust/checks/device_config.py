@@ -52,6 +52,10 @@ def compare(binary, original, label, seed, *, invalid=False, index=None):
                 manifest.write_text(index)
                 manifest.chmod(0o600)
                 os.environ['VALETUDO_RUST_UPDATE'] = str(manifest)
+                if label == 'malformed release index':
+                    recovery = home/'recovery'
+                    recovery.mkdir(mode=0o700)
+                    os.environ['VALETUDO_RECOVERY_DIR'] = str(recovery)
                 guard = binary.with_name('valetudo-guard')
             with simulator(config, binary=binary, guard=guard) as port:
                 data, addr = peer.recvfrom(64)
