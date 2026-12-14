@@ -171,8 +171,10 @@ impl Updater {
 }
 
 impl Services {
-    /// Discard in-flight jobs and release any pending descriptor on host shutdown.
+    /// Discard pending work and keep the updater disabled for this service lifetime.
+    /// Provider changes and settings resets cannot restore a rejected release source.
     pub fn stop_updater(&mut self) {
+        self.updater_stopped = true;
         self.updater.clear_work();
         self.updater.state = state("Disabled");
     }

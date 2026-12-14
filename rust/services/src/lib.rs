@@ -93,6 +93,7 @@ pub struct Services {
     logger: Logger,
     ntp: ntp::Client,
     updater: updater::Updater,
+    updater_stopped: bool,
 }
 
 impl Services {
@@ -200,6 +201,7 @@ impl Services {
             clock: Box::new(|| Utc::now().timestamp_millis()),
             build_ms,
             ntp: ntp::Client::new(&config.settings["ntpClient"]),
+            updater_stopped: false,
             updater: updater::Updater::new(&config.settings["updater"], &version),
             logger: Logger::new(config.settings["logLevel"].as_str().unwrap_or("info")),
             config,
@@ -589,7 +591,7 @@ impl Services {
             if reset || path == "ntpclient/config" {
                 self.reconfigure_ntp();
             }
-            if reset || path == "updater/config" {
+            if !self.updater_stopped && (reset || path == "updater/config") {
                 self.updater =
                     updater::Updater::new(&self.config.settings["updater"], &self.version);
             }

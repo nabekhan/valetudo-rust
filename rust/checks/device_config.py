@@ -66,6 +66,8 @@ def compare(binary, original, label, seed, *, invalid=False, index=None):
                 if guard:
                     assert b'ValetudoUpdaterDisabledState' in call(port, '/api/v2/updater/state')
                     assert b'Native update index rejected' in call(port, '/api/v2/valetudo/log/content')
+                    call(port, '/api/v2/updater/config', body={'updateProvider': 'github'})
+                    assert b'ValetudoUpdaterDisabledState' in call(port, '/api/v2/updater/state')
                 actual, reference = [json.loads(file.read_text()) for file in (config, expected)]
                 differences = sorted(k for k in actual.keys() | reference.keys() if actual.get(k) != reference.get(k))
                 assert actual == reference, (label, differences)
