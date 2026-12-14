@@ -77,6 +77,13 @@ def record(state, key, result):
 
 def compare_matrix(state, data):
     pending = dict(matrix(data))
+    expected_keys = {cid.split('/', 1)[1] for cid in state['cases']
+                     if cid.startswith(('model/', 'mode/', 'registration/'))}
+    extras = sorted(pending.keys() - expected_keys)
+    if extras:
+        # Reject the whole batch. No unmatched Rust-only ID has an upstream
+        # row, so saving even the matching subset could yield a clean audit.
+        return extras
     failures = []
     for cid, case in state['cases'].items():
         domain, key = cid.split('/', 1)
@@ -90,7 +97,7 @@ def compare_matrix(state, data):
             result['difference'] = 'Profile mismatch'
             failures.append(cid)
         record(state, cid, result)
-    return failures + sorted(pending)
+    return failures
 
 
 def summary(state):

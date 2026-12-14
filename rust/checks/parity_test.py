@@ -15,7 +15,22 @@ def check(condition, message):
         raise AssertionError(message)
 
 
+def test_extra_model():
+    def model(name):
+        return dict(implementation=name, standalone=[], embedded=[])
+
+    original = dict(models=[model('A')], catalog=[])
+    cases = {('mode/' if '/' in key else 'model/') + key: dict(fixture=parity.digest(value))
+             for key, value in parity.matrix(original).items()}
+    state = dict(cases=cases, results={}, candidate={})
+    original['models'].append(model('B'))
+    failures = parity.compare_matrix(state, original)
+    check('B' in failures, 'Candidate-only model missed')
+    check(parity.summary(state)['outstanding'], 'Failed matrix left a clean audit')
+
+
 def test(folder):
+    test_extra_model()
     path = folder/'journal.json'
 
     def run(action, *extra, expected=0):
@@ -40,6 +55,11 @@ def test(folder):
                 'endpoint/MideaValetudoRobot/POST /v1/ota/version/check',
                 'config/release/embedded', 'config/development/embedded']:
         check(cid in saved['cases'], cid)
+
+    sites = {c['reference'] for cid, c in saved['cases'].items() if cid.startswith(('ui/', 'lifecycle/'))}
+    for site in ('frontend/src/options/MapManagement.tsx:48',
+                 'frontend/src/options/MapManagement.tsx:68', 'backend/lib/NTPClient.js:20'):
+        check(site in sites, site)
 
     key = 'export/BasicControlCapability'
     damaged = parity.read(path)

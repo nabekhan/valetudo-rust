@@ -14,7 +14,9 @@ for (const file of JSON.parse(fs.readFileSync(0, "utf8"))) {
         }
         if (ui && ts.isJsxAttribute(node)) {
             const key = node.name.getText();
-            if (/^on[A-Z]/.test(key) || ["path", "to", "href"].includes(key)) {
+            const handler = node.initializer?.expression;
+            if (/^(on|set)[A-Z]/.test(key) || ["action", "hide", "interact", "path", "to", "href"].includes(key)
+                || (handler && (ts.isArrowFunction(handler) || ts.isFunctionExpression(handler)))) {
                 add("ui", node.parent.parent.tagName.getText() + "." + key, node.initializer?.getText());
             }
         }
@@ -31,7 +33,7 @@ for (const file of JSON.parse(fs.readFileSync(0, "utf8"))) {
             if (ui && /^(navigate|mutate|mutateAsync|addEventListener|dispatchEvent|pushState|replaceState)$/.test(fn)) {
                 add("ui", expr, node.arguments.map(a => a.getText()).join(", "));
             }
-            if (!ui && /^(on|once|emit|addListener|removeListener|off|startup|shutdown|start|stop|connect|disconnect|reconnect|close|destroy|reset|exit|restart|setTimeout|setInterval|clearInterval|clearTimeout|updateState|setState|setStatus|transitionTo)$/.test(fn)) {
+            if (!ui && /^(on|on[A-Z]\w*|reconfigure|once|emit|addListener|removeListener|off|startup|shutdown|start|stop|connect|disconnect|reconnect|close|destroy|reset|exit|restart|setTimeout|setInterval|clearInterval|clearTimeout|updateState|setState|setStatus|transitionTo)$/.test(fn)) {
                 add("lifecycle", expr, arg && !ts.isFunctionLike(arg) ? arg.getText() : "");
             }
         }
