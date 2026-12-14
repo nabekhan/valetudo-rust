@@ -1,0 +1,19 @@
+name: Native Linux packages
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [armv7, armv7-lowmem, aarch64]
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          rustup toolchain install 1.100.1 --profile minimal --target wasm32-unknown-unknown
+          rustup default 1.100.1
+          cargo install --locked wasm-bindgen-cli --version 0.2.130
+      - run: sh rust/browser/build.sh
+      - run: sh rust/app/targets.sh "${{ matrix.variant }}"

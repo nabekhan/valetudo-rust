@@ -4,7 +4,9 @@ The default executable starts the simulator on loopback. Device integrations are
 
 ## Running an embedded profile
 
-Supply a persistent settings file with `VALETUDO_CONFIG_PATH`, `embedded` set to true, and the [vendor transport settings](app/PORTING.md). Supply a separate JSON file through `VALETUDO_DEVICE_PATH`. Both files must be outside the browser asset tree. Use a private directory for settings and restrict access to credentials.
+Supply a persistent settings file with `VALETUDO_CONFIG_PATH`, `embedded` set to true, and the [vendor transport settings](app/PORTING.md). Supply a separate JSON file through `VALETUDO_DEVICE_PATH`. Both files must be outside the browser asset tree. If the settings file is absent, the device entry point creates it with the original embedded defaults and automatic selection. Create its private parent directory first. Valid upgrades persist migrated settings. Invalid settings fail startup without replacing the file. This preserves credentials where upstream would restore unauthenticated defaults.
+
+Explicit Linux firmware mode (`linuxDeviceInfo`) selects the lowest assigned private IPv4 address at boot for the HTTP API in addition to loopback. It permits a configured remote MQTT broker and uses network NTP for the scheduling clock. Configure authentication before exposing the service. Use `VALETUDO_BIND_ADDRESS=off`, `VALETUDO_ALLOW_REMOTE_MQTT=0` and `VALETUDO_NTP_MODE=off` to disable those defaults. Snapshots and local development keep loopback and offline defaults. A single private address avoids exposing the API on public interfaces. Multiple interfaces, changing addresses and privileged clock adjustments need explicit operator configuration. Use a private directory for settings and restrict access to credentials.
 
 For a disposable profile, use the [embedded startup check](checks/device_smoke.py). Its synthetic device files allow automatic model selection and firmware version lookup. It exercises the executable with a temporary configuration and a local MiIO responder. It does not need the original repository.
 
@@ -26,10 +28,10 @@ Linux can use the following device file with a configured vendor transport.
 
 | Variable | Behavior when enabled |
 | --- | --- |
-| `VALETUDO_OPENAPI=1` | Enables the generated Valetudo request schemas and returns the active model’s filtered API document at `/swagger/openapi.json`. The default follows the checkout without a generated schema. |
+| `VALETUDO_OPENAPI=1` | Enables the generated Valetudo request schemas and returns the active model’s filtered API document at `/swagger/openapi.json`. Also serves Swagger UI at `/swagger/`. Packaged builds enable both by default. Set the variable to 0 to disable them. Development builds opt in. |
 | `VALETUDO_BIND_ADDRESS` | Binds an additional HTTP listener on a specific interface address, using the loopback service's port. Vendor callbacks stay on loopback. An embedded IPv4 listener uses multicast mDNS and SSDP when network advertising is enabled. Select a trusted LAN interface and configure authentication before binding. |
 | `VALETUDO_ALLOW_REMOTE_MQTT=1` | Allows the configured broker hostname or address. TLS uses normal trust roots or the supplied CA. Certificate exceptions remain limited to literal loopback IPs. |
-| `VALETUDO_NTP_MODE=network` | On an embedded profile with NTP enabled, resolves the configured server and applies replies to the scheduling clock. The default mode is off. |
+| `VALETUDO_NTP_MODE=network` | On an embedded profile with NTP enabled, resolves the configured server and applies replies to the scheduling clock. This is the default in Linux firmware mode. |
 | `VALETUDO_NTP_MODE=system` | Also sets the Unix clock. Requires clock-setting privileges and a trusted time source. Avoid enabling it on a development host. |
 | `VALETUDO_PROCESS_LIMITS=1` | In Linux device mode, raises the process OOM adjustment to at least 666 and requests nice level 10 before creating worker threads. This makes the service more likely to be killed under memory pressure. |
 | `VALETUDO_GATEWAY_PING=1` | On embedded Linux, selects the lowest-metric active default route from /proc/net/route and issues a bounded ping every 15 minutes. |
@@ -68,7 +70,7 @@ The rejection replay uses a common commit identifier in the temporary copy of th
 ## Remaining differences
 
 * Firmware import requires Linux device mode. Missing or malformed keys fail closed. No distribution image is included.
-* Production updates use an administrator-pinned Rust build. The original public Node release feed cannot safely select compatible native binaries. Automatic boot recovery requires the packaged guard. Direct launch retains manual recovery.
+* Production updates use an administrator-pinned Rust build or an operator-verified local native release index. The original public Node release feed cannot safely select compatible native binaries. Automatic boot recovery requires the packaged guard. Direct launch retains manual recovery.
 * Browser engines beyond Chrome and Playwright WebKit, multiple network interfaces, external service interoperability and every firmware revision are outside the current comparison. Log views request a 256 KiB tail plus one byte and retry without a range when a short or rotated file cannot satisfy the suffix range.
 * The HTTP comparison uses the original checkout's fallback validation. The separate generated-schema comparison covers all 63 request bodies. Auth rejects malformed UTF-8. Timing, queue saturation, clock transitions and invalid inputs can still expose differences.
 

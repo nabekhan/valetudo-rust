@@ -70,6 +70,11 @@ impl Trial {
         Ok(trial)
     }
 
+    /// Locate a trial and verify the previous file and the trial inode.
+    /// Call [`Self::intact`] under the guard lock before launching the candidate.
+    ///
+    /// # Errors
+    /// Rejects untrusted receipts, changed identities and invalid backup files.
     pub fn pending(target: &Path) -> io::Result<Option<Self>> {
         let path = sibling(target, ".pending");
         let meta = match path.symlink_metadata() {
@@ -97,10 +102,21 @@ impl Trial {
             trial.clear(target)?;
             return Ok(None);
         }
-        if current != trial.new || identity(&prev)? != trial.old {
+        if current.dev != trial.new.dev
+            || current.ino != trial.new.ino
+            || identity(&prev)? != trial.old
+        {
             return Err(io::Error::other("Update files changed during trial"));
         }
         Ok(Some(trial))
+    }
+
+    /// Validate the digest again under the guard lock before executing a trial.
+    ///
+    /// # Errors
+    /// Returns an error if the executable cannot be read or trusted.
+    pub fn intact(&self, target: &Path) -> io::Result<bool> {
+        Ok(identity(target)? == self.new)
     }
 
     fn clear(&self, target: &Path) -> io::Result<()> {
@@ -108,9 +124,18 @@ impl Trial {
         sync(target)
     }
 
+    /// Confirm an intact trial or restore a verified backup over its original trial inode.
+    ///
+    /// # Errors
+    /// Rejects changed file identities or a damaged backup and propagates filesystem errors.
     pub fn finish(&self, target: &Path, healthy: bool) -> io::Result<()> {
         let prev = sibling(target, ".previous");
-        if identity(target)? != self.new || identity(&prev)? != self.old {
+        let current = identity(target)?;
+        if current.dev != self.new.dev
+            || current.ino != self.new.ino
+            || (healthy && current != self.new)
+            || identity(&prev)? != self.old
+        {
             return Err(io::Error::other("Update identity mismatch"));
         }
         if healthy {

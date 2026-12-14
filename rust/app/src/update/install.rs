@@ -31,6 +31,43 @@ struct Policy {
     sha256: String,
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Release {
+    version: String,
+    sha256sums: std::collections::BTreeMap<String, String>,
+}
+
+impl Release {
+    fn select(self, dir: &Path, exe: &Path, variant: &str) -> Result<Policy, Error> {
+        let name = format!("valetudo-{variant}");
+        let digest = self
+            .sha256sums
+            .get(&name)
+            .ok_or("No compatible native release")?;
+        let source = dir.join(name);
+        Ok(Policy {
+            target: exe.to_owned(),
+            source: source.to_str().ok_or("Non-UTF8 package path")?.to_owned(),
+            version: self.version,
+            sha256: digest.clone(),
+        })
+    }
+}
+
+fn variant() -> Result<&'static str, Error> {
+    match (
+        std::env::consts::OS,
+        std::env::consts::ARCH,
+        cfg!(feature = "universal"),
+    ) {
+        ("linux", "aarch64", true) => Ok("aarch64"),
+        ("linux", "arm", true) if cfg!(feature = "low-memory") => Ok("armv7-lowmem"),
+        ("linux", "arm", true) => Ok("armv7"),
+        _ => Err("No native feed for this platform or vendor subset".into()),
+    }
+}
+
 #[derive(Clone)]
 enum Source {
     File(PathBuf),
@@ -76,7 +113,20 @@ impl Install {
         if !path.is_absolute() || protected_file(path)?.len() > 16_384 {
             return Err("Invalid VALETUDO_RUST_UPDATE descriptor".into());
         }
-        let policy: Policy = serde_json::from_reader(File::open(path)?.take(16_384))?;
+        let input = File::open(path)?.take(16_384);
+        let policy = if path
+            .file_name()
+            .is_some_and(|name| name == "valetudo-release.json")
+        {
+            let release: Release = serde_json::from_reader(input)?;
+            release.select(
+                path.parent().ok_or("Missing release directory")?,
+                exe,
+                variant()?,
+            )?
+        } else {
+            serde_json::from_reader(input)?
+        };
         Self::new(policy, exe)
     }
 
@@ -315,6 +365,35 @@ mod tests {
             version: "next".to_string(),
             sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad".to_string(),
         }
+    }
+
+    #[test]
+    fn release_index_selects_exact_native_artifact() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = target(dir.path());
+        let feed = serde_json::json!({
+            "version": "2027.1.0",
+            "sha256sums": {
+                "valetudo-armv7": "a".repeat(64),
+                "valetudo-armv7-lowmem": "b".repeat(64),
+                "valetudo-aarch64": "c".repeat(64),
+                "valetudo-armv7.upx": "d".repeat(64)
+            }
+        });
+        let select = |variant| {
+            serde_json::from_value::<Release>(feed.clone())
+                .unwrap()
+                .select(dir.path(), &path, variant)
+        };
+        for (variant, digest) in [("armv7", "a"), ("armv7-lowmem", "b"), ("aarch64", "c")] {
+            let install = Install::new(select(variant).unwrap(), &path).unwrap();
+            assert_eq!(install.sha256, digest.repeat(64));
+            assert_eq!(install.version, "2027.1.0");
+            assert!(
+                matches!(install.source, Source::File(file) if file == dir.path().join(format!("valetudo-{variant}")))
+            );
+        }
+        assert!(select("x86_64").is_err());
     }
 
     #[test]

@@ -1,0 +1,68 @@
+// Exercise the pinned JS startup with private files and two loopback peers.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const net = require("node:net");
+const http = require("node:http");
+const dgram = require("node:dgram");
+const os = require("node:os");
+const path = require("node:path");
+const {once} = require("node:events");
+const {createRequire} = require("node:module");
+const {execFileSync} = require("node:child_process");
+const root = process.env.VALETUDO_ORIGINAL;
+assert.equal(execFileSync("git", ["-C", root, "rev-parse", "HEAD"], {encoding:"utf8"}).trim(),
+    "8d38e5f5e57a5fc9c526d1a19d15505f4ab8c65b");
+const backend = createRequire(path.join(root, "backend/lib/Valetudo.js"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "startup-"));
+process.on("exit", () => fs.rmSync(tmp, {recursive:true, force:true}));
+process.env.VALETUDO_LOG_PATH = path.join(tmp, "server.log");
+process.env.VALETUDO_CONFIG_PATH = path.join(tmp, "config.json");
+process.env.VALETUDO_HUMAN_READABLE_SYSTEM_ID = "valetudo-mock";
+const local = "127.0.0.1";
+async function main() {
+    const broker = net.createServer();
+    const ntp = dgram.createSocket("udp4");
+    broker.listen(0, local);
+    ntp.bind(0, local);
+    await Promise.all([once(broker, "listening"), once(ntp, "listening")]);
+    const config = structuredClone(backend("./res/default_config.json"));
+    config.robot.implementation = "MockValetudoRobot";
+    config.networkAdvertisement.enabled = false;
+    config.updater.enabled = false;
+    config.mqtt.enabled = true;
+    Object.assign(config.mqtt.connection, {host:local, port:broker.address().port});
+    Object.assign(config.ntpClient, {server:local, port:ntp.address().port});
+    fs.writeFileSync(process.env.VALETUDO_CONFIG_PATH, JSON.stringify(config));
+    const listen = http.Server.prototype.listen;
+    http.Server.prototype.listen = function(port, callback) {
+        assert.equal(port, 80);
+        assert.equal(typeof callback, "function");
+        return listen.call(this, 0, local, callback);
+    };
+    const Valetudo = backend("./Valetudo");
+    Valetudo.prototype.setupEmbeddedTweaks = () => {};
+    let synced;
+    backend("./utils/LinuxTools").SET_TIME = time => { synced = time.toISOString(); };
+    const connection = once(broker, "connection");
+    const query = once(ntp, "message");
+    const app = new Valetudo();
+    const server = app.webserver.webserver;
+    await once(server, "listening");
+    const response = await fetch("http://" + local + ":" + server.address().port + "/api/v2/valetudo");
+    assert.equal((await response.json()).embedded, true);
+    const [client] = await connection;
+    const [frame] = await once(client, "data");
+    assert.equal(frame[0], 0x10);
+    client.write(Buffer.from("20020000", "hex"));
+    const [request, peer] = await query;
+    assert.deepEqual(request, Buffer.concat([Buffer.from([27]), Buffer.alloc(47)]));
+    const reply = Buffer.alloc(48);
+    reply.writeUInt32BE(2208988810, 32);
+    reply.writeUInt32BE(2**31, 40);
+    ntp.send(reply, peer.port, peer.address);
+    for (let n=0; !synced && n<100; n++) await new Promise(resolve => setTimeout(resolve, 20));
+    assert.equal(synced, "1970-01-01T00:00:10.500Z");
+    console.log("Reference requested wildcard HTTP port 80, MQTT CONNECT and NTP sync passed");
+}
+setTimeout(() => { throw Error("Startup timeout"); }, 30000);
+main().then(() => process.exit(0), error => { console.error(error); process.exit(1); });

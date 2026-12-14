@@ -393,8 +393,13 @@ async fn dispatch(server: &Shared, req: Request, input: Value, next: Next) -> Re
             .insert(header::WWW_AUTHENTICATE, HeaderValue::from_static("Basic"));
         return response;
     }
-    if *openapi::ENABLED && method == "GET" && clean == "/swagger/openapi.json" {
-        return answer(200, openapi::document(server).await);
+    if *openapi::ENABLED && method == "GET" {
+        if clean == "/swagger/openapi.json" {
+            return answer(200, openapi::document(server).await);
+        }
+        if let Some(asset) = openapi::asset(clean) {
+            return asset;
+        }
     }
     if clean.eq_ignore_ascii_case("/_ssdp/valetudo.xml") && method == "GET" {
         return ssdp(server, req.headers()).await;

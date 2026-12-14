@@ -61,6 +61,13 @@ with original(ROOT) as js, simulator(file,binary=binary) as rust:
     path="/api/v2/robot/capabilities/BasicControlCapability"
     status,_,spec=request(rust,"GET","/swagger/openapi.json")
     assert status==200 and path in spec["paths"]
+    for asset in ("swagger-ui.css", "swagger-ui-bundle.js"):
+        uri = "/swagger/" + asset
+        upstream = request(js, "GET", uri)
+        actual = request(rust, "GET", uri)
+        assert upstream[0] == actual[0] == 200 and upstream[2] == actual[2], asset
+    status, _, page = request(rust, "GET", "/swagger/")
+    assert status == 200 and b"SwaggerUIBundle" in page and b"/swagger/openapi.json" in page
     for method,endpoint,body,status in [
         ("PUT",path,{"action":"wrong"},400),
         ("PUT",path,{"action":True},400),

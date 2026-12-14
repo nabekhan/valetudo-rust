@@ -48,6 +48,16 @@ type Shared = Arc<Server>;
 const DEFAULTS: &str = include_str!("../../../backend/lib/res/default_config.json");
 const ROBOT: &str = "/api/v2/robot";
 
+// Bind only an assigned private IPv4 address. The callback sockets stay local.
+fn device_lan(addresses: impl Iterator<Item = std::net::IpAddr>) -> Option<std::net::Ipv4Addr> {
+    addresses
+        .filter_map(|address| match address {
+            std::net::IpAddr::V4(ip) if ip.is_private() => Some(ip),
+            _ => None,
+        })
+        .min()
+}
+
 struct Application {
     sandbox: Arc<Sandbox>,
     cycle: Cycle,
@@ -121,8 +131,13 @@ impl Application {
             .as_u64()
             .and_then(|n| u16::try_from(n).ok())
             .ok_or("Invalid webserver.port")?;
-        let allow_remote_mqtt =
-            fixture.is_none() && env::var("VALETUDO_ALLOW_REMOTE_MQTT").as_deref() == Ok("1");
+        let firmware = fixture.is_none() && sandbox.on_firmware();
+        let allow_remote_mqtt = fixture.is_none()
+            && match env::var("VALETUDO_ALLOW_REMOTE_MQTT") {
+                Ok(value) => value == "1",
+                Err(env::VarError::NotPresent) => firmware,
+                Err(err) => return Err(err.into()),
+            };
         if !valetudo_mqtt::broker_allowed(&services.config()["mqtt"], allow_remote_mqtt) {
             return Err("MQTT requires a loopback broker and explicit TLS trust settings unless remote access is configured".into());
         }
@@ -149,7 +164,13 @@ impl Application {
         .inspect_err(|_| initialization_failed())?;
         let listener = TcpListener::bind(("127.0.0.1", port.unwrap_or(configured))).await?;
         // Keep vendor callbacks and firmware uploads on their own loopback sockets.
-        let lan = match (fixture, env::var_os("VALETUDO_BIND_ADDRESS")) {
+        let address = match env::var_os("VALETUDO_BIND_ADDRESS") {
+            Some(value) if value == "off" => None,
+            None if firmware => device_lan(if_addrs::get_if_addrs()?.into_iter().map(|i| i.ip()))
+                .map(|ip| ip.to_string().into()),
+            value => value,
+        };
+        let lan = match (fixture, address) {
             (None, Some(address)) => {
                 let address = address
                     .to_str()
@@ -198,7 +219,8 @@ impl Application {
                 });
             }
             if fixture.is_none() && sandbox.device.is_some() {
-                config.low_memory = services.diagnostics().memory().1 < 300 * 1024 * 1024;
+                config.low_memory = cfg!(feature = "low-memory")
+                    || services.diagnostics().memory().1 < 300 * 1024 * 1024;
             }
             if sandbox.supervised() {
                 warnings = sandbox.restore(
@@ -381,6 +403,9 @@ impl Application {
             match env::var("VALETUDO_NTP_MODE").as_deref() {
                 Ok("system") => host::TimeSource::System,
                 Ok("network") => host::TimeSource::Network,
+                Err(env::VarError::NotPresent) if self.sandbox.on_firmware() => {
+                    host::TimeSource::Network
+                }
                 Ok("off") | Err(env::VarError::NotPresent) => host::TimeSource::Fixture(None),
                 _ => return Err("Invalid VALETUDO_NTP_MODE".into()),
             }
@@ -572,10 +597,11 @@ async fn shutdown() {
 
 fn main() -> Result<(), Error> {
     lifecycle::process_settings()?;
-    tokio::runtime::Builder::new_multi_thread()
-        .enable_all()
-        .build()?
-        .block_on(run())
+    let mut runtime = tokio::runtime::Builder::new_multi_thread();
+    if cfg!(feature = "low-memory") {
+        runtime.worker_threads(1).max_blocking_threads(8);
+    }
+    runtime.enable_all().build()?.block_on(run())
 }
 
 async fn run() -> Result<(), Error> {
@@ -642,8 +668,9 @@ async fn run() -> Result<(), Error> {
                 browser::separate_settings(&assets, &file)?;
                 let mut sandbox = Sandbox::production(&config)?;
                 sandbox.transport_file = transport_file;
-                sandbox.device = Some(Arc::new(device::Device::from_file(&file)?));
-                let services = sandbox.services()?;
+                let device = device::Device::from_file(&file)?;
+                let services = Services::open_device(&config, device.info())?;
+                sandbox.device = Some(Arc::new(device));
                 let cycle = if let Some(dir) = env::var_os("VALETUDO_RECOVERY_DIR") {
                     let dir = PathBuf::from(dir);
                     browser::separate_settings(&assets, &dir)?;

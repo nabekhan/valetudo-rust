@@ -32,12 +32,14 @@ fn main() -> io::Result<ExitCode> {
     };
     let lock = File::open(valetudo::sibling(&target, ".pending"))?;
     lock.try_lock()?;
-    let result = tokio::runtime::Builder::new_current_thread()
-        .enable_all()
-        .build()?
-        .block_on(monitor(&target, &trial))?;
-    if let Some(status) = result {
-        return Ok(status);
+    if trial.intact(&target)? {
+        let result = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()?
+            .block_on(monitor(&target, &trial))?;
+        if let Some(status) = result {
+            return Ok(status);
+        }
     }
     trial.finish(&target, false)?;
     eprintln!("Valetudo failed startup. Restored the previous executable.");

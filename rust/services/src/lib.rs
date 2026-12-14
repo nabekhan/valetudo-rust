@@ -123,6 +123,23 @@ impl Services {
         Self::open(path, config::Mode::EmbeddedFixture, &DeviceInfo::default())
     }
 
+    /// Initialize persistent embedded settings and select a physical vendor.
+    ///
+    /// # Errors
+    /// Returns configuration and model selection errors without resetting invalid settings.
+    pub fn open_device(path: &Path, info: &DeviceInfo) -> Result<Self, Error> {
+        let (version, build_ms) = Self::build_info()?;
+        let config = config::Configuration::device(path, &version["release"])?;
+        let name = config.settings["robot"]["implementation"]
+            .as_str()
+            .ok_or("Missing implementation")?;
+        let profile = registry::resolve(name, true, info)?;
+        if profile.family() == Family::Mock {
+            return Err("Device mode requires a vendor implementation".into());
+        }
+        Ok(Self::from_config(config, version, build_ms, profile))
+    }
+
     /// Resolve an embedded model from an explicitly supplied synthetic snapshot.
     ///
     /// # Errors

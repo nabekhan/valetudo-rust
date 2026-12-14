@@ -206,3 +206,36 @@ and [MQTT integration notes](mqtt/PORTING.md).
   replacement of running executables or reboot was tested. This checkout
   lacks the generated OpenAPI schema and uses the original fallback HTTP
   validation behavior.
+
+## Static Linux releases
+
+Build the browser with wasm-bindgen 0.2.130, then run the same target jobs as
+the local CI workflow. Docker needs a Linux engine and room for the pinned
+Rust image and Cargo caches. Nothing is uploaded.
+
+```sh
+sh rust/browser/build.sh
+sh rust/app/targets.sh all
+```
+
+Replace `all` with `armv7`, `armv7-lowmem` or `aarch64` for a single job.
+The output under `rust/app/target/cross/dist` includes static musl executables,
+matching guards and a native release index for the requested variants.
+Use a clean checkout for release builds. Git HEAD and its timestamp supply
+version metadata and the bundled HTTP validator timestamp. The container
+uses fixed source and build paths. Keep the same toolchain image and browser
+bytes for a reproducibility comparison. Debian build dependencies can change
+if the image is rebuilt against newer package repositories.
+
+The ARMv7 packages use the hard-float ABI. The low-memory build limits Tokio
+to one worker and eight blocking threads and selects the driver's reduced
+memory mode. These limits do not impose a V8 heap limit on a native runtime.
+Each job checks ELF machine, ABI and linkage and runs the simulator in QEMU
+without network access. A separate internal Docker network exercises the
+device entry point against synthetic firmware, a broker and a time server.
+These checks establish no physical device compatibility.
+
+To repeat the build using a separate cache, run
+`VALETUDO_REBUILD=1 sh rust/app/targets.sh all` and compare the two
+`valetudo-release.json` files under `rust/app/target/{cross,rebuild}/dist`.
+The index includes SHA-256 digests of both executables for each variant.

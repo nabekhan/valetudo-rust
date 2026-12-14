@@ -1,0 +1,80 @@
+"""Compare persisted device settings with the real JS Configuration class."""
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+
+from parity_inventory import PIN, git
+from smoke import ROOT, call, simulator
+from vendor_smoke import packet
+
+
+def compare(binary, original, label, seed, *, invalid=False):
+    with tempfile.TemporaryDirectory() as tmp, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as peer:
+        home = Path(tmp).resolve()
+        config = home/'config.json'
+        expected = home/'reference.json'
+        if seed is not None:
+            for file in (config, expected):
+                file.write_text(json.dumps(seed))
+        env = dict(HOME=tmp, TMPDIR=tmp, PATH=os.environ['PATH'], VALETUDO_LOG_PATH=str(home/'js.log'))
+        subprocess.run(['node', '-e', 'new (require(process.argv[1]))()', original/'backend/lib/Configuration.js'],
+                       cwd=tmp, env=dict(env, VALETUDO_CONFIG_PATH=str(expected)),
+                       check=True, timeout=15, stdout=subprocess.PIPE)
+        peer.bind(('127.0.0.1', 0))
+        peer.settimeout(5)
+        transport = home/'transport.json'
+        transport.write_text(json.dumps(dict(deviceId=9, localSecret='29'*16, cloudSecret='2a'*16,
+                                             localPort=peer.getsockname()[1], cloudPort=0, uploadPort=0)))
+        transport.chmod(0o600)
+        device = home/'observations.json'
+        device.write_text(json.dumps({'files': {
+            '/etc/miio/device.conf': 'did=9\nkey=test\nmodel=viomi.vacuum.v8',
+            '/etc/YMsave01/os-release': 'VIOMI_VERSION=1.2_3456',
+        }}))
+        with patch.dict(os.environ, clear=True, **env, VALETUDO_DEVICE_PATH=str(device),
+                        VALETUDO_TRANSPORT_PATH=str(transport)):
+            if invalid:
+                before = config.read_bytes()
+                result = subprocess.run([binary], env=dict(os.environ, VALETUDO_CONFIG_PATH=str(config), PORT='0'),
+                                        capture_output=True, timeout=10)
+                assert result.returncode != 0 and b'Invalid embedded device configuration' in result.stderr
+                assert config.read_bytes() == before and Path(str(expected)+'.backup').exists()
+                print('invalid input: reference backed up and reset, device refused without modifying settings')
+                return
+            with simulator(config, binary=binary) as port:
+                data, addr = peer.recvfrom(64)
+                assert data == bytes.fromhex('21310020'+'ff'*28)
+                peer.sendto(packet(), addr)
+                assert json.loads(call(port, '/api/v2/robot'))['implementation'] == 'ViomiV8ValetudoRobot'
+                assert json.loads(call(port, '/api/v2/valetudo'))['embedded'] is True
+                actual, reference = [json.loads(file.read_text()) for file in (config, expected)]
+                differences = sorted(k for k in actual.keys() | reference.keys() if actual.get(k) != reference.get(k))
+                assert actual == reference, (label, differences)
+                assert config.stat().st_mode & 0o077 == 0
+                print(label, 'differing settings', differences, 'loopback API and synthetic device online')
+
+
+if __name__ == '__main__':
+    root = Path(os.environ['VALETUDO_ORIGINAL'])
+    assert git(root, 'rev-parse', 'HEAD') == PIN
+    binary = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT/'rust/app/target/dist/valetudo'
+    compare(binary, root, 'first boot', None)
+    legacy = {
+        'embedded': True, '_version': '2021.01.0', 'robot': {'implementation': 'auto'},
+        'mqtt': {'enabled': False, 'interfaces': [], 'customizations': {'provideMapData': True}},
+        'valetudo': {'customizations': {'friendlyName': 'Test'}},
+        'unknown': True,
+    }
+    compare(binary, root, 'invalid', legacy, invalid=True)
+    settings = json.loads((root/'backend/lib/res/default_config.json').read_text())
+    settings['_version'] = legacy['_version']
+    settings['mqtt']['interfaces'] = []
+    settings['mqtt']['customizations']['provideMapData'] = True
+    settings['valetudo'] = legacy['valetudo']
+    settings['unknown'] = True
+    compare(binary, root, 'upgrade', settings)

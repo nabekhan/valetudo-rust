@@ -7,7 +7,38 @@ static SPEC: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../openapi.json")).expect("validated OpenAPI document")
 });
 pub(super) static ENABLED: LazyLock<bool> =
-    LazyLock::new(|| std::env::var("VALETUDO_OPENAPI").as_deref() == Ok("1"));
+    LazyLock::new(|| match std::env::var("VALETUDO_OPENAPI") {
+        Ok(value) => value == "1",
+        Err(_) => option_env!("VALETUDO_EMBED_UI") == Some("1"),
+    });
+
+pub(super) fn asset(path: &str) -> Option<super::Response> {
+    use axum::{http::header, response::IntoResponse};
+    let (mime, data): (&str, &'static [u8]) = match path {
+        "/swagger" | "/swagger/index.html" => (
+            "text/html; charset=utf-8",
+            include_bytes!("../../swagger/index.html"),
+        ),
+        "/swagger/swagger-ui.css" => (
+            "text/css; charset=utf-8",
+            include_bytes!("../../swagger/swagger-ui.css"),
+        ),
+        "/swagger/swagger-ui-bundle.js" => (
+            "application/javascript; charset=utf-8",
+            include_bytes!("../../swagger/swagger-ui-bundle.js"),
+        ),
+        "/swagger/LICENSE" => (
+            "text/plain; charset=utf-8",
+            include_bytes!("../../swagger/LICENSE"),
+        ),
+        "/swagger/NOTICE" => (
+            "text/plain; charset=utf-8",
+            include_bytes!("../../swagger/NOTICE"),
+        ),
+        _ => return None,
+    };
+    Some(([(header::CONTENT_TYPE, mime)], data).into_response())
+}
 
 pub(super) async fn document(server: &crate::Shared) -> Value {
     let caps = match &server.backend {

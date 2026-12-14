@@ -788,3 +788,17 @@ async fn driver_event_store_precedes_reply_even_when_stream_consumer_lags() {
     assert_eq!(read().await.unwrap().1["processed"], true);
     app.session.take().unwrap().shutdown().await.unwrap();
 }
+
+#[test]
+fn firmware_lan_uses_only_assigned_private_ipv4_addresses() {
+    let addresses = ["127.0.0.1", "::1", "0.0.0.0", "203.0.113.10", "224.0.0.1"];
+    assert_eq!(
+        device_lan(addresses.map(|s| s.parse().unwrap()).into_iter()),
+        None
+    );
+    let assigned = ["192.168.5.4", "10.2.0.3", "172.16.0.1"];
+    assert_eq!(
+        device_lan(assigned.map(|s| s.parse().unwrap()).into_iter()),
+        Some(std::net::Ipv4Addr::new(10, 2, 0, 3))
+    );
+}

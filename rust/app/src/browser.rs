@@ -31,7 +31,9 @@ pub(super) fn separate_settings(assets: &Path, settings: &Path) -> Result<(), Er
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
         .unwrap_or(Path::new("."));
-    if parent.canonicalize()?.starts_with(&root) || settings.canonicalize()?.starts_with(&root) {
+    if parent.canonicalize()?.starts_with(&root)
+        || (settings.try_exists()? && settings.canonicalize()?.starts_with(&root))
+    {
         return Err("Configuration must be outside the browser asset directory".into());
     }
     Ok(())

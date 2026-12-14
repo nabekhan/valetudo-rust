@@ -95,6 +95,12 @@ impl Sandbox {
             log,
         })
     }
+    pub fn on_firmware(&self) -> bool {
+        self.device
+            .as_ref()
+            .is_some_and(|device| device.firmware_root().is_some())
+    }
+
     pub fn services(&self) -> Result<Services, Error> {
         match &self.device {
             Some(device) => Services::open_vendor_fixture(&self.settings, device.info()),

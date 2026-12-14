@@ -122,6 +122,42 @@ impl Configuration {
         })
     }
 
+    pub fn device(path: &Path, version: &Value) -> Result<Self, Error> {
+        let mut current = Self {
+            path: path.into(),
+            settings: defaults(),
+        };
+        match fs::symlink_metadata(path) {
+            Err(error) if error.kind() == io::ErrorKind::NotFound => {
+                let parent = path.parent().unwrap_or(Path::new("."));
+                fs::create_dir_all(parent)?;
+                let mut file = NamedTempFile::new_in(parent)?;
+                serde_json::to_writer_pretty(&mut file, &current.settings)?;
+                file.as_file().sync_all()?;
+                file.persist_noclobber(path)?;
+                return Ok(current);
+            }
+            Err(error) => return Err(error.into()),
+            Ok(meta) if !meta.is_file() => return Err("Expected regular device settings".into()),
+            Ok(_) => {}
+        }
+        let input = fs::read(path)?;
+        let mut parsed: Value = serde_json::from_slice(&input)?;
+        migrate(&mut parsed, version);
+        remove_extras(
+            &mut parsed,
+            &SCHEMA["components"]["schemas"]["Configuration"],
+        );
+        if parsed["embedded"] != true || !CONFIG.is_valid(&parsed) {
+            return Err("Invalid embedded device configuration".into());
+        }
+        merge(&mut current.settings, parsed);
+        if serde_json::to_vec_pretty(&current.settings)? != input {
+            current.save(&current.settings)?;
+        }
+        Ok(current)
+    }
+
     pub fn load(path: &Path, version: &Value) -> Result<Self, Error> {
         let mut config = Self {
             path: path.into(),

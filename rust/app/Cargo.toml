@@ -8,6 +8,7 @@ license = "Apache-2.0"
 description = "Local Valetudo HTTP service and robot runtime"
 
 [features]
+low-memory = []
 default = ["universal"]
 universal = ["roborock", "dreame", "viomi", "midea", "simulator"]
 roborock = ["valetudo-robot/roborock", "valetudo-mqtt/roborock", "valetudo-services/roborock", "valetudo-drivers/roborock"]

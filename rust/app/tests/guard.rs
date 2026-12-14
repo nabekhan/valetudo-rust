@@ -92,3 +92,13 @@ fn real_http_startup_confirms_trial() {
     .unwrap();
     assert!(child.wait().unwrap().success());
 }
+
+#[test]
+fn corrupt_trial_never_executes_and_restores_verified_previous() {
+    let dir = tempfile::tempdir().unwrap();
+    let target = prepare(dir.path(), b"#!/bin/sh\nexit 9\n");
+    file(&target, b"#!/bin/sh\nexit 13\n");
+    assert_eq!(guard(&target).status().unwrap().code(), Some(17));
+    assert!(!sibling(&target, ".pending").exists());
+    assert_eq!(guard(&target).status().unwrap().code(), Some(17));
+}
