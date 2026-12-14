@@ -28,7 +28,7 @@ python3 rust/checks/package.py
 python3 rust/checks/device_smoke.py
 ```
 
-The standalone tests replay recorded JavaScript outputs for telemetry, maps, timers, dialogue, and audio. To check those fixtures against the original implementation, run `sh rust/checks/references.sh /path/to/Valetudo` with the combined checkout at `7154fbd1` and its npm dependencies installed.
+The standalone tests replay recorded JavaScript outputs for telemetry, maps, timers, dialogue, and audio. To check those fixtures against the original implementation, run `sh rust/checks/references.sh /path/to/Valetudo` with the original JavaScript checkout and its npm dependencies installed.
 
 [The code map](rust/MAP.md) covers the seven Cargo projects. The migration reports and ArchMe snapshot describe the [original combined checkout](https://github.com/nabekhan/Valetudo/tree/7154fbd19d7491f578798b8510a5780915006a7a). For live HTTP, timer, MQTT and map comparisons, run `sh rust/checks/compare-upstream.sh /path/to/Valetudo` against a built JavaScript checkout. This repository keeps the assets, schemas, and test fixtures needed by Rust under their original paths in `backend/` and `frontend/`.
 

@@ -1,10 +1,24 @@
 #!/bin/sh
-# Compare frozen fixtures against a combined Valetudo checkout with npm dependencies.
+# Compare frozen fixtures against a JavaScript Valetudo checkout with npm dependencies.
 set -eu
 port=$(cd "$(dirname "$0")/.." && pwd)
-original=$(cd "${1:?Pass the path to the combined Valetudo checkout}/rust" && pwd)
+source_root=$(cd "${1:?Pass the path to the JavaScript Valetudo checkout}" && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+# Stage only the reference programs. The JavaScript checkout stays read-only.
+original="$tmp/rust"
+for entry in backend frontend node_modules; do
+    test -d "$source_root/$entry"
+    ln -s "$source_root/$entry" "$tmp/$entry"
+done
+for crate in services drivers protocols browser; do
+    mkdir -p "$original/$crate/tests"
+done
+for file in services/tests/scheduler.cjs drivers/tests/miio_telemetry.cjs \
+        drivers/tests/midea_telemetry.cjs drivers/tests/events.cjs drivers/tests/events.json \
+        protocols/tests/map_oracle.cjs browser/tests/eliza-reference.mjs browser/tests/xm-reference.mjs; do
+    cp "$port/$file" "$original/$file"
+done
 compare() {
     expected=$1
     shift
