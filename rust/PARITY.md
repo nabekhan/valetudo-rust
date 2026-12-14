@@ -68,3 +68,61 @@ The debug build includes the fixes. To refresh the independent executable
 with the embedded Rust browser, follow [PACKAGING.md](PACKAGING.md).
 The native package and original npm entry points are unchanged by these
 checks.
+
+## Source inventory and audit
+
+Use Python 3.9+ on a Unix host, Node with the original checkout's installed
+dependencies (including TypeScript), and generated Midea protobufs. Run from
+the Rust repository root. The tracker checks for a clean original at
+`8d38e5f5e57a5fc9c526d1a19d15505f4ab8c65b`. Keep the reference read-only.
+The checks never launch a device or bind a service.
+
+```sh
+export VALETUDO_ORIGINAL="$HOME/Valetudo"
+python3 -B rust/checks/parity.py init
+python3 -B rust/checks/parity.py matrix
+python3 -B rust/checks/parity.py inspect --case 'export/BasicControlCapability'
+python3 -B rust/checks/parity.py audit
+python3 -B rust/checks/parity_test.py --coverage rust/app/target/coverage.json
+```
+
+The default journal is `rust/app/target/parity.json`. Use the same
+`--state PATH` on each command to select another journal under that directory
+or in external scratch space. Keep previous journals when switching revisions.
+Each invocation rebuilds the reference inventory and checks both Git revisions
+and a digest of candidate files, including untracked, nonignored files.
+A changed candidate needs a fresh journal. The original's ignored build
+artifacts and installed dependencies are local prerequisites. Rebuild them
+from the pin before making release claims.
+
+The matrix constructs each exported robot offline in both modes, using the
+transport doubles from `robot/tools/profiles.cjs` in a temporary directory.
+It compares identity, ordered capability lists and individual declarations
+with the Rust profiles. The separate behavior IDs remain unknown. The export
+list includes base classes. The endpoint list expands the Express mounts,
+shared and inherited handlers, model routes and private cloud listeners.
+Config IDs are JSON pointers into the shared fresh-install defaults for each
+build. Environment overrides and migration require separate observations.
+The TypeScript parser indexes JSX callbacks and navigation, mutation and event
+calls, lifecycle methods, event edges, timers and state assignments. Stable
+site IDs use path, expression digest and occurrence among identical expressions.
+These are source sites. Branch combinations and dynamic actions require
+additional discovery. A successful inspect checks the source fixture and
+shows the last observation or unknown.
+
+Use `python3 -B rust/checks/parity.py observe --observations FILE` to import
+a completed comparison from a trusted local runner. Copy the exact
+`candidate` object from init into FILE. The other field, `results`, maps
+case IDs to records with `status` equal to `completed`, a reproducible
+`command`, a redacted `fixture` identifier and the two non-null JSON
+observations `original` and `rust`. Use the matrix for declarations.
+Keep raw evidence separately. The importer hashes both values, records
+differences and trusts the runner's provenance. Never submit placeholders,
+skips or registration results for behavior. Commands are metadata only.
+Each batch commits atomically under a lock. Retry identical batches after
+an interruption. Conflicting results require investigation and a new journal.
+
+Audit emits per-domain counts and outstanding IDs. It fails on missing,
+altered, duplicate, stale, unequal or unknown cases. The integration test
+expects a failing final audit while behavior is unknown. The omission and
+interruption demonstrations use disposable journals.

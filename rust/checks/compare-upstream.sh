@@ -12,6 +12,7 @@ export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/rust/app/target}"
 cargo build --locked --manifest-path rust/app/Cargo.toml
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
+python3 -B rust/checks/parity.py matrix --original "$original" --state "$stage/parity.json"
 mkdir -p "$stage/rust/checks" "$stage/rust/app/target/debug"
 # The two clones have different checkout times. Compare identical bytes
 # with the same mtime so sendFile validators are tested on equal inputs.

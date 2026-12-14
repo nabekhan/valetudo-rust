@@ -1,0 +1,49 @@
+// Parse only tracked files from the pinned checkout. Never start the application.
+const fs = require("node:fs");
+const path = require("node:path");
+const ts = require(path.resolve("node_modules/typescript"));
+const sites = [];
+for (const file of JSON.parse(fs.readFileSync(0, "utf8"))) {
+    const source = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+    if (source.parseDiagnostics.length) throw Error("Cannot parse " + file);
+    const ui = file.startsWith("frontend/");
+    function visit(node) {
+        function add(kind, name, value = "") {
+            const line = source.getLineAndCharacterOfPosition(node.getStart()).line + 1;
+            sites.push({file, line, kind, name, value});
+        }
+        if (ui && ts.isJsxAttribute(node)) {
+            const key = node.name.getText();
+            if (/^on[A-Z]/.test(key) || ["path", "to", "href"].includes(key)) {
+                add("ui", node.parent.parent.tagName.getText() + "." + key, node.initializer?.getText());
+            }
+        }
+        if (ts.isCallExpression(node)) {
+            const expr = node.expression.getText();
+            const fn = expr.split(".").pop();
+            const arg = node.arguments[0];
+            if (!ui && /^(?:this\.(?:app|router|expressApp)|app)\.(get|put|delete|post|patch|all|use|head|options)$/.test(expr)) {
+                if (arg && ts.isStringLiteral(arg)) {
+                    add(fn === "use" ? "mount" : "endpoint", fn, arg.text);
+                } else if (fn !== "use") throw Error("Dynamic endpoint " + file);
+            }
+            if (!ui && expr === "express.static") add("endpoint", "static", "/");
+            if (ui && /^(navigate|mutate|mutateAsync|addEventListener|dispatchEvent|pushState|replaceState)$/.test(fn)) {
+                add("ui", expr, node.arguments.map(a => a.getText()).join(", "));
+            }
+            if (!ui && /^(on|once|emit|addListener|removeListener|off|startup|shutdown|start|stop|connect|disconnect|reconnect|close|destroy|reset|exit|restart|setTimeout|setInterval|clearInterval|clearTimeout|updateState|setState|setStatus|transitionTo)$/.test(fn)) {
+                add("lifecycle", expr, arg && !ts.isFunctionLike(arg) ? arg.getText() : "");
+            }
+        }
+        if (!ui && ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken
+            && /\.(state|status|[a-zA-Z]+State|[a-zA-Z]+Status|busy|connected|running|initialized|active|enabled)$/i.test(node.left.getText())) {
+            add("lifecycle", node.left.getText(), node.right.getText());
+        }
+        if (!ui && ts.isMethodDeclaration(node) && /^(startup|shutdown|start|stop|init|connect|disconnect|reset|restart|destroy|close)$/.test(node.name.getText())) {
+            add("lifecycle", "method." + node.name.getText());
+        }
+        ts.forEachChild(node, visit);
+    }
+    visit(source);
+}
+process.stdout.write(JSON.stringify(sites));
