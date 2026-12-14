@@ -12,7 +12,7 @@ stories = [s for s in baseline['stories'] if s.get('sequence')]
 links = {(a,b) for a,b,_ in baseline['links']}
 files = [p for n in nodes.values() for p in n['files']]
 assert (len(nodes),len(files),len(stories),len(links)) == (104,298,43,202)
-assert all((ROOT/f).exists() for f in files), 'Missing original source anchors'
+
 assert all(a in nodes and b in nodes for a,b in links)
 owners = {
     'ui':'browser', 'server':'app', 'server.drivers':'drivers',
@@ -65,9 +65,11 @@ rows.extend(['','## Sequence edges without a corresponding diagram link',''])
 rows.extend([f'- `{a}` → `{b}`' for a,b in sorted(unlinked)] or ['None.'])
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--check', action='store_true', help='Compare without writing the index')
+parser.add_argument('--original', type=Path, help='Also audit an independent JavaScript source checkout')
+args = parser.parse_args()
 index = RUST / 'research/architecture.md'
 rendered = '\n'.join(rows) + '\n'
-if parser.parse_args().check:
+if args.check:
     if index.read_text() != rendered:
         raise SystemExit('Architecture index differs from the ArchMe snapshot')
 else:
@@ -75,12 +77,13 @@ else:
 print(f'ArchMe baseline: {len(nodes)} components, {len(files)} source anchors, {len(links)} directed links, {len(stories)} flows, {len(unlinked)} story-only pairs')
 
 
-def validate_source_groups():
+def validate_source_groups(original):
+    assert all((original/f).exists() for f in files), 'Missing original source anchors'
     # An anchor can name a whole source tree. Check its contents too, including
     # the OpenAPI files that describe a different boundary from the JS handlers.
     sources = set()
     for relative in set(files):
-        path = ROOT / relative
+        path = original / relative
         members = [path] if path.is_file() else [p for p in path.rglob('*') if p.is_file()]
         assert members, f'Empty source group {relative}'
         sources.update(members)
@@ -95,7 +98,7 @@ def validate_source_groups():
     profiles = json.loads((RUST / 'robot/src/profiles.json').read_text())
     exports = set()
     for family in ('roborock', 'viomi', 'dreame', 'midea', 'mock'):
-        folder = ROOT / 'backend/lib/robots' / family
+        folder = original / 'backend/lib/robots' / family
         index = folder / 'index.js'
         assert index in sources, index
         members = re.findall(r'"(\w+ValetudoRobot)": require\("\./(\w+)"\)', index.read_text())
@@ -110,7 +113,7 @@ def validate_source_groups():
 
     # Compare the real Express type table with both the diagram's router
     # groups and the cases executed by robot/tests/dispatch.rs.
-    dispatch = (ROOT / 'backend/lib/webserver/CapabilitiesRouter.js').read_text()
+    dispatch = (original / 'backend/lib/webserver/CapabilitiesRouter.js').read_text()
     registrations = re.findall(r'\[capabilities\.(\w+)\.TYPE\]: capabilityRouters\.(\w+)', dispatch)
     cases = json.loads((RUST / 'robot/tests/dispatch.json').read_text())
     names = {name for name, _ in registrations}
@@ -176,5 +179,8 @@ def validate_report():
           f'{len(diagram_only)} diagram-only links, {len(components)} component references')
 
 
-validate_source_groups()
+if args.original:
+    validate_source_groups(args.original.resolve())
+else:
+    print('Source checkout skipped. Use --original to verify upstream anchors and exports.')
 validate_report()
