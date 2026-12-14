@@ -1,0 +1,1 @@
+{"enabled":false,"connection":{"host":"foobar.example","port":1883,"tls":{"enabled":false,"ca":"","ignoreCertificateErrors":false},"authentication":{"credentials":{"enabled":false,"username":"","password":""},"clientCertificate":{"enabled":false,"certificate":"","key":""}}},"identity":{"identifier":""},"customizations":{"topicPrefix":""},"optionalExposedCapabilities":[]}

@@ -1,0 +1,8811 @@
+{
+  "catalog": [
+    {
+      "name": "FanSpeedControlCapability",
+      "driver": "RoborockFanSpeedControlCapability",
+      "properties": {},
+      "presets": [
+        "low",
+        "medium",
+        "high",
+        "max",
+        "off"
+      ],
+      "values": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ]
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "RoborockConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          },
+          {
+            "type": "cleaning",
+            "subType": "sensor",
+            "unit": "minutes",
+            "maxValue": 1800
+          },
+          {
+            "type": "brush",
+            "subType": "dock",
+            "unit": "percent",
+            "maxValue": 100
+          },
+          {
+            "type": "filter",
+            "subType": "dock",
+            "unit": "percent",
+            "maxValue": 100
+          },
+          {
+            "type": "bin",
+            "subType": "dock",
+            "unit": "percent",
+            "maxValue": 100
+          }
+        ]
+      }
+    },
+    {
+      "name": "BasicControlCapability",
+      "driver": "RoborockBasicControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "ZoneCleaningCapability",
+      "driver": "RoborockZoneCleaningCapability",
+      "properties": {
+        "zoneCount": {
+          "min": 1,
+          "max": 5
+        },
+        "iterationCount": {
+          "min": 1,
+          "max": 3
+        }
+      }
+    },
+    {
+      "name": "GoToLocationCapability",
+      "driver": "RoborockGoToLocationCapability",
+      "properties": {}
+    },
+    {
+      "name": "LocateCapability",
+      "driver": "RoborockLocateCapability",
+      "properties": {}
+    },
+    {
+      "name": "DoNotDisturbCapability",
+      "driver": "RoborockDoNotDisturbCapability",
+      "properties": {}
+    },
+    {
+      "name": "SpeakerVolumeControlCapability",
+      "driver": "RoborockSpeakerVolumeControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "SpeakerTestCapability",
+      "driver": "RoborockSpeakerTestCapability",
+      "properties": {}
+    },
+    {
+      "name": "VoicePackManagementCapability",
+      "driver": "RoborockVoicePackManagementCapability",
+      "properties": {}
+    },
+    {
+      "name": "TotalStatisticsCapability",
+      "driver": "RoborockTotalStatisticsCapability",
+      "properties": {
+        "availableStatistics": [
+          "time",
+          "area",
+          "count"
+        ]
+      }
+    },
+    {
+      "name": "CurrentStatisticsCapability",
+      "driver": "RoborockCurrentStatisticsCapability",
+      "properties": {
+        "availableStatistics": [
+          "time",
+          "area"
+        ]
+      }
+    },
+    {
+      "name": "WifiConfigurationCapability",
+      "driver": "RoborockWifiConfigurationCapability",
+      "properties": {
+        "provisionedReconfigurationSupported": false
+      }
+    },
+    {
+      "name": "CarpetModeControlCapability",
+      "driver": "RoborockCarpetModeControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "PersistentMapControlCapability",
+      "driver": "RoborockMultiMapPersistentMapControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapResetCapability",
+      "driver": "RoborockMultiMapMapResetCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentationCapability",
+      "driver": "RoborockMapSegmentationCapability",
+      "properties": {
+        "iterationCount": {
+          "min": 1,
+          "max": 3
+        },
+        "customOrderSupport": true
+      }
+    },
+    {
+      "name": "MapSegmentEditCapability",
+      "driver": "RoborockMapSegmentEditCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentRenameCapability",
+      "driver": "RoborockMapSegmentRenameCapability",
+      "properties": {}
+    },
+    {
+      "name": "HighResolutionManualControlCapability",
+      "driver": "RoborockHighResolutionManualControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CombinedVirtualRestrictionsCapability",
+      "driver": "RoborockCombinedVirtualRestrictionsCapability",
+      "properties": {
+        "supportedRestrictedZoneTypes": [
+          "regular",
+          "mop"
+        ]
+      }
+    },
+    {
+      "name": "WaterUsageControlCapability",
+      "driver": "RoborockWaterUsageControlCapability",
+      "properties": {},
+      "presets": [
+        "off",
+        "low",
+        "medium",
+        "high"
+      ],
+      "values": [
+        200,
+        201,
+        202,
+        203
+      ]
+    },
+    {
+      "name": "CarpetSensorModeControlCapability",
+      "driver": "RoborockCarpetSensorModeControlCapability",
+      "properties": {
+        "supportedModes": [
+          "lift",
+          "avoid",
+          "off"
+        ]
+      }
+    },
+    {
+      "name": "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "driver": "RoborockAutoEmptyDockAutoEmptyIntervalControlCapability",
+      "properties": {
+        "supportedIntervals": [
+          "off",
+          "normal"
+        ]
+      }
+    },
+    {
+      "name": "AutoEmptyDockManualTriggerCapability",
+      "driver": "RoborockAutoEmptyDockManualTriggerCapability",
+      "properties": {}
+    },
+    {
+      "name": "MopDockCleanManualTriggerCapability",
+      "driver": "RoborockMopDockCleanManualTriggerCapability",
+      "properties": {}
+    },
+    {
+      "name": "MopDockDryManualTriggerCapability",
+      "driver": "RoborockMopDockDryManualTriggerCapability",
+      "properties": {}
+    },
+    {
+      "name": "KeyLockCapability",
+      "driver": "RoborockKeyLockCapability",
+      "properties": {}
+    },
+    {
+      "name": "MappingPassCapability",
+      "driver": "RoborockMappingPassCapability",
+      "properties": {}
+    },
+    {
+      "name": "ObstacleAvoidanceControlCapability",
+      "driver": "RoborockObstacleAvoidanceControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "PetObstacleAvoidanceControlCapability",
+      "driver": "RoborockPetObstacleAvoidanceControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CollisionAvoidantNavigationControlCapability",
+      "driver": "RoborockCollisionAvoidantNavigationControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "MopDockMopAutoDryingControlCapability",
+      "driver": "RoborockMopDockMopAutoDryingControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentMaterialControlCapability",
+      "driver": "RoborockMapSegmentMaterialControlCapability",
+      "properties": {
+        "supportedMaterials": [
+          "generic",
+          "wood_horizontal",
+          "wood_vertical",
+          "tile"
+        ]
+      }
+    },
+    {
+      "name": "FloorMaterialDirectionAwareNavigationControlCapability",
+      "driver": "RoborockFloorMaterialDirectionAwareNavigationControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CleanRouteControlCapability",
+      "driver": "RoborockCleanRouteControlCapability",
+      "properties": {
+        "supportedRoutes": [
+          "normal",
+          "deep"
+        ],
+        "mopOnly": [
+          "deep"
+        ],
+        "oneTime": []
+      }
+    },
+    {
+      "name": "MopDockMopDryingTimeControlCapability",
+      "driver": "RoborockMopDockMopDryingTimeControlCapability",
+      "properties": {
+        "supportedDurations": [
+          "2h",
+          "3h",
+          "4h"
+        ]
+      }
+    },
+    {
+      "name": "AutoEmptyDockAutoEmptyDurationControlCapability",
+      "driver": "RoborockAutoEmptyDockAutoEmptyDurationControlCapability",
+      "properties": {
+        "supportedDurations": [
+          "auto",
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "b4ca6500-a461-49cb-966a-4726a33ad3df",
+          "title": "Mop Dock Mop Cleaning Mode",
+          "description": "Select how long the mop should be cleaned by the dock on each mop cleaning cycle.",
+          "options": [
+            "short",
+            "medium",
+            "long"
+          ]
+        },
+        {
+          "id": "c50d98fb-7e29-4d09-a577-70c95ac33239",
+          "title": "Mop Dock Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mop during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_min",
+            "every_10_min",
+            "every_15_min",
+            "every_20_min",
+            "every_30_min",
+            "every_45_min"
+          ]
+        },
+        {
+          "id": "57ffd1d3-306e-4451-b89c-934ec917fe7e",
+          "title": "Button LEDs",
+          "description": "Setting this to \"off\" will turn off the button LEDs of the robot when it is docked and fully charged.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WifiScanCapability",
+      "driver": "LinuxWifiScanCapability",
+      "properties": {}
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "RoborockConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          },
+          {
+            "type": "cleaning",
+            "subType": "sensor",
+            "unit": "minutes",
+            "maxValue": 1800
+          }
+        ]
+      }
+    },
+    {
+      "name": "MapSnapshotCapability",
+      "driver": "RoborockMapSnapshotCapability",
+      "properties": {}
+    },
+    {
+      "name": "CombinedVirtualRestrictionsCapability",
+      "driver": "RoborockCombinedVirtualRestrictionsCapability",
+      "properties": {
+        "supportedRestrictedZoneTypes": [
+          "regular"
+        ]
+      }
+    },
+    {
+      "name": "PersistentMapControlCapability",
+      "driver": "RoborockPersistentMapControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapResetCapability",
+      "driver": "RoborockMapResetCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentationCapability",
+      "driver": "RoborockMapSegmentSimpleCapability",
+      "properties": {
+        "iterationCount": {
+          "min": 1,
+          "max": 1
+        },
+        "customOrderSupport": false
+      }
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "RoborockConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          },
+          {
+            "type": "cleaning",
+            "subType": "sensor",
+            "unit": "minutes",
+            "maxValue": 1800
+          },
+          {
+            "type": "bin",
+            "subType": "dock",
+            "unit": "percent",
+            "maxValue": 100
+          }
+        ]
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "57ffd1d3-306e-4451-b89c-934ec917fe7e",
+          "title": "Button LEDs",
+          "description": "Setting this to \"off\" will turn off the button LEDs of the robot when it is docked and fully charged.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "57ffd1d3-306e-4451-b89c-934ec917fe7e",
+          "title": "Button LEDs",
+          "description": "Setting this to \"off\" will turn off the button LEDs of the robot when it is docked and fully charged.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "3e467ac1-7d14-4e66-b09b-8d0554a3194e",
+          "title": "Manual map segment trigger",
+          "description": "If you only see a blue map without segments, you can try to manually trigger map segmentation using this quirk.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "57ffd1d3-306e-4451-b89c-934ec917fe7e",
+          "title": "Button LEDs",
+          "description": "Setting this to \"off\" will turn off the button LEDs of the robot when it is docked and fully charged.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "1daf5179-0689-48a5-8f1b-0a23e11836dc",
+          "title": "Status LED",
+          "description": "Setting this to \"off\" will turn off the status indicator LED.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DuststreamingCapability",
+      "driver": "LinuxDuststreamingCapability",
+      "properties": {
+        "width": 640,
+        "height": 480,
+        "duststreamerInstalled": false
+      }
+    },
+    {
+      "name": "FanSpeedControlCapability",
+      "driver": "RoborockFanSpeedControlCapability",
+      "properties": {},
+      "presets": [
+        "min",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "values": [
+        1,
+        38,
+        60,
+        75,
+        100
+      ]
+    },
+    {
+      "name": "BasicControlCapability",
+      "driver": "ViomiBasicControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "OperationModeControlCapability",
+      "driver": "ViomiOperationModeControlCapability",
+      "properties": {},
+      "presets": [
+        "vacuum",
+        "vacuum_and_mop",
+        "mop"
+      ],
+      "values": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "FanSpeedControlCapability",
+      "driver": "ViomiFanSpeedControlCapability",
+      "properties": {},
+      "presets": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "WaterUsageControlCapability",
+      "driver": "ViomiWaterUsageControlCapability",
+      "properties": {},
+      "presets": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "values": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "name": "WifiConfigurationCapability",
+      "driver": "MiioWifiConfigurationCapability",
+      "properties": {
+        "provisionedReconfigurationSupported": false
+      }
+    },
+    {
+      "name": "LocateCapability",
+      "driver": "ViomiLocateCapability",
+      "properties": {}
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "ViomiConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 21600
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 10800
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 10800
+          }
+        ]
+      }
+    },
+    {
+      "name": "CurrentStatisticsCapability",
+      "driver": "ViomiCurrentStatisticsCapability",
+      "properties": {
+        "availableStatistics": [
+          "time",
+          "area"
+        ]
+      }
+    },
+    {
+      "name": "PersistentMapControlCapability",
+      "driver": "ViomiPersistentMapControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CombinedVirtualRestrictionsCapability",
+      "driver": "ViomiCombinedVirtualRestrictionsCapability",
+      "properties": {
+        "supportedRestrictedZoneTypes": [
+          "regular"
+        ]
+      }
+    },
+    {
+      "name": "ZoneCleaningCapability",
+      "driver": "ViomiZoneCleaningCapability",
+      "properties": {
+        "zoneCount": {
+          "min": 1,
+          "max": 10
+        },
+        "iterationCount": {
+          "min": 1,
+          "max": 2
+        }
+      }
+    },
+    {
+      "name": "CarpetModeControlCapability",
+      "driver": "ViomiCarpetModeControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "SpeakerTestCapability",
+      "driver": "ViomiSpeakerTestCapability",
+      "properties": {}
+    },
+    {
+      "name": "SpeakerVolumeControlCapability",
+      "driver": "ViomiSpeakerVolumeControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentationCapability",
+      "driver": "ViomiMapSegmentationCapability",
+      "properties": {
+        "iterationCount": {
+          "min": 1,
+          "max": 2
+        },
+        "customOrderSupport": false
+      }
+    },
+    {
+      "name": "MapSegmentEditCapability",
+      "driver": "ViomiMapSegmentEditCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapResetCapability",
+      "driver": "ViomiMapResetCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentRenameCapability",
+      "driver": "ViomiMapSegmentRenameCapability",
+      "properties": {}
+    },
+    {
+      "name": "DoNotDisturbCapability",
+      "driver": "ViomiDoNotDisturbCapability",
+      "properties": {}
+    },
+    {
+      "name": "ManualControlCapability",
+      "driver": "ViomiManualControlCapability",
+      "properties": {
+        "supportedMovementCommands": [
+          "forward",
+          "backward",
+          "rotate_clockwise",
+          "rotate_counterclockwise"
+        ]
+      }
+    },
+    {
+      "name": "VoicePackManagementCapability",
+      "driver": "ViomiVoicePackManagementCapability",
+      "properties": {}
+    },
+    {
+      "name": "CleanRouteControlCapability",
+      "driver": "ViomiCleanRouteControlCapability",
+      "properties": {
+        "supportedRoutes": [
+          "normal",
+          "deep"
+        ],
+        "mopOnly": [
+          "deep"
+        ],
+        "oneTime": []
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "977c5972-1f12-4ef1-9622-ce71fd085193",
+          "title": "Button LEDs",
+          "description": "Setting this to \"off\" will turn off the button LEDs.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "061b826c-417c-46a0-b6ad-807260cd4f70",
+          "title": "Vacuum only around the edges",
+          "description": "When enabled, vacuum only around the edges of the room. This only works in \"Vacuum\" mode. It will be disabled after the next cleaning operation.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BasicControlCapability",
+      "driver": "Dreame1CBasicControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "ManualControlCapability",
+      "driver": "Dreame1CManualControlCapability",
+      "properties": {
+        "supportedMovementCommands": [
+          "forward",
+          "backward",
+          "rotate_clockwise",
+          "rotate_counterclockwise"
+        ]
+      }
+    },
+    {
+      "name": "FanSpeedControlCapability",
+      "driver": "DreameFanSpeedControlCapability",
+      "properties": {},
+      "presets": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "WaterUsageControlCapability",
+      "driver": "DreameWaterUsageControlCapability",
+      "properties": {},
+      "presets": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "values": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "LocateCapability",
+      "driver": "DreameLocateCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentationCapability",
+      "driver": "DreameMapSegmentationCapability",
+      "properties": {
+        "iterationCount": {
+          "min": 1,
+          "max": 1
+        },
+        "customOrderSupport": true
+      }
+    },
+    {
+      "name": "CombinedVirtualRestrictionsCapability",
+      "driver": "DreameCombinedVirtualRestrictionsCapability",
+      "properties": {
+        "supportedRestrictedZoneTypes": [
+          "regular",
+          "mop"
+        ]
+      }
+    },
+    {
+      "name": "MapSegmentRenameCapability",
+      "driver": "DreameMapSegmentRenameCapability",
+      "properties": {}
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "Dreame1CConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          }
+        ]
+      }
+    },
+    {
+      "name": "PersistentMapControlCapability",
+      "driver": "DreamePersistentMapControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapResetCapability",
+      "driver": "DreameMapResetCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentEditCapability",
+      "driver": "DreameMapSegmentEditCapability",
+      "properties": {}
+    },
+    {
+      "name": "ZoneCleaningCapability",
+      "driver": "Dreame1CZoneCleaningCapability",
+      "properties": {
+        "zoneCount": {
+          "min": 1,
+          "max": 1
+        },
+        "iterationCount": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "name": "SpeakerVolumeControlCapability",
+      "driver": "DreameSpeakerVolumeControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "SpeakerTestCapability",
+      "driver": "DreameSpeakerTestCapability",
+      "properties": {}
+    },
+    {
+      "name": "VoicePackManagementCapability",
+      "driver": "Dreame1CVoicePackManagementCapability",
+      "properties": {}
+    },
+    {
+      "name": "TotalStatisticsCapability",
+      "driver": "DreameTotalStatisticsCapability",
+      "properties": {
+        "availableStatistics": [
+          "time",
+          "area",
+          "count"
+        ]
+      }
+    },
+    {
+      "name": "CurrentStatisticsCapability",
+      "driver": "DreameCurrentStatisticsCapability",
+      "properties": {
+        "availableStatistics": [
+          "time",
+          "area"
+        ]
+      }
+    },
+    {
+      "name": "PendingMapChangeHandlingCapability",
+      "driver": "DreamePendingMapChangeHandlingCapability",
+      "properties": {}
+    },
+    {
+      "name": "BasicControlCapability",
+      "driver": "DreameBasicControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "VoicePackManagementCapability",
+      "driver": "DreameVoicePackManagementCapability",
+      "properties": {}
+    },
+    {
+      "name": "HighResolutionManualControlCapability",
+      "driver": "DreameHighResolutionManualControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "DoNotDisturbCapability",
+      "driver": "DreameDoNotDisturbCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentationCapability",
+      "driver": "DreameMapSegmentationCapability",
+      "properties": {
+        "iterationCount": {
+          "min": 1,
+          "max": 4
+        },
+        "customOrderSupport": true
+      }
+    },
+    {
+      "name": "CarpetModeControlCapability",
+      "driver": "DreameCarpetModeControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "ZoneCleaningCapability",
+      "driver": "DreameZoneCleaningCapability",
+      "properties": {
+        "zoneCount": {
+          "min": 1,
+          "max": 1
+        },
+        "iterationCount": {
+          "min": 1,
+          "max": 4
+        }
+      }
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "DreameConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          },
+          {
+            "type": "cleaning",
+            "subType": "sensor",
+            "unit": "minutes",
+            "maxValue": 1800
+          }
+        ]
+      }
+    },
+    {
+      "name": "MappingPassCapability",
+      "driver": "DreameMappingPassCapability",
+      "properties": {}
+    },
+    {
+      "name": "ZoneCleaningCapability",
+      "driver": "DreameZoneCleaningCapability",
+      "properties": {
+        "zoneCount": {
+          "min": 1,
+          "max": 4
+        },
+        "iterationCount": {
+          "min": 1,
+          "max": 4
+        }
+      }
+    },
+    {
+      "name": "ObstacleImagesCapability",
+      "driver": "DreameObstacleImagesCapability",
+      "properties": {
+        "fileFormat": "jpg",
+        "dimensions": {
+          "width": 672,
+          "height": 504
+        }
+      }
+    },
+    {
+      "name": "KeyLockCapability",
+      "driver": "DreameKeyLockCapability",
+      "properties": {}
+    },
+    {
+      "name": "AutoEmptyDockManualTriggerCapability",
+      "driver": "DreameAutoEmptyDockManualTriggerCapability",
+      "properties": {}
+    },
+    {
+      "name": "GoToLocationCapability",
+      "driver": "DreameAICameraGoToLocationCapability",
+      "properties": {}
+    },
+    {
+      "name": "ObstacleAvoidanceControlCapability",
+      "driver": "DreameAICameraObstacleAvoidanceControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "PetObstacleAvoidanceControlCapability",
+      "driver": "DreamePetObstacleAvoidanceControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CollisionAvoidantNavigationControlCapability",
+      "driver": "DreameCollisionAvoidantNavigationControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "driver": "DreameAutoEmptyDockAutoEmptyIntervalControlCapabilityV1",
+      "properties": {
+        "supportedIntervals": [
+          "off",
+          "normal",
+          "infrequent"
+        ]
+      }
+    },
+    {
+      "name": "CleanRouteControlCapability",
+      "driver": "DreameCleanRouteControlCapabilityV1",
+      "properties": {
+        "supportedRoutes": [
+          "normal",
+          "deep"
+        ],
+        "mopOnly": [
+          "deep"
+        ],
+        "oneTime": []
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "f8cb91ab-a47a-445f-b300-0aac0d4937c0",
+          "title": "Carpet Mode Sensitivity",
+          "description": "Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "DreameConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          }
+        ]
+      }
+    },
+    {
+      "name": "OperationModeControlCapability",
+      "driver": "DreameOperationModeControlCapability",
+      "properties": {},
+      "presets": [
+        "vacuum",
+        "mop",
+        "vacuum_and_mop"
+      ],
+      "values": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "ObstacleAvoidanceControlCapability",
+      "driver": "DreameLineLaserObstacleAvoidanceControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "WaterUsageControlCapability",
+      "driver": "DreameWaterUsageControlCapability",
+      "properties": {},
+      "presets": [
+        "min",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "values": [
+        1,
+        8,
+        16,
+        24,
+        32
+      ]
+    },
+    {
+      "name": "OperationModeControlCapability",
+      "driver": "DreameOperationModeControlCapability",
+      "properties": {},
+      "presets": [
+        "vacuum_and_mop",
+        "mop",
+        "vacuum"
+      ],
+      "values": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "CarpetSensorModeControlCapability",
+      "driver": "DreameCarpetSensorModeControlCapability",
+      "properties": {
+        "supportedModes": [
+          "avoid",
+          "off",
+          "lift"
+        ]
+      }
+    },
+    {
+      "name": "MapSegmentMaterialControlCapability",
+      "driver": "DreameMapSegmentMaterialControlCapability",
+      "properties": {
+        "supportedMaterials": [
+          "generic",
+          "tile",
+          "wood_vertical",
+          "wood_horizontal"
+        ]
+      }
+    },
+    {
+      "name": "MapAnnotationsCapability",
+      "driver": "DreameMapAnnotationsCapability",
+      "properties": {
+        "supportedAnnotationTypes": [
+          "threshold"
+        ]
+      }
+    },
+    {
+      "name": "MopDockCleanManualTriggerCapability",
+      "driver": "DreameMopDockCleanManualTriggerCapability",
+      "properties": {}
+    },
+    {
+      "name": "MopDockDryManualTriggerCapability",
+      "driver": "DreameMopDockDryManualTriggerCapability",
+      "properties": {}
+    },
+    {
+      "name": "ObstacleAvoidanceControlCapability",
+      "driver": "DreameAICameraLineLaserObstacleAvoidanceControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "driver": "DreameAutoEmptyDockAutoEmptyIntervalControlCapabilityV2",
+      "properties": {
+        "supportedIntervals": [
+          "off",
+          "normal",
+          "frequent",
+          "infrequent"
+        ]
+      }
+    },
+    {
+      "name": "MopExtensionControlCapability",
+      "driver": "DreameMopExtensionControlCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "MopDockMopWashTemperatureControlCapability",
+      "driver": "DreameMopDockMopWashTemperatureControlCapabilityV1",
+      "properties": {
+        "supportedTemperatures": [
+          "cold",
+          "hot"
+        ]
+      }
+    },
+    {
+      "name": "MopTwistControlCapability",
+      "driver": "DreameMopTwistControlCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "MopExtensionFurnitureLegHandlingControlCapability",
+      "driver": "DreameMopExtensionFurnitureLegHandlingControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "MopDockMopAutoDryingControlCapability",
+      "driver": "DreameMopDockMopAutoDryingControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "FloorMaterialDirectionAwareNavigationControlCapability",
+      "driver": "DreameFloorMaterialDirectionAwareNavigationControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CleanRouteControlCapability",
+      "driver": "DreameCleanRouteControlCapabilityV2",
+      "properties": {
+        "supportedRoutes": [
+          "quick",
+          "normal",
+          "intensive",
+          "deep"
+        ],
+        "mopOnly": [
+          "intensive",
+          "deep"
+        ],
+        "oneTime": []
+      }
+    },
+    {
+      "name": "MopDockMopDryingTimeControlCapability",
+      "driver": "DreameMopDockMopDryingTimeControlCapability",
+      "properties": {
+        "supportedDurations": [
+          "2h",
+          "3h",
+          "4h"
+        ]
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "f8cb91ab-a47a-445f-b300-0aac0d4937c0",
+          "title": "Carpet Mode Sensitivity",
+          "description": "Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "a2a03d42-c710-45e5-b53a-4bc62778589f",
+          "title": "Detergent",
+          "description": "Select if the Dock should automatically add detergent to the water",
+          "options": [
+            "on",
+            "off",
+            "Missing detergent cartridge"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        },
+        {
+          "id": "ae753798-aa4f-4b35-a60c-91e7e5ae76f3",
+          "title": "Mop Dock Auto Repair",
+          "description": "If the mops don't stay wet during cleaning, there might be air in the system,preventing the water tank in the robot from being filled. In that case, try running this a few times.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "3e1b0851-3a5a-4943-bea6-dea3d7284bff",
+          "title": "Drain internal water tank",
+          "description": "Drain the internal water tank of the robot into the dock. This can be useful if the robot is to be transported or stored for a while. May take up to 3 minutes.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "9450a668-88d7-4ff3-9455-a78b485fb33b",
+          "title": "Deep carpet cleaning",
+          "description": "When enabled, the robot will automatically slowly clean detected carpets with twice the cleanup passes in alternating directions.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "2d4ce805-ebf7-4dcf-b919-c5fe4d4f2de3",
+          "title": "Mop Dock Mop Wash Intensity",
+          "description": "Higher settings mean more water and longer wash cycles.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "42c7db4b-2cad-4801-a526-44de8944a41f",
+          "title": "Mop Dock Cleaning Process",
+          "description": "Trigger a manual base cleaning. The robot needs to be docked. Keep a brush ready and follow the instructions the robot will give you.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "86094736-d66e-40c3-807c-3f5ef33cbf09",
+          "title": "Water Hookup Test",
+          "description": "Test if the permanent water hookup has been installed correctly. Listen to the robots' voice prompts for status updates. If errors should occur, they will be raised as ValetudoEvents.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "8f6a7013-794e-40d9-9bbe-8fdeed7c0b9d",
+          "title": "Edge Extension: Frequency",
+          "description": "Select when/how often mop and side brush (each when enabled) should be extended to increase coverage in corners and close to walls.",
+          "options": [
+            "automatic",
+            "each_cleanup",
+            "every_7_days"
+          ]
+        },
+        {
+          "id": "3d6cd658-c72a-48d9-ba54-38cf2d26e2f6",
+          "title": "Carpet First",
+          "description": "When enabled, the robot will first clean all carpet areas before then continuing with the rest of the cleanup.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "017c40b7-dc24-48e8-a6e0-19d66528fa6d",
+          "title": "Fan Speed Turbo",
+          "description": "When enabled, the next cleanup will be done with even higher suction power. Disables itself afterwards.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "DreameConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          },
+          {
+            "type": "cleaning",
+            "subType": "sensor",
+            "unit": "minutes",
+            "maxValue": 1800
+          },
+          {
+            "type": "mop",
+            "subType": "all",
+            "unit": "minutes",
+            "maxValue": 4800
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "DreameConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          },
+          {
+            "type": "cleaning",
+            "subType": "sensor",
+            "unit": "minutes",
+            "maxValue": 1800
+          },
+          {
+            "type": "mop",
+            "subType": "all",
+            "unit": "minutes",
+            "maxValue": 4800
+          },
+          {
+            "type": "detergent",
+            "subType": "dock",
+            "unit": "percent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MopTwistControlCapability",
+      "driver": "DreameMopTwistControlCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "f8cb91ab-a47a-445f-b300-0aac0d4937c0",
+          "title": "Carpet Mode Sensitivity",
+          "description": "Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "a2a03d42-c710-45e5-b53a-4bc62778589f",
+          "title": "Detergent",
+          "description": "Select if the Dock should automatically add detergent to the water",
+          "options": [
+            "on",
+            "off",
+            "Missing detergent cartridge"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        },
+        {
+          "id": "ae753798-aa4f-4b35-a60c-91e7e5ae76f3",
+          "title": "Mop Dock Auto Repair",
+          "description": "If the mops don't stay wet during cleaning, there might be air in the system,preventing the water tank in the robot from being filled. In that case, try running this a few times.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "3e1b0851-3a5a-4943-bea6-dea3d7284bff",
+          "title": "Drain internal water tank",
+          "description": "Drain the internal water tank of the robot into the dock. This can be useful if the robot is to be transported or stored for a while. May take up to 3 minutes.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "86094736-d66e-40c3-807c-3f5ef33cbf09",
+          "title": "Water Hookup Test",
+          "description": "Test if the permanent water hookup has been installed correctly. Listen to the robots' voice prompts for status updates. If errors should occur, they will be raised as ValetudoEvents.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "017c40b7-dc24-48e8-a6e0-19d66528fa6d",
+          "title": "Fan Speed Turbo",
+          "description": "When enabled, the next cleanup will be done with even higher suction power. Disables itself afterwards.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "f8cb91ab-a47a-445f-b300-0aac0d4937c0",
+          "title": "Carpet Mode Sensitivity",
+          "description": "Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        },
+        {
+          "id": "ae753798-aa4f-4b35-a60c-91e7e5ae76f3",
+          "title": "Mop Dock Auto Repair",
+          "description": "If the mops don't stay wet during cleaning, there might be air in the system,preventing the water tank in the robot from being filled. In that case, try running this a few times.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "3e1b0851-3a5a-4943-bea6-dea3d7284bff",
+          "title": "Drain internal water tank",
+          "description": "Drain the internal water tank of the robot into the dock. This can be useful if the robot is to be transported or stored for a while. May take up to 3 minutes.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "42c7db4b-2cad-4801-a526-44de8944a41f",
+          "title": "Mop Dock Cleaning Process",
+          "description": "Trigger a manual base cleaning. The robot needs to be docked. Keep a brush ready and follow the instructions the robot will give you.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "017c40b7-dc24-48e8-a6e0-19d66528fa6d",
+          "title": "Fan Speed Turbo",
+          "description": "When enabled, the next cleanup will be done with even higher suction power. Disables itself afterwards.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OperationModeControlCapability",
+      "driver": "DreameOperationModeControlCapability",
+      "properties": {},
+      "presets": [
+        "vacuum_and_mop",
+        "mop",
+        "vacuum",
+        "vacuum_then_mop"
+      ],
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "CarpetSensorModeControlCapability",
+      "driver": "DreameCarpetSensorModeControlCapability",
+      "properties": {
+        "supportedModes": [
+          "avoid",
+          "off",
+          "lift",
+          "detach"
+        ]
+      }
+    },
+    {
+      "name": "MopExtensionControlCapability",
+      "driver": "DreameMopExtensionControlCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "CameraLightControlCapability",
+      "driver": "DreameCameraLightControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "f8cb91ab-a47a-445f-b300-0aac0d4937c0",
+          "title": "Carpet Mode Sensitivity",
+          "description": "Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "a2a03d42-c710-45e5-b53a-4bc62778589f",
+          "title": "Detergent",
+          "description": "Select if the Dock should automatically add detergent to the water",
+          "options": [
+            "on",
+            "off",
+            "Missing detergent cartridge"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        },
+        {
+          "id": "ae753798-aa4f-4b35-a60c-91e7e5ae76f3",
+          "title": "Mop Dock Auto Repair",
+          "description": "If the mops don't stay wet during cleaning, there might be air in the system,preventing the water tank in the robot from being filled. In that case, try running this a few times.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "3e1b0851-3a5a-4943-bea6-dea3d7284bff",
+          "title": "Drain internal water tank",
+          "description": "Drain the internal water tank of the robot into the dock. This can be useful if the robot is to be transported or stored for a while. May take up to 3 minutes.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "9450a668-88d7-4ff3-9455-a78b485fb33b",
+          "title": "Deep carpet cleaning",
+          "description": "When enabled, the robot will automatically slowly clean detected carpets with twice the cleanup passes in alternating directions.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "2d4ce805-ebf7-4dcf-b919-c5fe4d4f2de3",
+          "title": "Mop Dock Mop Wash Intensity",
+          "description": "Higher settings mean more water and longer wash cycles.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "4a52e16b-3c73-479d-b308-7f0bbdde0884",
+          "title": "Detach Mops",
+          "description": "When enabled, the robot will leave the mop pads in the dock when running a vacuum-only cleanup.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "42c7db4b-2cad-4801-a526-44de8944a41f",
+          "title": "Mop Dock Cleaning Process",
+          "description": "Trigger a manual base cleaning. The robot needs to be docked. Keep a brush ready and follow the instructions the robot will give you.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "86094736-d66e-40c3-807c-3f5ef33cbf09",
+          "title": "Water Hookup Test",
+          "description": "Test if the permanent water hookup has been installed correctly. Listen to the robots' voice prompts for status updates. If errors should occur, they will be raised as ValetudoEvents.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "3d6cd658-c72a-48d9-ba54-38cf2d26e2f6",
+          "title": "Carpet First",
+          "description": "When enabled, the robot will first clean all carpet areas before then continuing with the rest of the cleanup.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "017c40b7-dc24-48e8-a6e0-19d66528fa6d",
+          "title": "Fan Speed Turbo",
+          "description": "When enabled, the next cleanup will be done with even higher suction power. Disables itself afterwards.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "DreameConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          },
+          {
+            "type": "cleaning",
+            "subType": "sensor",
+            "unit": "minutes",
+            "maxValue": 1800
+          },
+          {
+            "type": "cleaning",
+            "subType": "wheel",
+            "unit": "minutes",
+            "maxValue": 1800
+          }
+        ]
+      }
+    },
+    {
+      "name": "MapSegmentMaterialControlCapability",
+      "driver": "DreameMapSegmentMaterialControlCapability",
+      "properties": {
+        "supportedMaterials": [
+          "generic",
+          "tile",
+          "wood_vertical",
+          "wood_horizontal",
+          "carpet",
+          "carpet_low",
+          "carpet_high"
+        ]
+      }
+    },
+    {
+      "name": "MapAnnotationsCapability",
+      "driver": "DreameMapAnnotationsCapability",
+      "properties": {
+        "supportedAnnotationTypes": [
+          "threshold",
+          "curtain",
+          "ramp"
+        ]
+      }
+    },
+    {
+      "name": "MopDockMopWashTemperatureControlCapability",
+      "driver": "DreameMopDockMopWashTemperatureControlCapabilityV2",
+      "properties": {
+        "supportedTemperatures": [
+          "cold",
+          "warm",
+          "hot",
+          "scalding"
+        ]
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "f8cb91ab-a47a-445f-b300-0aac0d4937c0",
+          "title": "Carpet Mode Sensitivity",
+          "description": "Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "a2a03d42-c710-45e5-b53a-4bc62778589f",
+          "title": "Detergent",
+          "description": "Select if the Dock should automatically add detergent to the water",
+          "options": [
+            "on",
+            "off",
+            "Missing detergent cartridge"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        },
+        {
+          "id": "ae753798-aa4f-4b35-a60c-91e7e5ae76f3",
+          "title": "Mop Dock Auto Repair",
+          "description": "If the mops don't stay wet during cleaning, there might be air in the system,preventing the water tank in the robot from being filled. In that case, try running this a few times.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "3e1b0851-3a5a-4943-bea6-dea3d7284bff",
+          "title": "Drain internal water tank",
+          "description": "Drain the internal water tank of the robot into the dock. This can be useful if the robot is to be transported or stored for a while. May take up to 3 minutes.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "9450a668-88d7-4ff3-9455-a78b485fb33b",
+          "title": "Deep carpet cleaning",
+          "description": "When enabled, the robot will automatically slowly clean detected carpets with twice the cleanup passes in alternating directions.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "2d4ce805-ebf7-4dcf-b919-c5fe4d4f2de3",
+          "title": "Mop Dock Mop Wash Intensity",
+          "description": "Higher settings mean more water and longer wash cycles.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "e560d60c-76de-4ccc-8c01-8ccbcece850e",
+          "title": "Edge Extension: Side Brush",
+          "description": "Automatically extend the side brush to further reach into corners or below furniture.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "8f6a7013-794e-40d9-9bbe-8fdeed7c0b9d",
+          "title": "Edge Extension: Frequency",
+          "description": "Select when/how often mop and side brush (each when enabled) should be extended to increase coverage in corners and close to walls.",
+          "options": [
+            "automatic",
+            "each_cleanup",
+            "every_7_days"
+          ]
+        },
+        {
+          "id": "4a52e16b-3c73-479d-b308-7f0bbdde0884",
+          "title": "Detach Mops",
+          "description": "When enabled, the robot will leave the mop pads in the dock when running a vacuum-only cleanup.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "42c7db4b-2cad-4801-a526-44de8944a41f",
+          "title": "Mop Dock Cleaning Process",
+          "description": "Trigger a manual base cleaning. The robot needs to be docked. Keep a brush ready and follow the instructions the robot will give you.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "86094736-d66e-40c3-807c-3f5ef33cbf09",
+          "title": "Water Hookup Test",
+          "description": "Test if the permanent water hookup has been installed correctly. Listen to the robots' voice prompts for status updates. If errors should occur, they will be raised as ValetudoEvents.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "d23d7e7e-ef74-42a6-8a0a-4163742e437b",
+          "title": "Side Brush on Carpet",
+          "description": "Select if the side brush should spin when cleaning carpets.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "3d6cd658-c72a-48d9-ba54-38cf2d26e2f6",
+          "title": "Carpet First",
+          "description": "When enabled, the robot will first clean all carpet areas before then continuing with the rest of the cleanup.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "017c40b7-dc24-48e8-a6e0-19d66528fa6d",
+          "title": "Fan Speed Turbo",
+          "description": "When enabled, the next cleanup will be done with even higher suction power. Disables itself afterwards.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "f8cb91ab-a47a-445f-b300-0aac0d4937c0",
+          "title": "Carpet Mode Sensitivity",
+          "description": "Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "a2a03d42-c710-45e5-b53a-4bc62778589f",
+          "title": "Detergent",
+          "description": "Select if the Dock should automatically add detergent to the water",
+          "options": [
+            "on",
+            "off",
+            "Missing detergent cartridge"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        },
+        {
+          "id": "ae753798-aa4f-4b35-a60c-91e7e5ae76f3",
+          "title": "Mop Dock Auto Repair",
+          "description": "If the mops don't stay wet during cleaning, there might be air in the system,preventing the water tank in the robot from being filled. In that case, try running this a few times.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "3e1b0851-3a5a-4943-bea6-dea3d7284bff",
+          "title": "Drain internal water tank",
+          "description": "Drain the internal water tank of the robot into the dock. This can be useful if the robot is to be transported or stored for a while. May take up to 3 minutes.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "9450a668-88d7-4ff3-9455-a78b485fb33b",
+          "title": "Deep carpet cleaning",
+          "description": "When enabled, the robot will automatically slowly clean detected carpets with twice the cleanup passes in alternating directions.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "2d4ce805-ebf7-4dcf-b919-c5fe4d4f2de3",
+          "title": "Mop Dock Mop Wash Intensity",
+          "description": "Higher settings mean more water and longer wash cycles.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "e560d60c-76de-4ccc-8c01-8ccbcece850e",
+          "title": "Edge Extension: Side Brush",
+          "description": "Automatically extend the side brush to further reach into corners or below furniture.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "8f6a7013-794e-40d9-9bbe-8fdeed7c0b9d",
+          "title": "Edge Extension: Frequency",
+          "description": "Select when/how often mop and side brush (each when enabled) should be extended to increase coverage in corners and close to walls.",
+          "options": [
+            "automatic",
+            "each_cleanup",
+            "every_7_days"
+          ]
+        },
+        {
+          "id": "42c7db4b-2cad-4801-a526-44de8944a41f",
+          "title": "Mop Dock Cleaning Process",
+          "description": "Trigger a manual base cleaning. The robot needs to be docked. Keep a brush ready and follow the instructions the robot will give you.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "86094736-d66e-40c3-807c-3f5ef33cbf09",
+          "title": "Water Hookup Test",
+          "description": "Test if the permanent water hookup has been installed correctly. Listen to the robots' voice prompts for status updates. If errors should occur, they will be raised as ValetudoEvents.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "d23d7e7e-ef74-42a6-8a0a-4163742e437b",
+          "title": "Side Brush on Carpet",
+          "description": "Select if the side brush should spin when cleaning carpets.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "3d6cd658-c72a-48d9-ba54-38cf2d26e2f6",
+          "title": "Carpet First",
+          "description": "When enabled, the robot will first clean all carpet areas before then continuing with the rest of the cleanup.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "017c40b7-dc24-48e8-a6e0-19d66528fa6d",
+          "title": "Fan Speed Turbo",
+          "description": "When enabled, the next cleanup will be done with even higher suction power. Disables itself afterwards.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CleanRouteControlCapability",
+      "driver": "DreameCleanRouteControlCapabilityV2",
+      "properties": {
+        "supportedRoutes": [
+          "normal",
+          "intensive",
+          "deep"
+        ],
+        "mopOnly": [
+          "intensive",
+          "deep"
+        ],
+        "oneTime": []
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "f8cb91ab-a47a-445f-b300-0aac0d4937c0",
+          "title": "Carpet Mode Sensitivity",
+          "description": "Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "a2a03d42-c710-45e5-b53a-4bc62778589f",
+          "title": "Detergent",
+          "description": "Select if the Dock should automatically add detergent to the water",
+          "options": [
+            "on",
+            "off",
+            "Missing detergent cartridge"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        },
+        {
+          "id": "ae753798-aa4f-4b35-a60c-91e7e5ae76f3",
+          "title": "Mop Dock Auto Repair",
+          "description": "If the mops don't stay wet during cleaning, there might be air in the system,preventing the water tank in the robot from being filled. In that case, try running this a few times.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "3e1b0851-3a5a-4943-bea6-dea3d7284bff",
+          "title": "Drain internal water tank",
+          "description": "Drain the internal water tank of the robot into the dock. This can be useful if the robot is to be transported or stored for a while. May take up to 3 minutes.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "9450a668-88d7-4ff3-9455-a78b485fb33b",
+          "title": "Deep carpet cleaning",
+          "description": "When enabled, the robot will automatically slowly clean detected carpets with twice the cleanup passes in alternating directions.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "2d4ce805-ebf7-4dcf-b919-c5fe4d4f2de3",
+          "title": "Mop Dock Mop Wash Intensity",
+          "description": "Higher settings mean more water and longer wash cycles.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "42c7db4b-2cad-4801-a526-44de8944a41f",
+          "title": "Mop Dock Cleaning Process",
+          "description": "Trigger a manual base cleaning. The robot needs to be docked. Keep a brush ready and follow the instructions the robot will give you.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "86094736-d66e-40c3-807c-3f5ef33cbf09",
+          "title": "Water Hookup Test",
+          "description": "Test if the permanent water hookup has been installed correctly. Listen to the robots' voice prompts for status updates. If errors should occur, they will be raised as ValetudoEvents.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "017c40b7-dc24-48e8-a6e0-19d66528fa6d",
+          "title": "Fan Speed Turbo",
+          "description": "When enabled, the next cleanup will be done with even higher suction power. Disables itself afterwards.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ObstacleImagesCapability",
+      "driver": "DreameObstacleImagesCapability",
+      "properties": {
+        "fileFormat": "jpg",
+        "dimensions": {
+          "width": 512,
+          "height": 384
+        }
+      }
+    },
+    {
+      "name": "MopDockMopDryingTimeControlCapability",
+      "driver": "DreameMopDockMopDryingTimeControlCapability",
+      "properties": {
+        "supportedDurations": [
+          "2h",
+          "3h",
+          "4h",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "f8cb91ab-a47a-445f-b300-0aac0d4937c0",
+          "title": "Carpet Mode Sensitivity",
+          "description": "Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "a2a03d42-c710-45e5-b53a-4bc62778589f",
+          "title": "Detergent",
+          "description": "Select if the Dock should automatically add detergent to the water",
+          "options": [
+            "on",
+            "off",
+            "Missing detergent cartridge"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        },
+        {
+          "id": "ae753798-aa4f-4b35-a60c-91e7e5ae76f3",
+          "title": "Mop Dock Auto Repair",
+          "description": "If the mops don't stay wet during cleaning, there might be air in the system,preventing the water tank in the robot from being filled. In that case, try running this a few times.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "3e1b0851-3a5a-4943-bea6-dea3d7284bff",
+          "title": "Drain internal water tank",
+          "description": "Drain the internal water tank of the robot into the dock. This can be useful if the robot is to be transported or stored for a while. May take up to 3 minutes.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "9450a668-88d7-4ff3-9455-a78b485fb33b",
+          "title": "Deep carpet cleaning",
+          "description": "When enabled, the robot will automatically slowly clean detected carpets with twice the cleanup passes in alternating directions.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "2d4ce805-ebf7-4dcf-b919-c5fe4d4f2de3",
+          "title": "Mop Dock Mop Wash Intensity",
+          "description": "Higher settings mean more water and longer wash cycles.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "e560d60c-76de-4ccc-8c01-8ccbcece850e",
+          "title": "Edge Extension: Side Brush",
+          "description": "Automatically extend the side brush to further reach into corners or below furniture.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "8f6a7013-794e-40d9-9bbe-8fdeed7c0b9d",
+          "title": "Edge Extension: Frequency",
+          "description": "Select when/how often mop and side brush (each when enabled) should be extended to increase coverage in corners and close to walls.",
+          "options": [
+            "automatic",
+            "each_cleanup",
+            "every_7_days"
+          ]
+        },
+        {
+          "id": "4a52e16b-3c73-479d-b308-7f0bbdde0884",
+          "title": "Detach Mops",
+          "description": "When enabled, the robot will leave the mop pads in the dock when running a vacuum-only cleanup.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "42c7db4b-2cad-4801-a526-44de8944a41f",
+          "title": "Mop Dock Cleaning Process",
+          "description": "Trigger a manual base cleaning. The robot needs to be docked. Keep a brush ready and follow the instructions the robot will give you.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "86094736-d66e-40c3-807c-3f5ef33cbf09",
+          "title": "Water Hookup Test",
+          "description": "Test if the permanent water hookup has been installed correctly. Listen to the robots' voice prompts for status updates. If errors should occur, they will be raised as ValetudoEvents.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        },
+        {
+          "id": "d23d7e7e-ef74-42a6-8a0a-4163742e437b",
+          "title": "Side Brush on Carpet",
+          "description": "Select if the side brush should spin when cleaning carpets.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "3d6cd658-c72a-48d9-ba54-38cf2d26e2f6",
+          "title": "Carpet First",
+          "description": "When enabled, the robot will first clean all carpet areas before then continuing with the rest of the cleanup.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "a09a213f-703d-4b3e-aafe-af55356f2c45",
+          "title": "ErP Power Saving",
+          "description": "When enabled, to comply with EU Regulation 2023/826, the robot will aggressively powersave. The way they've implemented it cut corners, leading to it being quite hard on the battery, constantly looping through letting it run down ~7%, then recharging. From my understanding, this is worse than just idling with a fully charged battery. I thus highly recommend turning this off. The miniscule power savings are not worth the extra spending of having to buy a new battery.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "afa79ff9-2078-4d39-b960-c61c2baa42b1",
+          "title": "Charging Limit",
+          "description": "Only charge the battery to the specified SoC. May increase battery longevity.",
+          "options": [
+            "100%",
+            "95%",
+            "90%",
+            "85%",
+            "80%"
+          ]
+        },
+        {
+          "id": "78d15359-c431-4602-99ed-17fd74a6d91d",
+          "title": "Dustbag Auto-Drying",
+          "description": "When enabled, the robot will dry the dustbag after every mopping cleanup. Unless you live in super humid climates, this doesn't make sense probably 98% of the time, wasting almost an additional 200Wh after every single cleanup. I highly recommend turning this off and only using the dustbag drying as needed (if at all).",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "9e194ec7-bc25-4187-8163-b796f213c3c3",
+          "title": "Dustbag Drying",
+          "description": "Control the dustbag drying feature and observe its state.",
+          "options": [
+            "drying",
+            "idle",
+            "paused"
+          ]
+        },
+        {
+          "id": "a8fcf6a3-80ed-4149-89ef-d81936b8e080",
+          "title": "Hurdle Crossing Mode",
+          "description": "Select if the robot should cross hurdles, thresholds and similar either with both wheels at the same time, or one after the other.",
+          "options": [
+            "sequential",
+            "synchronized"
+          ]
+        },
+        {
+          "id": "15f0a896-c563-4560-b897-a586bd33a312",
+          "title": "Obstacle Retry Clean Later",
+          "description": "When enabled, the robot will skip cleaning around temporary obstacles such as humans or pets and come back to those areas later, assuming that the obstacle will then be gone.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "DreameConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          },
+          {
+            "type": "cleaning",
+            "subType": "sensor",
+            "unit": "minutes",
+            "maxValue": 1800
+          },
+          {
+            "type": "cleaning",
+            "subType": "wheel",
+            "unit": "minutes",
+            "maxValue": 1800
+          },
+          {
+            "type": "brush",
+            "subType": "secondary",
+            "unit": "minutes",
+            "maxValue": 1800
+          }
+        ]
+      }
+    },
+    {
+      "name": "MopDockMopDryingTimeControlCapability",
+      "driver": "DreameMopDockMopDryingTimeControlCapability",
+      "properties": {
+        "supportedDurations": [
+          "3h",
+          "4h",
+          "5h",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "DreameConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 18000
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 12000
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 9000
+          },
+          {
+            "type": "cleaning",
+            "subType": "sensor",
+            "unit": "minutes",
+            "maxValue": 1800
+          },
+          {
+            "type": "filter",
+            "subType": "secondary",
+            "unit": "minutes",
+            "maxValue": 18000
+          }
+        ]
+      }
+    },
+    {
+      "name": "WaterUsageControlCapability",
+      "driver": "DreameMopDockWaterUsageControlCapability",
+      "properties": {},
+      "presets": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "values": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "MappingPassCapability",
+      "driver": "DreameMopMappingPassCapability",
+      "properties": {}
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "6afbb882-c4c4-4672-b008-887454e6e0d1",
+          "title": "Mop Only",
+          "description": "Disable the vacuum functionality when the mop pads are attached.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "7f97b603-967f-44f0-9dfb-35bcdc21f433",
+          "title": "Wastewater UV Treatment",
+          "description": "Disinfect the waste water tank after each successful cleanup using the in-built UV-C light.",
+          "options": [
+            "on",
+            "off"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarpetSensorModeControlCapability",
+      "driver": "DreameCarpetSensorModeControlCapability",
+      "properties": {
+        "supportedModes": [
+          "avoid",
+          "off"
+        ]
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "6afbb882-c4c4-4672-b008-887454e6e0d1",
+          "title": "Mop Only",
+          "description": "Disable the vacuum functionality when the mop pads are attached.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "f8cb91ab-a47a-445f-b300-0aac0d4937c0",
+          "title": "Carpet Mode Sensitivity",
+          "description": "Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "a6709b18-57af-4e11-8b4c-8ae33147ab34",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_segment",
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "66adac0f-0a16-4049-b6ac-080ef702bb39",
+          "title": "Pre-Wet Mops",
+          "description": "Select \"dry\" if you don't want the dock to wet the mops before cleaning. This can be useful if there's a spill that you want to mop up.",
+          "options": [
+            "Wet",
+            "Dry"
+          ]
+        },
+        {
+          "id": "ae753798-aa4f-4b35-a60c-91e7e5ae76f3",
+          "title": "Mop Dock Auto Repair",
+          "description": "If the mops don't stay wet during cleaning, there might be air in the system,preventing the water tank in the robot from being filled. In that case, try running this a few times.",
+          "options": [
+            "select_to_trigger",
+            "trigger"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CurrentStatisticsCapability",
+      "driver": "MideaCurrentStatisticsCapability",
+      "properties": {
+        "availableStatistics": [
+          "time",
+          "area"
+        ]
+      }
+    },
+    {
+      "name": "SpeakerTestCapability",
+      "driver": "MideaSpeakerTestCapability",
+      "properties": {}
+    },
+    {
+      "name": "FanSpeedControlCapability",
+      "driver": "MideaFanSpeedControlCapabilityV1",
+      "properties": {},
+      "presets": [
+        "min",
+        "low",
+        "medium",
+        "high"
+      ],
+      "values": [
+        4,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "OperationModeControlCapability",
+      "driver": "MideaOperationModeControlCapabilityV1",
+      "properties": {},
+      "presets": [
+        "vacuum_and_mop",
+        "vacuum"
+      ],
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "WaterUsageControlCapability",
+      "driver": "MideaWaterUsageControlCapabilityV1",
+      "properties": {},
+      "presets": [
+        "off",
+        "low",
+        "medium",
+        "high"
+      ],
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "MapSegmentRenameCapability",
+      "driver": "MideaMapSegmentRenameCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "PersistentMapControlCapability",
+      "driver": "MideaPersistentMapControlCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "BasicControlCapability",
+      "driver": "MideaBasicControlCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "CarpetModeControlCapability",
+      "driver": "MideaCarpetModeControlCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "CombinedVirtualRestrictionsCapability",
+      "driver": "MideaCombinedVirtualRestrictionsCapabilityV1",
+      "properties": {
+        "supportedRestrictedZoneTypes": [
+          "regular",
+          "mop"
+        ]
+      }
+    },
+    {
+      "name": "DoNotDisturbCapability",
+      "driver": "MideaDoNotDisturbCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "KeyLockCapability",
+      "driver": "MideaKeyLockCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "LocateCapability",
+      "driver": "MideaLocateCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentEditCapability",
+      "driver": "MideaMapSegmentEditCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentationCapability",
+      "driver": "MideaMapSegmentationCapabilityV1",
+      "properties": {
+        "iterationCount": {
+          "min": 1,
+          "max": 3
+        },
+        "customOrderSupport": false
+      }
+    },
+    {
+      "name": "SpeakerVolumeControlCapability",
+      "driver": "MideaSpeakerVolumeControlCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "ZoneCleaningCapability",
+      "driver": "MideaZoneCleaningCapabilityV1",
+      "properties": {
+        "zoneCount": {
+          "min": 1,
+          "max": 5
+        },
+        "iterationCount": {
+          "min": 1,
+          "max": 3
+        }
+      }
+    },
+    {
+      "name": "MappingPassCapability",
+      "driver": "MideaMappingPassCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "MapResetCapability",
+      "driver": "MideaMapResetCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "AutoEmptyDockManualTriggerCapability",
+      "driver": "MideaAutoEmptyDockManualTriggerCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "driver": "MideaAutoEmptyDockAutoEmptyIntervalControlCapabilityV1",
+      "properties": {
+        "supportedIntervals": [
+          "off",
+          "normal",
+          "frequent",
+          "infrequent"
+        ]
+      }
+    },
+    {
+      "name": "AutoEmptyDockAutoEmptyDurationControlCapability",
+      "driver": "MideaAutoEmptyDockAutoEmptyDurationControlCapabilityV1",
+      "properties": {
+        "supportedDurations": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    {
+      "name": "WifiConfigurationCapability",
+      "driver": "MideaWifiConfigurationCapability",
+      "properties": {
+        "provisionedReconfigurationSupported": false
+      }
+    },
+    {
+      "name": "FanSpeedControlCapability",
+      "driver": "MideaFanSpeedControlCapabilityV2",
+      "properties": {},
+      "presets": [
+        "min",
+        "low",
+        "medium",
+        "high"
+      ],
+      "values": [
+        4,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "OperationModeControlCapability",
+      "driver": "MideaOperationModeControlCapabilityV2",
+      "properties": {},
+      "presets": [
+        "vacuum_and_mop",
+        "vacuum",
+        "mop",
+        "vacuum_then_mop"
+      ],
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "WaterUsageControlCapability",
+      "driver": "MideaWaterUsageControlCapabilityV2",
+      "properties": {},
+      "presets": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "values": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "LocateCapability",
+      "driver": "MideaLocateCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "BasicControlCapability",
+      "driver": "MideaBasicControlCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "DoNotDisturbCapability",
+      "driver": "MideaDoNotDisturbCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "SpeakerVolumeControlCapability",
+      "driver": "MideaSpeakerVolumeControlCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "MapResetCapability",
+      "driver": "MideaMapResetCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "MappingPassCapability",
+      "driver": "MideaMappingPassCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentEditCapability",
+      "driver": "MideaMapSegmentEditCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentationCapability",
+      "driver": "MideaMapSegmentationCapabilityV2",
+      "properties": {
+        "iterationCount": {
+          "min": 1,
+          "max": 3
+        },
+        "customOrderSupport": false
+      }
+    },
+    {
+      "name": "ZoneCleaningCapability",
+      "driver": "MideaZoneCleaningCapabilityV2",
+      "properties": {
+        "zoneCount": {
+          "min": 1,
+          "max": 5
+        },
+        "iterationCount": {
+          "min": 1,
+          "max": 3
+        }
+      }
+    },
+    {
+      "name": "CombinedVirtualRestrictionsCapability",
+      "driver": "MideaCombinedVirtualRestrictionsCapabilityV2",
+      "properties": {
+        "supportedRestrictedZoneTypes": [
+          "regular",
+          "mop"
+        ]
+      }
+    },
+    {
+      "name": "KeyLockCapability",
+      "driver": "MideaKeyLockCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "AutoEmptyDockManualTriggerCapability",
+      "driver": "MideaAutoEmptyDockManualTriggerCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "MopDockCleanManualTriggerCapability",
+      "driver": "MideaMopDockCleanManualTriggerCapability",
+      "properties": {}
+    },
+    {
+      "name": "MopDockDryManualTriggerCapability",
+      "driver": "MideaMopDockDryManualTriggerCapability",
+      "properties": {}
+    },
+    {
+      "name": "MopDockMopAutoDryingControlCapability",
+      "driver": "MideaMopDockMopAutoDryingControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentRenameCapability",
+      "driver": "MideaMapSegmentRenameCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "driver": "MideaAutoEmptyDockAutoEmptyIntervalControlCapabilityV2",
+      "properties": {
+        "supportedIntervals": [
+          "off",
+          "normal",
+          "infrequent"
+        ]
+      }
+    },
+    {
+      "name": "CarpetModeControlCapability",
+      "driver": "MideaCarpetModeControlCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "CarpetSensorModeControlCapability",
+      "driver": "MideaCarpetSensorModeControlCapabilityV1",
+      "properties": {
+        "supportedModes": [
+          "avoid",
+          "off"
+        ]
+      }
+    },
+    {
+      "name": "MopTwistControlCapability",
+      "driver": "MideaMopTwistControlCapabilityV1",
+      "properties": {}
+    },
+    {
+      "name": "MopDockMopDryingTimeControlCapability",
+      "driver": "MideaMopDockMopDryingTimeControlCapability",
+      "properties": {
+        "supportedDurations": [
+          "2h",
+          "3h",
+          "cold"
+        ]
+      }
+    },
+    {
+      "name": "AutoEmptyDockAutoEmptyDurationControlCapability",
+      "driver": "MideaAutoEmptyDockAutoEmptyDurationControlCapabilityV2",
+      "properties": {
+        "supportedDurations": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "12ec228f-6aae-4ba1-b85a-aa090ae4eb3e",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "c0ccbdfe-c942-41ac-a770-ad1efdc98f8b",
+          "title": "Mop Dock Mop Wash Intensity",
+          "description": "Higher settings mean more water and longer wash cycles.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WaterUsageControlCapability",
+      "driver": "MideaWaterUsageControlCapabilityV2",
+      "properties": {},
+      "presets": [
+        "min",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "values": [
+        101,
+        108,
+        115,
+        122,
+        130
+      ]
+    },
+    {
+      "name": "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "driver": "MideaAutoEmptyDockAutoEmptyIntervalControlCapabilityV3",
+      "properties": {
+        "supportedIntervals": [
+          "off",
+          "normal",
+          "frequent",
+          "infrequent"
+        ]
+      }
+    },
+    {
+      "name": "MopExtensionControlCapability",
+      "driver": "MideaMopExtensionControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CameraLightControlCapability",
+      "driver": "MideaCameraLightControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "ObstacleAvoidanceControlCapability",
+      "driver": "MideaObstacleAvoidanceControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "MopDockMopWashTemperatureControlCapability",
+      "driver": "MideaMopDockMopWashTemperatureControlCapability",
+      "properties": {
+        "supportedTemperatures": [
+          "cold",
+          "warm",
+          "hot"
+        ]
+      }
+    },
+    {
+      "name": "CarpetSensorModeControlCapability",
+      "driver": "MideaCarpetSensorModeControlCapabilityV2",
+      "properties": {
+        "supportedModes": [
+          "avoid",
+          "off",
+          "lift"
+        ]
+      }
+    },
+    {
+      "name": "PetObstacleAvoidanceControlCapability",
+      "driver": "MideaPetObstacleAvoidanceControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "MopTwistControlCapability",
+      "driver": "MideaMopTwistControlCapabilityV2",
+      "properties": {}
+    },
+    {
+      "name": "MopExtensionFurnitureLegHandlingControlCapability",
+      "driver": "MideaMopExtensionFurnitureLegHandlingControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CollisionAvoidantNavigationControlCapability",
+      "driver": "MideaCollisionAvoidantNavigationControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CarpetModeControlCapability",
+      "driver": "MideaCarpetModeControlCapabilityV3",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentMaterialControlCapability",
+      "driver": "MideaMapSegmentMaterialControlCapability",
+      "properties": {
+        "supportedMaterials": [
+          "generic",
+          "wood",
+          "tile"
+        ]
+      }
+    },
+    {
+      "name": "CleanRouteControlCapability",
+      "driver": "MideaCleanRouteControlCapability",
+      "properties": {
+        "supportedRoutes": [
+          "quick",
+          "normal",
+          "deep"
+        ],
+        "mopOnly": [],
+        "oneTime": [
+          "quick"
+        ]
+      }
+    },
+    {
+      "name": "ObstacleImagesCapability",
+      "driver": "MideaObstacleImagesCapability",
+      "properties": {
+        "fileFormat": "jpg",
+        "dimensions": {
+          "width": 800,
+          "height": 600
+        }
+      }
+    },
+    {
+      "name": "DuststreamingCapability",
+      "driver": "LinuxDuststreamingCapability",
+      "properties": {
+        "width": 640,
+        "height": 400,
+        "duststreamerInstalled": false
+      }
+    },
+    {
+      "name": "QuirksCapability",
+      "driver": "QuirksCapability",
+      "properties": {},
+      "quirks": [
+        {
+          "id": "afa83002-87db-43bb-b8ff-e4b38863a5d3",
+          "title": "Hair Cutting",
+          "description": "Control the hair cutting cycle that runs once docked after a cleanup.",
+          "options": [
+            "off",
+            "normal",
+            "strong"
+          ]
+        },
+        {
+          "id": "224b6a0a-1a51-48d7-9d4d-61645399d368",
+          "title": "Hair Cutting Turbo",
+          "description": "Enabling this will run an even stronger hair cutting cycle on the next cleanup. Disables itself afterwards.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "75af01c4-5c24-4cb3-9619-41b46b6ce333",
+          "title": "AI Obstacle Classification",
+          "description": "Controls whether and how hard the robot should try to actually understand and work around the encountered obstacles.",
+          "options": [
+            "off",
+            "high",
+            "normal"
+          ]
+        },
+        {
+          "id": "96a98473-d60c-4ed9-8ef4-b71f023085a0",
+          "title": "Quiet Auto-Empty",
+          "description": "Reduces the noise level during the auto-empty process. Will also make it less effective.",
+          "options": [
+            "normal",
+            "quiet"
+          ]
+        },
+        {
+          "id": "ef7a7a7f-370b-485d-80fb-704206a9b354",
+          "title": "Cliff Sensors",
+          "description": "! DANGEROUS ! - This allows you to disable the cliff sensors. The robot WILL fall down stairs and possibly destroy itself if you do so.",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "id": "4b100fec-08d5-4227-9edf-eb0198d6ea20",
+          "title": "Carpet First",
+          "description": "When enabled, the robot will first clean all carpet areas before then continuing with the rest of the cleanup.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "d2ad3f99-c1b0-4195-9a98-4f13bdb0f1e8",
+          "title": "Deep Carpet Cleaning",
+          "description": "When enabled, the robot will automatically slowly clean detected carpets with twice the cleanup passes in alternating directions.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "f3ff1c65-9fe7-4312-b196-83ce91107fe8",
+          "title": "Increased Carpet Avoidance",
+          "description": "When enabled, when avoiding carpets, the robot will stay further away from them.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "d4688a29-a6e4-43c2-ab3a-08ddae40655c",
+          "title": "Stain Cleaning",
+          "description": "When enabled, during a clean the robot will detect stains and spills and will exert special care. Note that due to optical similarities, this feature is mutually exclusive to the PetObstacleAvoidance.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "12ec228f-6aae-4ba1-b85a-aa090ae4eb3e",
+          "title": "Mop Cleaning Frequency",
+          "description": "Determine how often the robot should clean and re-wet its mopping pads during a cleanup.",
+          "options": [
+            "every_5_m2",
+            "every_10_m2",
+            "every_15_m2",
+            "every_20_m2",
+            "every_25_m2"
+          ]
+        },
+        {
+          "id": "c0ccbdfe-c942-41ac-a770-ad1efdc98f8b",
+          "title": "Mop Dock Mop Wash Intensity",
+          "description": "Higher settings mean more water and longer wash cycles.",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "8aa6f147-dbcc-44f6-a9f9-2a7f4fb59c7e",
+          "title": "Mop Dock Self-cleaning Frequency",
+          "description": "Whether and how often the dock should perform its self-cleaning cycle",
+          "options": [
+            "every_cleanup",
+            "every_3_cleanups",
+            "every_5_cleanups",
+            "off"
+          ]
+        },
+        {
+          "id": "2fa33876-f5ad-444d-9084-d51eb7be4670",
+          "title": "Threshold Recognition",
+          "description": "Detect thresholds using the AI camera and act accordingly.",
+          "options": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "17d539ff-51d3-49be-8b9e-29aa1e9c8d39",
+          "title": "Threshold Boost",
+          "description": "Automatically increase suction when over or near a threshold. Like carpet mode but for thresholds.",
+          "options": [
+            "off",
+            "on"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ObstacleImagesCapability",
+      "driver": "MideaObstacleImagesCapability",
+      "properties": {
+        "fileFormat": "jpg",
+        "dimensions": {
+          "width": 640,
+          "height": 480
+        }
+      }
+    },
+    {
+      "name": "BasicControlCapability",
+      "driver": "MockBasicControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CarpetModeControlCapability",
+      "driver": "MockCarpetModeControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "ConsumableMonitoringCapability",
+      "driver": "MockConsumableMonitoringCapability",
+      "properties": {
+        "availableConsumables": [
+          {
+            "type": "brush",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 60
+          },
+          {
+            "type": "brush",
+            "subType": "side_right",
+            "unit": "minutes",
+            "maxValue": 30
+          },
+          {
+            "type": "filter",
+            "subType": "main",
+            "unit": "minutes",
+            "maxValue": 10
+          },
+          {
+            "type": "cleaning",
+            "subType": "sensor",
+            "unit": "minutes",
+            "maxValue": 5
+          },
+          {
+            "type": "mop",
+            "subType": "main",
+            "unit": "percent",
+            "maxValue": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "DoNotDisturbCapability",
+      "driver": "MockDoNotDisturbCapability",
+      "properties": {}
+    },
+    {
+      "name": "FanSpeedControlCapability",
+      "driver": "MockFanSpeedControlCapability",
+      "properties": {},
+      "presets": [
+        "off",
+        "min",
+        "low",
+        "medium",
+        "high",
+        "turbo",
+        "max"
+      ],
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "WaterUsageControlCapability",
+      "driver": "MockWaterUsageControlCapability",
+      "properties": {},
+      "presets": [
+        "off",
+        "min",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "SpeakerVolumeControlCapability",
+      "driver": "MockSpeakerVolumeControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "SpeakerTestCapability",
+      "driver": "MockSpeakerTestCapability",
+      "properties": {}
+    },
+    {
+      "name": "KeyLockCapability",
+      "driver": "MockKeyLockCapability",
+      "properties": {}
+    },
+    {
+      "name": "ObstacleAvoidanceControlCapability",
+      "driver": "MockObstacleAvoidanceControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "LocateCapability",
+      "driver": "MockLocateCapability",
+      "properties": {}
+    },
+    {
+      "name": "WifiConfigurationCapability",
+      "driver": "MockWifiConfigurationCapability",
+      "properties": {
+        "provisionedReconfigurationSupported": false
+      }
+    },
+    {
+      "name": "WifiScanCapability",
+      "driver": "MockWifiScanCapability",
+      "properties": {}
+    },
+    {
+      "name": "GoToLocationCapability",
+      "driver": "MockGoToLocationCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapResetCapability",
+      "driver": "MockMapResetCapability",
+      "properties": {}
+    },
+    {
+      "name": "PersistentMapControlCapability",
+      "driver": "MockPersistentMapControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "PendingMapChangeHandlingCapability",
+      "driver": "MockPendingMapChangeHandlingCapability",
+      "properties": {}
+    },
+    {
+      "name": "MapSegmentationCapability",
+      "driver": "MockMapSegmentationCapability",
+      "properties": {
+        "iterationCount": {
+          "min": 1,
+          "max": 2
+        },
+        "customOrderSupport": true
+      }
+    },
+    {
+      "name": "ZoneCleaningCapability",
+      "driver": "MockZoneCleaningCapability",
+      "properties": {
+        "zoneCount": {
+          "min": 1,
+          "max": 1
+        },
+        "iterationCount": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    },
+    {
+      "name": "AutoEmptyDockManualTriggerCapability",
+      "driver": "MockAutoEmptyDockManualTriggerCapability",
+      "properties": {}
+    },
+    {
+      "name": "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "driver": "MockAutoEmptyDockAutoEmptyIntervalControlCapability",
+      "properties": {
+        "supportedIntervals": [
+          "off",
+          "infrequent",
+          "normal",
+          "frequent"
+        ]
+      }
+    },
+    {
+      "name": "MappingPassCapability",
+      "driver": "MockMappingPassCapability",
+      "properties": {}
+    },
+    {
+      "name": "VoicePackManagementCapability",
+      "driver": "MockVoicePackManagementCapability",
+      "properties": {}
+    },
+    {
+      "name": "ManualControlCapability",
+      "driver": "MockManualControlCapability",
+      "properties": {
+        "supportedMovementCommands": [
+          "forward",
+          "backward",
+          "rotate_clockwise",
+          "rotate_counterclockwise"
+        ]
+      }
+    },
+    {
+      "name": "CurrentStatisticsCapability",
+      "driver": "MockCurrentStatisticsCapability",
+      "properties": {
+        "availableStatistics": [
+          "time",
+          "area"
+        ]
+      }
+    },
+    {
+      "name": "TotalStatisticsCapability",
+      "driver": "MockTotalStatisticsCapability",
+      "properties": {
+        "availableStatistics": [
+          "time",
+          "area",
+          "count"
+        ]
+      }
+    },
+    {
+      "name": "OperationModeControlCapability",
+      "driver": "MockOperationModeControlCapability",
+      "properties": {},
+      "presets": [
+        "mop",
+        "vacuum",
+        "vacuum_and_mop",
+        "vacuum_then_mop"
+      ],
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "PetObstacleAvoidanceControlCapability",
+      "driver": "MockPetObstacleAvoidanceControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CollisionAvoidantNavigationControlCapability",
+      "driver": "MockCollisionAvoidantNavigationControlCapability",
+      "properties": {}
+    },
+    {
+      "name": "CarpetSensorModeControlCapability",
+      "driver": "MockCarpetSensorModeControlCapability",
+      "properties": {
+        "supportedModes": [
+          "lift",
+          "avoid",
+          "off"
+        ]
+      }
+    },
+    {
+      "name": "MopDockCleanManualTriggerCapability",
+      "driver": "MockMopDockCleanManualTriggerCapability",
+      "properties": {}
+    },
+    {
+      "name": "MopDockDryManualTriggerCapability",
+      "driver": "MockMopDockDryManualTriggerCapability",
+      "properties": {}
+    }
+  ],
+  "models": [
+    {
+      "implementation": "RoborockG10SValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "G10S",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.a46"
+        ]
+      },
+      "firmware": "rrInfo",
+      "standalone": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "embedded": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "implementation": "RoborockM1SValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "M1S",
+      "modelDetails": {
+        "supportedAttachments": [],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.m1s"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        41,
+        42,
+        43,
+        44,
+        45,
+        17,
+        18,
+        19,
+        13
+      ],
+      "embedded": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        41,
+        42,
+        43,
+        44,
+        45,
+        17,
+        18,
+        19,
+        13
+      ]
+    },
+    {
+      "implementation": "RoborockQ7MaxValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "Q7 Max",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.a38"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        46,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        27,
+        28,
+        37,
+        47
+      ],
+      "embedded": [
+        0,
+        46,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        27,
+        28,
+        37,
+        47
+      ]
+    },
+    {
+      "implementation": "RoborockS4MaxValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S4 Max",
+      "modelDetails": {
+        "supportedAttachments": [],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.a19"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        42,
+        48
+      ],
+      "embedded": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        42,
+        48
+      ]
+    },
+    {
+      "implementation": "RoborockS4ValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S4",
+      "modelDetails": {
+        "supportedAttachments": [],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.s4",
+          "roborock.vacuum.t4"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        42,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        48
+      ],
+      "embedded": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        42,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        48
+      ]
+    },
+    {
+      "implementation": "RoborockS5MaxValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S5 Max",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.s5e"
+        ],
+        "reserve": true
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        20,
+        21,
+        14,
+        15,
+        16,
+        17,
+        18,
+        28,
+        19,
+        13,
+        47
+      ],
+      "embedded": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        20,
+        21,
+        14,
+        15,
+        16,
+        17,
+        18,
+        28,
+        19,
+        13,
+        47
+      ]
+    },
+    {
+      "implementation": "RoborockS5ValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S5",
+      "modelDetails": {
+        "supportedAttachments": [],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.s5"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        41,
+        42,
+        43,
+        44,
+        16,
+        17,
+        18,
+        19,
+        13,
+        48
+      ],
+      "embedded": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        41,
+        42,
+        43,
+        44,
+        16,
+        17,
+        18,
+        19,
+        13,
+        48
+      ]
+    },
+    {
+      "implementation": "RoborockS6MaxVValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S6 MaxV",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.a10",
+          "roborock.vacuum.a09"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        20,
+        21,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        13,
+        47
+      ],
+      "embedded": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        20,
+        21,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        13,
+        47
+      ]
+    },
+    {
+      "implementation": "RoborockS6PureValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S6 Pure",
+      "modelDetails": {
+        "supportedAttachments": [],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.a08",
+          "roborock.vacuum.p5"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        42,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        13,
+        48
+      ],
+      "embedded": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        42,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        13,
+        48
+      ]
+    },
+    {
+      "implementation": "RoborockS6ValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S6",
+      "modelDetails": {
+        "supportedAttachments": [],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.s6",
+          "roborock.vacuum.t6"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        20,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        13,
+        48
+      ],
+      "embedded": [
+        0,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        20,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        13,
+        48
+      ]
+    },
+    {
+      "implementation": "RoborockS7ProUltraValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S7 Pro Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.a62"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        35,
+        37,
+        38
+      ],
+      "embedded": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        35,
+        37,
+        38
+      ]
+    },
+    {
+      "implementation": "RoborockS7ValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S7",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.a14",
+          "roborock.vacuum.a15"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        0,
+        46,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        27,
+        28,
+        35,
+        37,
+        49
+      ],
+      "embedded": [
+        0,
+        46,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        27,
+        28,
+        35,
+        37,
+        49
+      ]
+    },
+    {
+      "implementation": "RoborockS8ProUltraValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S8 Pro Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.a70"
+        ]
+      },
+      "firmware": "rrInfo",
+      "standalone": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "embedded": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "implementation": "RoborockS8ValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "S8",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "roborock.vacuum.a51"
+        ]
+      },
+      "firmware": "rrInfo",
+      "standalone": [
+        0,
+        46,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        50,
+        23,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        37,
+        47
+      ],
+      "embedded": [
+        0,
+        46,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        50,
+        23,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        37,
+        47
+      ]
+    },
+    {
+      "implementation": "RoborockV1ValetudoRobot",
+      "manufacturer": "Roborock",
+      "modelName": "V1",
+      "modelDetails": {
+        "supportedAttachments": [],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/mnt/default/device.conf",
+        "ids": [
+          "rockrobo.vacuum.v1"
+        ]
+      },
+      "firmware": "roborock",
+      "standalone": [
+        51,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        19,
+        13
+      ],
+      "embedded": [
+        51,
+        40,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39,
+        19,
+        13
+      ]
+    },
+    {
+      "implementation": "ViomiV6ValetudoRobot",
+      "manufacturer": "Viomi",
+      "modelName": "V6",
+      "modelDetails": {
+        "supportedAttachments": [
+          "dustbin",
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/etc/miio/device.conf",
+        "ids": [
+          "viomi.vacuum.v6"
+        ]
+      },
+      "firmware": "viomi",
+      "standalone": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "embedded": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        39,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "implementation": "ViomiV7ValetudoRobot",
+      "manufacturer": "Viomi",
+      "modelName": "V7",
+      "modelDetails": {
+        "supportedAttachments": [
+          "dustbin",
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/etc/miio/device.conf",
+        "ids": [
+          "viomi.vacuum.v7"
+        ]
+      },
+      "firmware": "viomi",
+      "standalone": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        73,
+        74
+      ],
+      "embedded": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        39,
+        73,
+        74
+      ]
+    },
+    {
+      "implementation": "ViomiV8ValetudoRobot",
+      "manufacturer": "Viomi",
+      "modelName": "V8",
+      "modelDetails": {
+        "supportedAttachments": [
+          "dustbin",
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/etc/miio/device.conf",
+        "ids": [
+          "viomi.vacuum.v8",
+          "viomi.vacuum.v9"
+        ]
+      },
+      "firmware": "viomi",
+      "standalone": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        74
+      ],
+      "embedded": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        39,
+        72,
+        74
+      ]
+    },
+    {
+      "implementation": "Dreame1CValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "1C",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.ma1808",
+          "dreame.vacuum.mb1808",
+          "dreame.vacuum.mc1808"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "embedded": [
+        56,
+        39,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ]
+    },
+    {
+      "implementation": "Dreame1TValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "1T",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2041",
+          "dreame.vacuum.p2041o"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        84,
+        78,
+        99,
+        100,
+        101
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        84,
+        78,
+        99,
+        100,
+        101
+      ]
+    },
+    {
+      "implementation": "DreameD10SPlusValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "D10S Plus",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2240"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        101,
+        104,
+        50,
+        99,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        101,
+        104,
+        50,
+        99,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113
+      ]
+    },
+    {
+      "implementation": "DreameD10SProValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "D10S Pro",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2250"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        101,
+        104,
+        50,
+        99,
+        105,
+        107,
+        108,
+        109,
+        110,
+        112,
+        113
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        101,
+        104,
+        50,
+        99,
+        105,
+        107,
+        108,
+        109,
+        110,
+        112,
+        113
+      ]
+    },
+    {
+      "implementation": "DreameD9ProPlusValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "D9 Pro+",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2187"
+        ],
+        "backport": true
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        99,
+        78,
+        100,
+        101,
+        112,
+        113
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        99,
+        78,
+        100,
+        101,
+        112,
+        113
+      ]
+    },
+    {
+      "implementation": "DreameD9ProValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "D9 Pro",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2187"
+        ],
+        "backport": false
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        99,
+        78,
+        100,
+        114
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        99,
+        78,
+        100,
+        114
+      ]
+    },
+    {
+      "implementation": "DreameD9ValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "D9",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2009"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        99,
+        78,
+        100,
+        101,
+        112,
+        113
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        99,
+        78,
+        100,
+        101,
+        112,
+        113
+      ]
+    },
+    {
+      "implementation": "DreameF9ValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "F9",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2008"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        84,
+        78,
+        99,
+        100,
+        101
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        84,
+        78,
+        99,
+        100,
+        101
+      ]
+    },
+    {
+      "implementation": "DreameL10ProValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "L10 Pro",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2029"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        100,
+        101,
+        115,
+        99,
+        105,
+        116,
+        112,
+        113
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        100,
+        101,
+        115,
+        99,
+        105,
+        116,
+        112,
+        113
+      ]
+    },
+    {
+      "implementation": "DreameL10SProUltraHeatValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "L10S Pro Ultra Heat",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2338a",
+          "dreame.vacuum.r2338h",
+          "dreame.vacuum.r2338"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        101,
+        118,
+        119,
+        104,
+        50,
+        120,
+        121,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        101,
+        118,
+        119,
+        104,
+        50,
+        120,
+        121,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134
+      ]
+    },
+    {
+      "implementation": "DreameL10SProValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "L10S Pro",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2216o"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        135,
+        118,
+        119,
+        99,
+        105,
+        116,
+        112,
+        113
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        135,
+        118,
+        119,
+        99,
+        105,
+        116,
+        112,
+        113
+      ]
+    },
+    {
+      "implementation": "DreameL10SUltraValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "L10S Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2228o"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        136,
+        118,
+        119,
+        104,
+        50,
+        120,
+        121,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        111,
+        137,
+        130,
+        131,
+        112,
+        133,
+        138
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        136,
+        118,
+        119,
+        104,
+        50,
+        120,
+        121,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        111,
+        137,
+        130,
+        131,
+        112,
+        133,
+        138
+      ]
+    },
+    {
+      "implementation": "DreameL10UltraValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "L10 Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2257o"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        135,
+        118,
+        119,
+        120,
+        99,
+        105,
+        106,
+        122,
+        123,
+        110,
+        111,
+        137,
+        130,
+        131,
+        112,
+        133,
+        139
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        135,
+        118,
+        119,
+        120,
+        99,
+        105,
+        106,
+        122,
+        123,
+        110,
+        111,
+        137,
+        130,
+        131,
+        112,
+        133,
+        139
+      ]
+    },
+    {
+      "implementation": "DreameL20UltraValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "L20 Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2394j",
+          "dreame.vacuum.r2394k",
+          "dreame.vacuum.r2394s"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        101,
+        140,
+        141,
+        104,
+        50,
+        120,
+        121,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        142,
+        143,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        144
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        101,
+        140,
+        141,
+        104,
+        50,
+        120,
+        121,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        142,
+        143,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        144
+      ]
+    },
+    {
+      "implementation": "DreameL40UltraValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "L40 Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2492a",
+          "dreame.vacuum.r2492b",
+          "dreame.vacuum.r2492j"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        145,
+        140,
+        141,
+        104,
+        50,
+        146,
+        147,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        149
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        145,
+        140,
+        141,
+        104,
+        50,
+        146,
+        147,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        149
+      ]
+    },
+    {
+      "implementation": "DreameMovaP10ProUltraValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "MOVA P10 Pro Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2491a",
+          "dreame.vacuum.r2491",
+          "mova.vacuum.r2491a",
+          "mova.vacuum.r2491"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        145,
+        140,
+        119,
+        104,
+        50,
+        146,
+        147,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        150
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        145,
+        140,
+        119,
+        104,
+        50,
+        146,
+        147,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        150
+      ]
+    },
+    {
+      "implementation": "DreameMovaS20UltraValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "MOVA S20 Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2385",
+          "dreame.vacuum.r2385a"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        135,
+        140,
+        119,
+        104,
+        50,
+        120,
+        147,
+        151,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        143,
+        137,
+        130,
+        131,
+        133,
+        152
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        135,
+        140,
+        119,
+        104,
+        50,
+        120,
+        147,
+        151,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        143,
+        137,
+        130,
+        131,
+        133,
+        152
+      ]
+    },
+    {
+      "implementation": "DreameMovaV50UltraValetudoRobot",
+      "manufacturer": "MOVA",
+      "modelName": "V50",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "mova.vacuum.r2582a",
+          "mova.vacuum.r2582h",
+          "mova.vacuum.r2582c",
+          "mova.vacuum.r2582k",
+          "mova.vacuum.r2525h",
+          "mova.vacuum.r2525a"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        145,
+        140,
+        141,
+        153,
+        146,
+        147,
+        50,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        154,
+        155
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        145,
+        140,
+        141,
+        153,
+        146,
+        147,
+        50,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        154,
+        155
+      ]
+    },
+    {
+      "implementation": "DreameMovaZ500ValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "MOVA Z500",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2156o"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        84,
+        78,
+        99,
+        100,
+        114
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        84,
+        78,
+        99,
+        100,
+        114
+      ]
+    },
+    {
+      "implementation": "DreameMovaZ60UltraRollerValetudoRobot",
+      "manufacturer": "MOVA",
+      "modelName": "Z60 Ultra Roller",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "mova.vacuum.r9540h",
+          "mova.vacuum.r9540a",
+          "mova.vacuum.r9540k"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        156,
+        140,
+        141,
+        153,
+        146,
+        147,
+        50,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        157,
+        155
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        156,
+        140,
+        141,
+        153,
+        146,
+        147,
+        50,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        157,
+        155
+      ]
+    },
+    {
+      "implementation": "DreameP2148ValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "P2148",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2148o"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        84,
+        78,
+        99,
+        100,
+        158
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        84,
+        78,
+        99,
+        100,
+        158
+      ]
+    },
+    {
+      "implementation": "DreameP2149ValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "P2149",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2149o"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        100,
+        135,
+        159,
+        99,
+        105,
+        122,
+        123,
+        160,
+        161
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        100,
+        135,
+        159,
+        99,
+        105,
+        122,
+        123,
+        160,
+        161
+      ]
+    },
+    {
+      "implementation": "DreameP2150ValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "P2150",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2150a"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        100,
+        101,
+        115,
+        99,
+        105,
+        106,
+        111,
+        113
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        100,
+        101,
+        115,
+        99,
+        105,
+        106,
+        111,
+        113
+      ]
+    },
+    {
+      "implementation": "DreameS10PlusValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "S10+",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2211o"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        135,
+        115,
+        162,
+        99,
+        105,
+        116,
+        112,
+        113
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        135,
+        115,
+        162,
+        99,
+        105,
+        116,
+        112,
+        113
+      ]
+    },
+    {
+      "implementation": "DreameW10ProValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "W10 Pro",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2104"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        100,
+        135,
+        159,
+        99,
+        105,
+        122,
+        123,
+        160,
+        162,
+        107,
+        108,
+        109,
+        50,
+        118,
+        163
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        100,
+        135,
+        159,
+        99,
+        105,
+        122,
+        123,
+        160,
+        162,
+        107,
+        108,
+        109,
+        50,
+        118,
+        163
+      ]
+    },
+    {
+      "implementation": "DreameW10ValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "W10",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2027"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        100,
+        135,
+        159,
+        99,
+        105,
+        122,
+        123,
+        160,
+        162,
+        164
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        98,
+        100,
+        135,
+        159,
+        99,
+        105,
+        122,
+        123,
+        160,
+        162,
+        164
+      ]
+    },
+    {
+      "implementation": "DreameX10PlusValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "X10+",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2114a"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        135,
+        118,
+        119,
+        104,
+        50,
+        99,
+        105,
+        106,
+        122,
+        123,
+        124,
+        109,
+        111,
+        165
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        103,
+        135,
+        118,
+        119,
+        104,
+        50,
+        99,
+        105,
+        106,
+        122,
+        123,
+        124,
+        109,
+        111,
+        165
+      ]
+    },
+    {
+      "implementation": "DreameX30UltraValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "X30 Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r9316k",
+          "dreame.vacuum.r9316t"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        101,
+        140,
+        141,
+        104,
+        50,
+        120,
+        147,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        142,
+        143,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        144
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        101,
+        140,
+        141,
+        104,
+        50,
+        120,
+        147,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        142,
+        143,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        144
+      ]
+    },
+    {
+      "implementation": "DreameX40MasterValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "X40 Master",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2465a"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        145,
+        140,
+        141,
+        104,
+        50,
+        146,
+        147,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        149
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        145,
+        140,
+        141,
+        104,
+        50,
+        146,
+        147,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        149
+      ]
+    },
+    {
+      "implementation": "DreameX40UltraValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "X40 Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.r2416c",
+          "dreame.vacuum.r2416a",
+          "dreame.vacuum.r2449a",
+          "dreame.vacuum.r2449k",
+          "dreame.vacuum.r2416"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        145,
+        140,
+        141,
+        104,
+        50,
+        146,
+        147,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        149
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        117,
+        103,
+        145,
+        140,
+        141,
+        104,
+        50,
+        146,
+        147,
+        99,
+        105,
+        106,
+        122,
+        123,
+        107,
+        124,
+        109,
+        110,
+        125,
+        126,
+        143,
+        148,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        149
+      ]
+    },
+    {
+      "implementation": "DreameZ10ProValetudoRobot",
+      "manufacturer": "Dreame",
+      "modelName": "Z10 Pro",
+      "modelDetails": {
+        "supportedAttachments": [
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/data/config/miio/device.conf",
+        "ids": [
+          "dreame.vacuum.p2028",
+          "dreame.vacuum.p2028a"
+        ]
+      },
+      "firmware": "dreame",
+      "standalone": [
+        56,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        100,
+        101,
+        115,
+        99,
+        105,
+        106,
+        116,
+        111,
+        112,
+        113
+      ],
+      "embedded": [
+        56,
+        39,
+        94,
+        77,
+        79,
+        86,
+        82,
+        85,
+        81,
+        88,
+        89,
+        93,
+        91,
+        92,
+        95,
+        96,
+        97,
+        102,
+        98,
+        78,
+        100,
+        101,
+        115,
+        99,
+        105,
+        106,
+        116,
+        111,
+        112,
+        113
+      ]
+    },
+    {
+      "implementation": "MideaE20EvoPlusValetudoRobot",
+      "manufacturer": "Eureka",
+      "modelName": "E20 Evo Plus",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/oem/midea/device.sn8",
+        "ids": [
+          "750Y0015"
+        ]
+      },
+      "firmware": "midea",
+      "standalone": [
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187
+      ],
+      "embedded": [
+        188,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187
+      ]
+    },
+    {
+      "implementation": "MideaE20PlusValetudoRobot",
+      "manufacturer": "Eureka",
+      "modelName": "E20 Plus",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": []
+      },
+      "detection": {
+        "file": "/oem/midea/device.sn8",
+        "ids": [
+          "750Y000G"
+        ]
+      },
+      "firmware": "midea",
+      "standalone": [
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187
+      ],
+      "embedded": [
+        188,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187
+      ]
+    },
+    {
+      "implementation": "MideaJ12UltraValetudoRobot",
+      "manufacturer": "Eureka",
+      "modelName": "J12 Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/oem/midea/device.sn8",
+        "ids": [
+          "750Y000D",
+          "750Y000J"
+        ]
+      },
+      "firmware": "midea",
+      "standalone": [
+        166,
+        167,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214
+      ],
+      "embedded": [
+        188,
+        166,
+        167,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214
+      ]
+    },
+    {
+      "implementation": "MideaJ15MaxUltraValetudoRobot",
+      "manufacturer": "Eureka",
+      "modelName": "J15 Max Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/oem/midea/device.sn8",
+        "ids": [
+          "750Y0014",
+          "750Y0013"
+        ]
+      },
+      "firmware": "midea",
+      "standalone": [
+        166,
+        167,
+        189,
+        190,
+        215,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        212,
+        213,
+        229,
+        230,
+        207,
+        231
+      ],
+      "embedded": [
+        188,
+        166,
+        167,
+        189,
+        190,
+        215,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        212,
+        213,
+        229,
+        230,
+        207,
+        231,
+        39
+      ]
+    },
+    {
+      "implementation": "MideaJ15ProUltraValetudoRobot",
+      "manufacturer": "Eureka",
+      "modelName": "J15 Pro Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/oem/midea/device.sn8",
+        "ids": [
+          "750Y000R",
+          "750Y000U",
+          "750Y000Y"
+        ]
+      },
+      "firmware": "midea",
+      "standalone": [
+        166,
+        167,
+        189,
+        190,
+        215,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        212,
+        213,
+        232,
+        50,
+        207,
+        231
+      ],
+      "embedded": [
+        188,
+        166,
+        167,
+        189,
+        190,
+        215,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        212,
+        213,
+        232,
+        50,
+        207,
+        231
+      ]
+    },
+    {
+      "implementation": "MideaJ15UltraValetudoRobot",
+      "manufacturer": "Eureka",
+      "modelName": "J15 Ultra",
+      "modelDetails": {
+        "supportedAttachments": [
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "file": "/oem/midea/device.sn8",
+        "ids": [
+          "750Y000V",
+          "750Y000W"
+        ]
+      },
+      "firmware": "midea",
+      "standalone": [
+        166,
+        167,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        212,
+        213,
+        232,
+        50,
+        207,
+        231
+      ],
+      "embedded": [
+        188,
+        166,
+        167,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        212,
+        213,
+        232,
+        50,
+        207,
+        231
+      ]
+    },
+    {
+      "implementation": "MockValetudoRobot",
+      "manufacturer": "Valetudo",
+      "modelName": "MockValetudoRobot",
+      "modelDetails": {
+        "supportedAttachments": [
+          "dustbin",
+          "watertank",
+          "mop"
+        ],
+        "supportedDockComponents": [
+          "water_tank_clean",
+          "water_tank_dirty",
+          "detergent",
+          "dustbag"
+        ]
+      },
+      "detection": {
+        "ids": []
+      },
+      "firmware": "mock",
+      "standalone": [
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264
+      ],
+      "embedded": [
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264
+      ]
+    }
+  ]
+}

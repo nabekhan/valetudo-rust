@@ -1,0 +1,45 @@
+// Start a new simulator for each recording. Never read the machine's Valetudo config.
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "valetudo-oracle-"));
+process.env.VALETUDO_CONFIG_PATH = path.join(tmp, "config.json");
+process.env.VALETUDO_LOG_PATH = path.join(tmp, "server.log");
+process.env.VALETUDO_HUMAN_READABLE_SYSTEM_ID = "valetudo-mock";
+const settings = require("../../backend/lib/res/default_config.json");
+settings.embedded = false;
+settings.robot.implementation = "MockValetudoRobot";
+settings.webserver.port = Number(process.env.PORT || 39160);
+if (process.argv.includes("--timer-fixture")) {
+  settings.timers = JSON.parse(fs.readFileSync(path.join(tmp, "..", "timers.json"), "utf8"));
+}
+for (const name of ["ntpClient","networkAdvertisement","updater","mqtt"]) settings[name].enabled = false;
+fs.writeFileSync(process.env.VALETUDO_CONFIG_PATH, JSON.stringify(settings));
+process.on("exit", () => fs.rmSync(tmp,{recursive:true,force:true}));
+// Restrict test traffic to loopback, including on a shared development machine.
+const http = require("node:http");
+const listen = http.Server.prototype.listen;
+http.Server.prototype.listen = function (port, callback) {
+  return listen.call(this, port, "127.0.0.1", callback);
+};
+// Supply the same deterministic input to the simulator's random Wi-Fi readings.
+Math.random = () => 0.5;
+if (process.argv.includes("--media")) {
+  // Only substitute host effects. The original webserver, capability checks,
+  // rate limiters and config store still handle every request.
+  const Mock = require("../../backend/lib/robots/mock/MockValetudoRobot");
+  const Camera = require("../../backend/lib/core/capabilities/DuststreamingCapability");
+  const Images = require("../../backend/lib/core/capabilities/ObstacleImagesCapability");
+  const buildMap = Mock.prototype.buildMap;
+  Mock.prototype.buildMap = function () {
+    buildMap.call(this);
+    if (this.capabilities[Camera.TYPE]) return;
+    const camera = new Camera({robot:this,dimensions:{width:640,height:480}});
+    let installed = false;
+    camera.isDuststreamerInstalled = () => installed;
+    camera.selfDestruct = async () => { installed = false; };
+    this.registerCapability(camera);
+    this.registerCapability(new Images({robot:this,fileFormat:"jpg",dimensions:{width:672,height:504}}));
+  };
+}
+require("../../backend/index.js");

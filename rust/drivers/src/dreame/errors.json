@@ -1,0 +1,584 @@
+{
+  "0": [
+    "unknown",
+    "unknown",
+    "unknown",
+    "No error"
+  ],
+  "1": [
+    "transient",
+    "error",
+    "core",
+    "Wheel lost floor contact"
+  ],
+  "2": [
+    "permanent",
+    "error",
+    "sensors",
+    "Cliff sensor dirty or robot on the verge of falling"
+  ],
+  "3": [
+    "permanent",
+    "error",
+    "sensors",
+    "Stuck front bumper"
+  ],
+  "4": [
+    "transient",
+    "warning",
+    "sensors",
+    "Tilted robot"
+  ],
+  "5": [
+    "permanent",
+    "error",
+    "sensors",
+    "Stuck front bumper"
+  ],
+  "6": [
+    "transient",
+    "error",
+    "core",
+    "Wheel lost floor contact"
+  ],
+  "7": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 7"
+  ],
+  "8": [
+    "transient",
+    "warning",
+    "attachments",
+    "Dustbin missing"
+  ],
+  "9": [
+    "transient",
+    "warning",
+    "attachments",
+    "Water tank missing"
+  ],
+  "10": [
+    "transient",
+    "warning",
+    "attachments",
+    "Water tank empty"
+  ],
+  "11": [
+    "transient",
+    "warning",
+    "attachments",
+    "Dustbin full"
+  ],
+  "12": [
+    "permanent",
+    "error",
+    "motors",
+    "Main brush jammed"
+  ],
+  "13": [
+    "permanent",
+    "error",
+    "motors",
+    "Side brush jammed"
+  ],
+  "14": [
+    "transient",
+    "warning",
+    "attachments",
+    "Filter jammed"
+  ],
+  "15": [
+    "transient",
+    "warning",
+    "navigation",
+    "Robot stuck or trapped"
+  ],
+  "16": [
+    "transient",
+    "warning",
+    "navigation",
+    "Robot stuck or trapped"
+  ],
+  "17": [
+    "transient",
+    "warning",
+    "navigation",
+    "Robot stuck or trapped"
+  ],
+  "18": [
+    "transient",
+    "warning",
+    "navigation",
+    "Robot stuck or trapped"
+  ],
+  "19": [
+    "transient",
+    "warning",
+    "power",
+    "Charging station without power"
+  ],
+  "20": [
+    "transient",
+    "info",
+    "power",
+    "Low battery"
+  ],
+  "21": [
+    "permanent",
+    "warning",
+    "power",
+    "Charging error"
+  ],
+  "23": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 23"
+  ],
+  "24": [
+    "permanent",
+    "warning",
+    "sensors",
+    "Camera dirty"
+  ],
+  "25": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 25"
+  ],
+  "26": [
+    "permanent",
+    "warning",
+    "sensors",
+    "Camera dirty"
+  ],
+  "27": [
+    "permanent",
+    "warning",
+    "sensors",
+    "Sensor dirty"
+  ],
+  "28": [
+    "transient",
+    "warning",
+    "power",
+    "Charging station without power"
+  ],
+  "29": [
+    "transient",
+    "error",
+    "power",
+    "Battery temperature out of operating range"
+  ],
+  "30": [
+    "permanent",
+    "catastrophic",
+    "motors",
+    "Fan speed abnormal"
+  ],
+  "31": [
+    "transient",
+    "warning",
+    "navigation",
+    "Robot stuck or trapped"
+  ],
+  "32": [
+    "transient",
+    "warning",
+    "navigation",
+    "Robot stuck or trapped"
+  ],
+  "33": [
+    "permanent",
+    "catastrophic",
+    "sensors",
+    "Accelerometer sensor error"
+  ],
+  "34": [
+    "permanent",
+    "catastrophic",
+    "sensors",
+    "Gyroscope sensor error"
+  ],
+  "35": [
+    "permanent",
+    "catastrophic",
+    "sensors",
+    "Gyroscope sensor error"
+  ],
+  "36": [
+    "permanent",
+    "catastrophic",
+    "sensors",
+    "Left magnetic field sensor error"
+  ],
+  "37": [
+    "permanent",
+    "catastrophic",
+    "sensors",
+    "Right magnetic field sensor error"
+  ],
+  "38": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 38"
+  ],
+  "39": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 39"
+  ],
+  "40": [
+    "permanent",
+    "catastrophic",
+    "sensors",
+    "Camera fault"
+  ],
+  "41": [
+    "transient",
+    "info",
+    "sensors",
+    "Magnetic interference"
+  ],
+  "42": [
+    "permanent",
+    "catastrophic",
+    "attachments",
+    "Water pump fault"
+  ],
+  "43": [
+    "permanent",
+    "catastrophic",
+    "core",
+    "RTC fault"
+  ],
+  "44": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 44"
+  ],
+  "45": [
+    "permanent",
+    "catastrophic",
+    "core",
+    "3.3V rail abnormal"
+  ],
+  "46": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 46"
+  ],
+  "47": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "48": [
+    "permanent",
+    "error",
+    "sensors",
+    "LDS jammed"
+  ],
+  "49": [
+    "permanent",
+    "error",
+    "sensors",
+    "LDS bumper jammed"
+  ],
+  "50": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 50"
+  ],
+  "51": [
+    "transient",
+    "warning",
+    "attachments",
+    "Filter jammed"
+  ],
+  "52": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 52"
+  ],
+  "53": [
+    "permanent",
+    "catastrophic",
+    "sensors",
+    "ToF Sensor offline"
+  ],
+  "54": [
+    "transient",
+    "warning",
+    "sensors",
+    "Wall sensor dirty"
+  ],
+  "55": [
+    "unknown",
+    "unknown",
+    "core",
+    "Attempted to start mopping while on carpet"
+  ],
+  "56": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 56"
+  ],
+  "57": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 57"
+  ],
+  "58": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 58"
+  ],
+  "59": [
+    "transient",
+    "warning",
+    "navigation",
+    "Robot trapped by virtual restrictions"
+  ],
+  "60": [
+    "unknown",
+    "unknown",
+    "core",
+    "Internal error 60"
+  ],
+  "61": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "62": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "63": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "64": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "65": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "66": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "67": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "69": [
+    "transient",
+    "error",
+    "attachments",
+    "Lost mop pad"
+  ],
+  "70": [
+    "transient",
+    "error",
+    "attachments",
+    "Lost mop pad"
+  ],
+  "71": [
+    "permanent",
+    "catastrophic",
+    "motors",
+    "Mop motor fault"
+  ],
+  "72": [
+    "permanent",
+    "catastrophic",
+    "motors",
+    "Mop motor current abnormal"
+  ],
+  "74": [
+    "transient",
+    "error",
+    "attachments",
+    "Failed to attach mop pads"
+  ],
+  "75": [
+    "transient",
+    "info",
+    "power",
+    "Low battery"
+  ],
+  "82": [
+    "transient",
+    "warning",
+    "navigation",
+    "Robot stuck or trapped"
+  ],
+  "91": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "93": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "96": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot reach target"
+  ],
+  "98": [
+    "transient",
+    "warning",
+    "navigation",
+    "Robot stuck or trapped"
+  ],
+  "101": [
+    "permanent",
+    "warning",
+    "dock",
+    "Auto-Empty Dock dust bag full or dust duct clogged"
+  ],
+  "102": [
+    "transient",
+    "warning",
+    "dock",
+    "Auto-Empty Dock cover open or missing dust bag"
+  ],
+  "103": [
+    "transient",
+    "warning",
+    "dock",
+    "Auto-Empty Dock cover open or missing dust bag"
+  ],
+  "104": [
+    "permanent",
+    "warning",
+    "dock",
+    "Auto-Empty Dock dust bag full or dust duct clogged"
+  ],
+  "105": [
+    "permanent",
+    "warning",
+    "dock",
+    "Mop Dock Clean Water Tank not installed"
+  ],
+  "106": [
+    "permanent",
+    "warning",
+    "dock",
+    "Mop Dock Wastewater Tank not installed or full"
+  ],
+  "107": [
+    "permanent",
+    "warning",
+    "dock",
+    "Mop Dock Clean Water Tank empty"
+  ],
+  "108": [
+    "permanent",
+    "warning",
+    "dock",
+    "Mop Dock Wastewater Tank not installed or full"
+  ],
+  "109": [
+    "permanent",
+    "error",
+    "dock",
+    "Mop Dock Wastewater pipe clogged"
+  ],
+  "110": [
+    "permanent",
+    "catastrophic",
+    "dock",
+    "Mop Dock Wastewater pump damaged"
+  ],
+  "111": [
+    "permanent",
+    "warning",
+    "dock",
+    "Mop Dock Tray not installed"
+  ],
+  "112": [
+    "permanent",
+    "error",
+    "dock",
+    "Mop Dock Tray full of water"
+  ],
+  "116": [
+    "permanent",
+    "warning",
+    "dock",
+    "Mop Dock Clean Water Tank empty"
+  ],
+  "117": [
+    "transient",
+    "warning",
+    "navigation",
+    "Cannot navigate to the dock"
+  ],
+  "118": [
+    "permanent",
+    "warning",
+    "dock",
+    "Mop Dock Wastewater Tank not installed or full"
+  ],
+  "119": [
+    "permanent",
+    "error",
+    "dock",
+    "Mop Dock Tray full of water"
+  ],
+  "120": [
+    "permanent",
+    "error",
+    "dock",
+    "Mop pads not in the dock. Attach failed."
+  ],
+  "121": [
+    "permanent",
+    "warning",
+    "dock",
+    "Auto-Empty Dock dust bag full or dust duct clogged"
+  ],
+  "-2": [
+    "transient",
+    "warning",
+    "navigation",
+    "Stuck inside restricted area"
+  ]
+}

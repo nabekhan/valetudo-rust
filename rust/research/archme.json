@@ -1,0 +1,2454 @@
+{
+  "nodes": {
+    "root.broker": {
+      "name": "MQTT broker",
+      "kind": "broker",
+      "files": []
+    },
+    "root.camera": {
+      "name": "Duststreamer",
+      "kind": "process",
+      "files": []
+    },
+    "root.clock": {
+      "name": "Time server",
+      "kind": "service",
+      "files": []
+    },
+    "root.firmware": {
+      "name": "Vendor firmware",
+      "kind": "device",
+      "files": []
+    },
+    "root.github": {
+      "name": "GitHub releases",
+      "kind": "service",
+      "files": []
+    },
+    "root.ha": {
+      "name": "Home Assistant",
+      "kind": "service",
+      "files": []
+    },
+    "root.lan": {
+      "name": "Local network",
+      "kind": "network",
+      "files": []
+    },
+    "root.owner": {
+      "name": "Robot owner",
+      "kind": "human",
+      "files": []
+    },
+    "root.server": {
+      "name": "Valetudo service",
+      "kind": "service",
+      "files": [
+        "backend/index.js",
+        "backend/lib/Valetudo.js"
+      ]
+    },
+    "root.ui": {
+      "name": "Browser app",
+      "kind": "app",
+      "files": [
+        "frontend/src/index.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    "root.server.boot": {
+      "name": "Service startup",
+      "kind": "controller",
+      "files": [
+        "backend/lib/Valetudo.js"
+      ]
+    },
+    "root.server.drivers": {
+      "name": "Robot implementations",
+      "kind": "module",
+      "files": [
+        "backend/lib/robots/index.js"
+      ]
+    },
+    "root.server.http": {
+      "name": "Local web server",
+      "kind": "gateway",
+      "files": [
+        "backend/lib/webserver/WebServer.js",
+        "backend/lib/webserver/doc/WebServer.openapi.json"
+      ]
+    },
+    "root.server.mqtt": {
+      "name": "MQTT integration",
+      "kind": "gateway",
+      "files": [
+        "backend/lib/mqtt/MqttController.js",
+        "backend/lib/mqtt/MqttCommonAttributes.js"
+      ]
+    },
+    "root.server.network": {
+      "name": "Network services",
+      "kind": "service",
+      "files": [
+        "backend/lib/NetworkAdvertisementManager.js"
+      ]
+    },
+    "root.server.robot": {
+      "name": "Robot abstraction",
+      "kind": "service",
+      "files": [
+        "backend/lib/core/ValetudoRobot.js"
+      ]
+    },
+    "root.server.runtime": {
+      "name": "Service lifecycle",
+      "kind": "service",
+      "files": [
+        "backend/lib/utils/ValetudoHelper.js"
+      ]
+    },
+    "root.server.scheduler": {
+      "name": "Cleaning scheduler",
+      "kind": "service",
+      "files": [
+        "backend/lib/scheduler/Scheduler.js"
+      ]
+    },
+    "root.server.updater": {
+      "name": "Software updater",
+      "kind": "service",
+      "files": [
+        "backend/lib/updater/Updater.js",
+        "backend/lib/entities/core/updater"
+      ]
+    },
+    "root.ui.admin": {
+      "name": "Service dashboard",
+      "kind": "view",
+      "files": [
+        "frontend/src/valetudo/ValetudoRouter.tsx",
+        "frontend/src/valetudo/About.tsx"
+      ]
+    },
+    "root.ui.app": {
+      "name": "Browser entry point",
+      "kind": "view",
+      "files": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    "root.ui.client": {
+      "name": "API client and cache",
+      "kind": "client",
+      "files": [
+        "frontend/src/api/client.ts",
+        "frontend/src/api/hooks.ts",
+        "frontend/src/api/types.ts",
+        "frontend/src/api/RawMapData.ts",
+        "frontend/src/api/RawRobotState.ts"
+      ]
+    },
+    "root.ui.controls": {
+      "name": "Cleaning controls",
+      "kind": "view",
+      "files": [
+        "frontend/src/controls"
+      ]
+    },
+    "root.ui.device": {
+      "name": "Robot settings and care",
+      "kind": "view",
+      "files": [
+        "frontend/src/robot/RobotRouter.tsx",
+        "frontend/src/robot/RobotOptions.tsx",
+        "frontend/src/robot/capabilities",
+        "frontend/src/robot/TotalStatistics.tsx",
+        "frontend/src/options/RobotOptionsRouter.tsx"
+      ]
+    },
+    "root.ui.maps": {
+      "name": "Map workspace",
+      "kind": "view",
+      "files": [
+        "frontend/src/map/BaseMap.tsx",
+        "frontend/src/map/LiveMapPage.tsx",
+        "frontend/src/map/EditMapPage.tsx",
+        "frontend/src/map/RobotCoverageMap.tsx"
+      ]
+    },
+    "root.ui.settings": {
+      "name": "Configuration screens",
+      "kind": "view",
+      "files": [
+        "frontend/src/options/OptionsRouter.tsx",
+        "frontend/src/options/ValetudoOptions.tsx",
+        "frontend/src/options/MapManagement.tsx",
+        "frontend/src/options/connectivity"
+      ]
+    },
+    "root.ui.shell": {
+      "name": "Navigation and setup",
+      "kind": "view",
+      "files": [
+        "frontend/src/AppRouter.tsx",
+        "frontend/src/MainApp.tsx",
+        "frontend/src/RouterChoice.tsx",
+        "frontend/src/HomePage.tsx",
+        "frontend/src/CapabilitiesProvider.tsx",
+        "frontend/src/ProvisioningPage.tsx"
+      ]
+    },
+    "root.server.drivers.dreame": {
+      "name": "Dreame models",
+      "kind": "module",
+      "files": [
+        "backend/lib/robots/dreame/index.js",
+        "backend/lib/robots/dreame/DreameValetudoRobot.js",
+        "backend/lib/robots/dreame/capabilities",
+        "backend/lib/robots/dreame/Dreame1CValetudoRobot.js",
+        "backend/lib/robots/dreame/Dreame1TValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameD10SPlusValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameD10SProValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameD9ProPlusValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameD9ProValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameD9ValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameF9ValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameGen2LidarValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameGen2VSlamValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameGen2ValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameGen4ValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameL10ProValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameL10SProUltraHeatValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameL10SProValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameL10SUltraValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameL10UltraValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameL20UltraValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameL40UltraValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameMopValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameMovaP10ProUltraValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameMovaS20UltraValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameMovaV50UltraValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameMovaZ500ValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameMovaZ60UltraRollerValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameP2148ValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameP2149ValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameP2150ValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameS10PlusValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameW10ProValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameW10ValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameX10PlusValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameX30UltraValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameX40MasterValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameX40UltraValetudoRobot.js",
+        "backend/lib/robots/dreame/DreameZ10ProValetudoRobot.js"
+      ]
+    },
+    "root.server.drivers.midea": {
+      "name": "Midea models",
+      "kind": "module",
+      "files": [
+        "backend/lib/robots/midea/index.js",
+        "backend/lib/robots/midea/MideaValetudoRobot.js",
+        "backend/lib/robots/midea/capabilities",
+        "backend/lib/robots/midea/MideaE20EvoPlusValetudoRobot.js",
+        "backend/lib/robots/midea/MideaE20PlusValetudoRobot.js",
+        "backend/lib/robots/midea/MideaE20ValetudoRobot.js",
+        "backend/lib/robots/midea/MideaJ12UltraValetudoRobot.js",
+        "backend/lib/robots/midea/MideaJ15MaxUltraValetudoRobot.js",
+        "backend/lib/robots/midea/MideaJ15ProUltraValetudoRobot.js",
+        "backend/lib/robots/midea/MideaJ15UltraValetudoRobot.js",
+        "backend/lib/robots/midea/MideaModernValetudoRobot.js"
+      ]
+    },
+    "root.server.drivers.miio": {
+      "name": "MiIO transport",
+      "kind": "gateway",
+      "files": [
+        "backend/lib/robots/MiioValetudoRobot.js",
+        "backend/lib/miio",
+        "backend/lib/robots/common/miioCapabilities"
+      ]
+    },
+    "root.server.drivers.mock": {
+      "name": "Simulated robot",
+      "kind": "module",
+      "files": [
+        "backend/lib/robots/mock"
+      ]
+    },
+    "root.server.drivers.msmart": {
+      "name": "MSmart transport",
+      "kind": "gateway",
+      "files": [
+        "backend/lib/msmart"
+      ]
+    },
+    "root.server.drivers.registry": {
+      "name": "Model catalogue",
+      "kind": "controller",
+      "files": [
+        "backend/lib/core/ValetudoRobotFactory.js"
+      ]
+    },
+    "root.server.drivers.roborock": {
+      "name": "Roborock models",
+      "kind": "module",
+      "files": [
+        "backend/lib/robots/roborock/index.js",
+        "backend/lib/robots/roborock/RoborockValetudoRobot.js",
+        "backend/lib/robots/roborock/capabilities",
+        "backend/lib/robots/roborock/RoborockG10SValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockGen4ValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockM1SValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockQ7MaxValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS4MaxValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS4ValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS5MaxValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS5ValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS6MaxVValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS6PureValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS6ValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS7ProUltraValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS7ValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS8ProUltraValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockS8ValetudoRobot.js",
+        "backend/lib/robots/roborock/RoborockV1ValetudoRobot.js"
+      ]
+    },
+    "root.server.drivers.viomi": {
+      "name": "Viomi models",
+      "kind": "module",
+      "files": [
+        "backend/lib/robots/viomi/index.js",
+        "backend/lib/robots/viomi/ViomiValetudoRobot.js",
+        "backend/lib/robots/viomi/capabilities",
+        "backend/lib/robots/viomi/ViomiV6ValetudoRobot.js",
+        "backend/lib/robots/viomi/ViomiV7ValetudoRobot.js",
+        "backend/lib/robots/viomi/ViomiV8ValetudoRobot.js"
+      ]
+    },
+    "root.server.http.alerts": {
+      "name": "Event API",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/ValetudoEventRouter.js",
+        "backend/lib/webserver/doc/ValetudoEventRouter.openapi.json"
+      ]
+    },
+    "root.server.http.automation": {
+      "name": "Timer API",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/TimerRouter.js",
+        "backend/lib/webserver/doc/TimerRouter.openapi.json"
+      ]
+    },
+    "root.server.http.connections": {
+      "name": "Connectivity API",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/MQTTRouter.js",
+        "backend/lib/webserver/NTPClientRouter.js",
+        "backend/lib/webserver/NetworkAdvertisementManagerRouter.js",
+        "backend/lib/webserver/SSDPRouter.js",
+        "backend/lib/webserver/doc/MQTTRouter.openapi.json",
+        "backend/lib/webserver/doc/NTPClientRouter.openapi.json",
+        "backend/lib/webserver/doc/NetworkAdvertisementManagerRouter.openapi.json"
+      ]
+    },
+    "root.server.http.express": {
+      "name": "Request pipeline",
+      "kind": "controller",
+      "files": [
+        "backend/lib/webserver/WebServer.js"
+      ]
+    },
+    "root.server.http.routes": {
+      "name": "Capability dispatch",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/CapabilitiesRouter.js",
+        "backend/lib/webserver/doc/CapabilitiesRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/CapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/index.js"
+      ]
+    },
+    "root.server.http.snapshot": {
+      "name": "Robot information and state",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/RobotRouter.js",
+        "backend/lib/webserver/doc/RobotRouter.openapi.json"
+      ]
+    },
+    "root.server.http.sse": {
+      "name": "Live event streams",
+      "kind": "gateway",
+      "files": [
+        "backend/lib/webserver/middlewares/sse"
+      ]
+    },
+    "root.server.http.system": {
+      "name": "Service management",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/ValetudoRouter.js",
+        "backend/lib/webserver/SystemRouter.js",
+        "backend/lib/webserver/doc/ValetudoRouter.openapi.json",
+        "backend/lib/webserver/doc/SystemRouter.openapi.json"
+      ]
+    },
+    "root.server.http.versions": {
+      "name": "Update API",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/UpdaterRouter.js",
+        "backend/lib/webserver/doc/UpdaterRouter.openapi.json"
+      ]
+    },
+    "root.server.mqtt.commands": {
+      "name": "Command handlers",
+      "kind": "module",
+      "files": [
+        "backend/lib/mqtt/capabilities"
+      ]
+    },
+    "root.server.mqtt.controller": {
+      "name": "Broker connection",
+      "kind": "controller",
+      "files": [
+        "backend/lib/mqtt/MqttController.js"
+      ]
+    },
+    "root.server.mqtt.discovery": {
+      "name": "Home Assistant discovery",
+      "kind": "module",
+      "files": [
+        "backend/lib/mqtt/homeassistant"
+      ]
+    },
+    "root.server.mqtt.publish": {
+      "name": "Status publishers",
+      "kind": "module",
+      "files": [
+        "backend/lib/mqtt/status"
+      ]
+    },
+    "root.server.mqtt.topics": {
+      "name": "Device topics",
+      "kind": "module",
+      "files": [
+        "backend/lib/mqtt/handles",
+        "backend/lib/mqtt/homie"
+      ]
+    },
+    "root.server.network.announce": {
+      "name": "Service announcements",
+      "kind": "controller",
+      "files": [
+        "backend/lib/NetworkAdvertisementManager.js"
+      ]
+    },
+    "root.server.network.ntp": {
+      "name": "Clock synchronization",
+      "kind": "client",
+      "files": [
+        "backend/lib/NTPClient.js",
+        "backend/lib/entities/core/ntpClient"
+      ]
+    },
+    "root.server.network.stabilizer": {
+      "name": "Wi-Fi keepalive",
+      "kind": "service",
+      "files": [
+        "backend/lib/NetworkConnectionStabilizer.js"
+      ]
+    },
+    "root.server.robot.caps": {
+      "name": "Capability contracts",
+      "kind": "library",
+      "files": [
+        "backend/lib/core/capabilities"
+      ]
+    },
+    "root.server.robot.factory": {
+      "name": "Model selection",
+      "kind": "module",
+      "files": [
+        "backend/lib/core/ValetudoRobotFactory.js"
+      ]
+    },
+    "root.server.robot.geometry": {
+      "name": "Map model",
+      "kind": "module",
+      "files": [
+        "backend/lib/entities/map"
+      ]
+    },
+    "root.server.robot.model": {
+      "name": "State and capability registry",
+      "kind": "controller",
+      "files": [
+        "backend/lib/core/ValetudoRobot.js"
+      ]
+    },
+    "root.server.robot.state": {
+      "name": "Robot state",
+      "kind": "cache",
+      "files": [
+        "backend/lib/entities/state",
+        "backend/lib/entities/ContainerEntity.js"
+      ]
+    },
+    "root.server.robot.stream": {
+      "name": "Video subscriptions",
+      "kind": "service",
+      "files": [
+        "backend/lib/duststreaming",
+        "backend/lib/robots/common/linuxCapabilities/LinuxDuststreamingCapability.js"
+      ]
+    },
+    "root.server.robot.wifi": {
+      "name": "Linux Wi-Fi support",
+      "kind": "module",
+      "files": [
+        "backend/lib/robots/common/linuxCapabilities/LinuxWifiConfigurationCapability.js",
+        "backend/lib/robots/common/linuxCapabilities/LinuxWifiScanCapability.js"
+      ]
+    },
+    "root.server.runtime.config": {
+      "name": "Persistent settings",
+      "kind": "store",
+      "files": [
+        "backend/lib/Configuration.js",
+        "backend/lib/res/default_config.json",
+        "backend/lib/doc/Configuration.openapi.json"
+      ]
+    },
+    "root.server.runtime.events": {
+      "name": "Event store",
+      "kind": "store",
+      "files": [
+        "backend/lib/ValetudoEventStore.js",
+        "backend/lib/valetudo_events/events"
+      ]
+    },
+    "root.server.runtime.handlers": {
+      "name": "Event responses",
+      "kind": "module",
+      "files": [
+        "backend/lib/valetudo_events/ValetudoEventHandlerFactory.js",
+        "backend/lib/valetudo_events/handlers"
+      ]
+    },
+    "root.server.runtime.logger": {
+      "name": "Service log",
+      "kind": "store",
+      "files": [
+        "backend/lib/Logger.js"
+      ]
+    },
+    "root.server.runtime.memory": {
+      "name": "Memory monitor",
+      "kind": "controller",
+      "files": [
+        "backend/lib/Valetudo.js"
+      ]
+    },
+    "root.server.runtime.phoenix": {
+      "name": "Restart recovery",
+      "kind": "service",
+      "files": [
+        "backend/lib/PhoenixManager.js",
+        "backend/lib/core/PhoenixCycleData.js"
+      ]
+    },
+    "root.server.scheduler.actions": {
+      "name": "Scheduled actions",
+      "kind": "module",
+      "files": [
+        "backend/lib/scheduler/actions"
+      ]
+    },
+    "root.server.scheduler.executor": {
+      "name": "Timer evaluation",
+      "kind": "controller",
+      "files": [
+        "backend/lib/scheduler/Scheduler.js"
+      ]
+    },
+    "root.server.scheduler.presets": {
+      "name": "Pre-cleaning settings",
+      "kind": "module",
+      "files": [
+        "backend/lib/scheduler/pre_actions"
+      ]
+    },
+    "root.server.scheduler.schedule": {
+      "name": "Weekly timer",
+      "kind": "model",
+      "files": [
+        "backend/lib/entities/core/ValetudoTimer.js"
+      ]
+    },
+    "root.server.updater.apply": {
+      "name": "Installation step",
+      "kind": "module",
+      "files": [
+        "backend/lib/updater/lib/steps/ValetudoUpdaterApplyStep.js"
+      ]
+    },
+    "root.server.updater.check": {
+      "name": "Version check",
+      "kind": "module",
+      "files": [
+        "backend/lib/updater/lib/steps/ValetudoUpdaterCheckStep.js"
+      ]
+    },
+    "root.server.updater.download": {
+      "name": "Download step",
+      "kind": "module",
+      "files": [
+        "backend/lib/updater/lib/steps/ValetudoUpdaterDownloadStep.js"
+      ]
+    },
+    "root.server.updater.releases": {
+      "name": "Release providers",
+      "kind": "client",
+      "files": [
+        "backend/lib/updater/lib/update_provider"
+      ]
+    },
+    "root.server.updater.workflow": {
+      "name": "Update state machine",
+      "kind": "controller",
+      "files": [
+        "backend/lib/updater/Updater.js"
+      ]
+    },
+    "root.ui.admin.dashboard": {
+      "name": "Service pages",
+      "kind": "view",
+      "files": [
+        "frontend/src/valetudo/ValetudoRouter.tsx"
+      ]
+    },
+    "root.ui.admin.diagnostics": {
+      "name": "Logs and system details",
+      "kind": "view",
+      "files": [
+        "frontend/src/valetudo/Log.tsx",
+        "frontend/src/valetudo/SystemInformation.tsx"
+      ]
+    },
+    "root.ui.admin.notices": {
+      "name": "Event inbox",
+      "kind": "view",
+      "files": [
+        "frontend/src/components/ValetudoEvents.tsx",
+        "frontend/src/components/ValetudoEventControls.tsx"
+      ]
+    },
+    "root.ui.admin.timers": {
+      "name": "Timer editor",
+      "kind": "view",
+      "files": [
+        "frontend/src/valetudo/timers"
+      ]
+    },
+    "root.ui.admin.updates": {
+      "name": "Update screen",
+      "kind": "view",
+      "files": [
+        "frontend/src/valetudo/Updater.tsx"
+      ]
+    },
+    "root.ui.device.manual": {
+      "name": "Manual driving",
+      "kind": "view",
+      "files": [
+        "frontend/src/robot/ManualControl.tsx",
+        "frontend/src/robot/manual_control"
+      ]
+    },
+    "root.ui.device.stats": {
+      "name": "Robot pages",
+      "kind": "view",
+      "files": [
+        "frontend/src/robot/RobotRouter.tsx"
+      ]
+    },
+    "root.ui.device.supplies": {
+      "name": "Consumable life",
+      "kind": "view",
+      "files": [
+        "frontend/src/robot/Consumables.tsx"
+      ]
+    },
+    "root.ui.device.video": {
+      "name": "Camera viewer",
+      "kind": "view",
+      "files": [
+        "frontend/src/robot/Duststream.tsx"
+      ]
+    },
+    "root.ui.maps.canvas": {
+      "name": "Live map page",
+      "kind": "view",
+      "files": [
+        "frontend/src/map/LiveMapPage.tsx"
+      ]
+    },
+    "root.ui.maps.edit": {
+      "name": "Map editor",
+      "kind": "view",
+      "files": [
+        "frontend/src/map/EditMap.tsx",
+        "frontend/src/map/actions/edit_map_actions"
+      ]
+    },
+    "root.ui.maps.live": {
+      "name": "Cleaning targets",
+      "kind": "view",
+      "files": [
+        "frontend/src/map/LiveMap.tsx",
+        "frontend/src/map/actions/live_map_actions"
+      ]
+    },
+    "root.ui.maps.render": {
+      "name": "Map rendering",
+      "kind": "worker",
+      "files": [
+        "frontend/src/map/MapLayerManager.ts",
+        "frontend/src/map/MapLayerManager.worker.ts",
+        "frontend/src/map/MapLayerManagerUtils.ts",
+        "frontend/src/map/StructureManager.ts",
+        "frontend/src/map/PathDrawer.ts",
+        "frontend/src/api/mapUtils.ts"
+      ]
+    },
+    "root.server.drivers.dreame.adapter": {
+      "name": "Dreame command and telemetry adapter",
+      "kind": "controller",
+      "files": [
+        "backend/lib/robots/dreame/DreameValetudoRobot.js"
+      ]
+    },
+    "root.server.drivers.dreame.dreame_map": {
+      "name": "Dreame map decoder",
+      "kind": "parser",
+      "files": [
+        "backend/lib/robots/dreame/DreameMapParser.js"
+      ]
+    },
+    "root.server.drivers.midea.adapter": {
+      "name": "Midea command and telemetry adapter",
+      "kind": "controller",
+      "files": [
+        "backend/lib/robots/midea/MideaValetudoRobot.js"
+      ]
+    },
+    "root.server.drivers.midea.midea_map": {
+      "name": "Midea map decoder",
+      "kind": "parser",
+      "files": [
+        "backend/lib/robots/midea/MideaMapParser.js"
+      ]
+    },
+    "root.server.drivers.roborock.adapter": {
+      "name": "Roborock command and telemetry adapter",
+      "kind": "controller",
+      "files": [
+        "backend/lib/robots/roborock/RoborockValetudoRobot.js"
+      ]
+    },
+    "root.server.drivers.roborock.roborock_map": {
+      "name": "Roborock map decoder",
+      "kind": "parser",
+      "files": [
+        "backend/lib/robots/roborock/RoborockMapParser.js"
+      ]
+    },
+    "root.server.drivers.viomi.adapter": {
+      "name": "Viomi command and telemetry adapter",
+      "kind": "controller",
+      "files": [
+        "backend/lib/robots/viomi/ViomiValetudoRobot.js"
+      ]
+    },
+    "root.server.drivers.viomi.viomi_map": {
+      "name": "Viomi map decoder",
+      "kind": "parser",
+      "files": [
+        "backend/lib/robots/3irobotix/ThreeIRobotixMapParser.js"
+      ]
+    },
+    "root.server.http.routes.care": {
+      "name": "Maintenance and statistics",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/capabilityRouters/ConsumableMonitoringCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/ConsumableMonitoringCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/StatisticsCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/StatisticsCapabilityRouter.openapi.json"
+      ]
+    },
+    "root.server.http.routes.clean": {
+      "name": "Cleaning and navigation",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/capabilityRouters/BasicControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/BasicControlCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/ZoneCleaningCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/ZoneCleaningCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/MapSegmentationCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MapSegmentationCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/GoToLocationCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/GoToLocationCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/LocateCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/LocateCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/MappingPassCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MappingPassCapabilityRouter.openapi.json"
+      ]
+    },
+    "root.server.http.routes.dispatch": {
+      "name": "Capability lookup",
+      "kind": "controller",
+      "files": [
+        "backend/lib/webserver/CapabilitiesRouter.js"
+      ]
+    },
+    "root.server.http.routes.dock": {
+      "name": "Dock operations",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/capabilityRouters/AutoEmptyDockAutoEmptyDurationControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/AutoEmptyDockAutoEmptyDurationControlCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/AutoEmptyDockAutoEmptyIntervalControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/AutoEmptyDockAutoEmptyIntervalCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/AutoEmptyDockManualTriggerCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/AutoEmptyDockManualTriggerCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/MopDockCleanManualTriggerCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MopDockCleanManualTriggerCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/MopDockDryManualTriggerCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MopDockDryManualTriggerCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/MopDockMopDryingTimeControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MopDockMopDryingTimeControlCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/MopDockMopWashTemperatureControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MopDockMopWashTemperatureControlCapabilityRouter.openapi.json"
+      ]
+    },
+    "root.server.http.routes.extras": {
+      "name": "Connectivity, media and sound",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/capabilityRouters/WifiScanCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/WifiScanCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/WifiConfigurationCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/WifiConfigurationCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/SpeakerTestCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/SpeakerTestCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/SpeakerVolumeControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/SpeakerVolumeControlCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/VoicePackManagementCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/VoicePackManagementCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/DuststreamingCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/DuststreamingCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/ObstacleImagesCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/ObstacleImagesCapabilityRouter.openapi.json"
+      ]
+    },
+    "root.server.http.routes.layout": {
+      "name": "Room editing",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/capabilityRouters/MapSegmentEditCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MapSegmentEditCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/MapSegmentRenameCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MapSegmentRenameCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/MapSegmentMaterialControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MapSegmentMaterialControlCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/MapAnnotationsCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MapAnnotationsCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/CombinedVirtualRestrictionsCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/CombinedVirtualRestrictionsCapabilityRouter.openapi.json"
+      ]
+    },
+    "root.server.http.routes.saved": {
+      "name": "Map management",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/capabilityRouters/MapResetCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MapResetCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/MapSnapshotCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/MapSnapshotCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/PendingMapChangeHandlingCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/PendingMapChangeHandlingCapabilityRouter.openapi.json"
+      ]
+    },
+    "root.server.http.routes.steer": {
+      "name": "Manual control",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/capabilityRouters/ManualControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/ManualControlCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/HighResolutionManualControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/HighResolutionManualControlCapabilityRouter.openapi.json"
+      ]
+    },
+    "root.server.http.routes.tuning": {
+      "name": "Cleaning preferences",
+      "kind": "api",
+      "files": [
+        "backend/lib/webserver/capabilityRouters/PresetSelectionCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/PresetSelectionCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/SimpleToggleCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/SimpleToggleCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/CarpetSensorModeControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/CarpetSensorModeControlCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/CleanRouteControlCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/CleanRouteControlCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/DoNotDisturbCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/DoNotDisturbCapabilityRouter.openapi.json",
+        "backend/lib/webserver/capabilityRouters/QuirksCapabilityRouter.js",
+        "backend/lib/webserver/capabilityRouters/doc/QuirksCapabilityRouter.openapi.json"
+      ]
+    }
+  },
+  "links": [
+    [
+      "root.ui.client",
+      "root.server.http.snapshot",
+      "HTTP"
+    ],
+    [
+      "root.owner",
+      "root.ui.shell",
+      "UI"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.routes.extras",
+      "HTTP"
+    ],
+    [
+      "root.owner",
+      "root.ui.settings",
+      "UI"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.connections",
+      "HTTP"
+    ],
+    [
+      "root.server.network.stabilizer",
+      "root.lan",
+      "ICMP"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.system",
+      "HTTP"
+    ],
+    [
+      "root.owner",
+      "root.ui.controls",
+      "UI"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.routes.clean",
+      "HTTP"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.routes.tuning",
+      "HTTP"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.routes.dock",
+      "HTTP"
+    ],
+    [
+      "root.owner",
+      "root.ui.device.manual",
+      "UI"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.routes.steer",
+      "HTTP"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.routes.care",
+      "HTTP"
+    ],
+    [
+      "root.owner",
+      "root.ui.device.supplies",
+      "UI"
+    ],
+    [
+      "root.owner",
+      "root.ui.device.video",
+      "UI"
+    ],
+    [
+      "root.ui.device.video",
+      "root.server.http.routes.extras",
+      "function"
+    ],
+    [
+      "root.server.robot.stream",
+      "root.camera",
+      "process"
+    ],
+    [
+      "root.camera",
+      "root.server.robot.stream",
+      "UDP"
+    ],
+    [
+      "root.server.http.sse",
+      "root.ui.client",
+      "SSE"
+    ],
+    [
+      "root.owner",
+      "root.ui.maps.live",
+      "UI"
+    ],
+    [
+      "root.owner",
+      "root.ui.maps.edit",
+      "UI"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.routes.layout",
+      "HTTP"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.routes.saved",
+      "HTTP"
+    ],
+    [
+      "root.firmware",
+      "root.server.drivers.miio",
+      "MiIO"
+    ],
+    [
+      "root.server.drivers.miio",
+      "root.firmware",
+      "MiIO"
+    ],
+    [
+      "root.firmware",
+      "root.server.drivers.msmart",
+      "MSmart"
+    ],
+    [
+      "root.server.drivers.msmart",
+      "root.firmware",
+      "MSmart"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.automation",
+      "HTTP"
+    ],
+    [
+      "root.owner",
+      "root.ui.admin.timers",
+      "UI"
+    ],
+    [
+      "root.server.network.ntp",
+      "root.clock",
+      "NTP"
+    ],
+    [
+      "root.broker",
+      "root.ha",
+      "MQTT"
+    ],
+    [
+      "root.ha",
+      "root.broker",
+      "MQTT"
+    ],
+    [
+      "root.owner",
+      "root.ui.admin.notices",
+      "UI"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.alerts",
+      "HTTP"
+    ],
+    [
+      "root.owner",
+      "root.ui.admin.updates",
+      "UI"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.versions",
+      "HTTP"
+    ],
+    [
+      "root.server.updater.releases",
+      "root.github",
+      "HTTPS"
+    ],
+    [
+      "root.server.updater.download",
+      "root.github",
+      "HTTPS"
+    ],
+    [
+      "root.owner",
+      "root.ui.app",
+      "UI"
+    ],
+    [
+      "root.ui.app",
+      "root.server.http.express",
+      "HTTP"
+    ],
+    [
+      "root.ui.client",
+      "root.server.http.routes.dispatch",
+      "HTTP"
+    ],
+    [
+      "root.server.network.announce",
+      "root.lan",
+      "mDNS / SSDP"
+    ],
+    [
+      "root.owner",
+      "root.ui.device.stats",
+      "UI"
+    ],
+    [
+      "root.owner",
+      "root.ui.maps.canvas",
+      "UI"
+    ],
+    [
+      "root.owner",
+      "root.ui.admin.dashboard",
+      "UI"
+    ],
+    [
+      "root.server.mqtt.controller",
+      "root.broker",
+      "MQTT"
+    ],
+    [
+      "root.broker",
+      "root.server.mqtt.controller",
+      "MQTT"
+    ],
+    [
+      "root.ui.app",
+      "root.server.boot",
+      "HTTP and SSE"
+    ],
+    [
+      "root.server.robot.factory",
+      "root.server.runtime.config",
+      "function"
+    ],
+    [
+      "root.server.http.routes.extras",
+      "root.server.robot.wifi",
+      "function"
+    ],
+    [
+      "root.server.http.connections",
+      "root.server.runtime.config",
+      "function"
+    ],
+    [
+      "root.server.http.system",
+      "root.server.runtime.config",
+      "function"
+    ],
+    [
+      "root.server.drivers.mock",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.drivers.mock",
+      "root.server.robot.state",
+      "function"
+    ],
+    [
+      "root.server.http.routes.clean",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.http.routes.tuning",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.http.routes.dock",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.http.routes.steer",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.http.routes.care",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.http.routes.extras",
+      "root.server.robot.stream",
+      "function"
+    ],
+    [
+      "root.server.robot.stream",
+      "root.server.http.routes.extras",
+      "function"
+    ],
+    [
+      "root.server.http.snapshot",
+      "root.server.robot.state",
+      "function"
+    ],
+    [
+      "root.server.http.routes.layout",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.http.routes.saved",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.drivers.roborock.roborock_map",
+      "root.server.robot.geometry",
+      "function"
+    ],
+    [
+      "root.server.drivers.dreame.dreame_map",
+      "root.server.robot.geometry",
+      "function"
+    ],
+    [
+      "root.server.drivers.viomi.viomi_map",
+      "root.server.robot.geometry",
+      "function"
+    ],
+    [
+      "root.server.drivers.midea.midea_map",
+      "root.server.robot.geometry",
+      "function"
+    ],
+    [
+      "root.server.http.automation",
+      "root.server.scheduler.schedule",
+      "function"
+    ],
+    [
+      "root.server.http.automation",
+      "root.server.runtime.config",
+      "function"
+    ],
+    [
+      "root.server.scheduler.presets",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.scheduler.actions",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.runtime.config",
+      "root.server.network.ntp",
+      "event"
+    ],
+    [
+      "root.server.http.connections",
+      "root.server.network.ntp",
+      "function"
+    ],
+    [
+      "root.server.mqtt.topics",
+      "root.server.robot.state",
+      "function"
+    ],
+    [
+      "root.server.robot.state",
+      "root.server.mqtt.publish",
+      "function"
+    ],
+    [
+      "root.server.mqtt.commands",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.runtime.events",
+      "root.server.mqtt.topics",
+      "function"
+    ],
+    [
+      "root.server.mqtt.topics",
+      "root.server.runtime.events",
+      "function"
+    ],
+    [
+      "root.server.http.alerts",
+      "root.server.runtime.events",
+      "function"
+    ],
+    [
+      "root.server.runtime.handlers",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.runtime.phoenix",
+      "root.server.robot.state",
+      "function"
+    ],
+    [
+      "root.server.http.system",
+      "root.server.runtime.logger",
+      "function"
+    ],
+    [
+      "root.server.boot",
+      "root.server.runtime.config",
+      "function"
+    ],
+    [
+      "root.server.boot",
+      "root.server.runtime.logger",
+      "function"
+    ],
+    [
+      "root.server.boot",
+      "root.server.robot.factory",
+      "function"
+    ],
+    [
+      "root.server.robot.factory",
+      "root.server.drivers.registry",
+      "function"
+    ],
+    [
+      "root.server.boot",
+      "root.server.robot.model",
+      "function"
+    ],
+    [
+      "root.server.http.snapshot",
+      "root.server.robot.model",
+      "function"
+    ],
+    [
+      "root.server.http.routes.dispatch",
+      "root.server.robot.model",
+      "function"
+    ],
+    [
+      "root.server.runtime.config",
+      "root.server.network.announce",
+      "event"
+    ],
+    [
+      "root.server.runtime.config",
+      "root.server.http.express",
+      "event"
+    ],
+    [
+      "root.server.boot",
+      "root.server.drivers.mock",
+      "function"
+    ],
+    [
+      "root.server.robot.model",
+      "root.server.http.snapshot",
+      "function"
+    ],
+    [
+      "root.server.drivers.roborock.adapter",
+      "root.server.robot.state",
+      "function"
+    ],
+    [
+      "root.server.drivers.roborock.adapter",
+      "root.server.robot.model",
+      "function"
+    ],
+    [
+      "root.server.robot.caps",
+      "root.server.drivers.roborock.adapter",
+      "function"
+    ],
+    [
+      "root.server.drivers.dreame.adapter",
+      "root.server.robot.state",
+      "function"
+    ],
+    [
+      "root.server.drivers.dreame.adapter",
+      "root.server.robot.model",
+      "function"
+    ],
+    [
+      "root.server.robot.caps",
+      "root.server.drivers.dreame.adapter",
+      "function"
+    ],
+    [
+      "root.server.drivers.viomi.adapter",
+      "root.server.robot.state",
+      "function"
+    ],
+    [
+      "root.server.drivers.viomi.adapter",
+      "root.server.robot.model",
+      "function"
+    ],
+    [
+      "root.server.robot.caps",
+      "root.server.drivers.viomi.adapter",
+      "function"
+    ],
+    [
+      "root.server.drivers.midea.adapter",
+      "root.server.robot.state",
+      "function"
+    ],
+    [
+      "root.server.drivers.midea.adapter",
+      "root.server.robot.model",
+      "function"
+    ],
+    [
+      "root.server.robot.caps",
+      "root.server.drivers.midea.adapter",
+      "function"
+    ],
+    [
+      "root.server.scheduler.executor",
+      "root.server.runtime.config",
+      "function"
+    ],
+    [
+      "root.server.http.automation",
+      "root.server.scheduler.executor",
+      "function"
+    ],
+    [
+      "root.server.runtime.config",
+      "root.server.mqtt.controller",
+      "event"
+    ],
+    [
+      "root.server.http.connections",
+      "root.server.mqtt.controller",
+      "function"
+    ],
+    [
+      "root.server.robot.model",
+      "root.server.mqtt.topics",
+      "function"
+    ],
+    [
+      "root.server.runtime.phoenix",
+      "root.server.boot",
+      "function"
+    ],
+    [
+      "root.server.boot",
+      "root.server.runtime.phoenix",
+      "function"
+    ],
+    [
+      "root.server.http.versions",
+      "root.server.updater.workflow",
+      "function"
+    ],
+    [
+      "root.server.boot",
+      "root.server.runtime.memory",
+      "startup"
+    ],
+    [
+      "root.server.boot",
+      "root.server.http.express",
+      "startup"
+    ],
+    [
+      "root.server.boot",
+      "root.server.mqtt.controller",
+      "startup"
+    ],
+    [
+      "root.server.boot",
+      "root.server.scheduler.executor",
+      "startup"
+    ],
+    [
+      "root.server.boot",
+      "root.server.updater.workflow",
+      "startup"
+    ],
+    [
+      "root.server.boot",
+      "root.server.network.announce",
+      "startup"
+    ],
+    [
+      "root.ui.shell",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.settings",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.controls",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.device.manual",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.device.supplies",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.maps.live",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.maps.edit",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.admin.timers",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.admin.notices",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.admin.diagnostics",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.admin.updates",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.shell",
+      "root.ui.controls",
+      "navigation"
+    ],
+    [
+      "root.ui.shell",
+      "root.ui.settings",
+      "navigation"
+    ],
+    [
+      "root.ui.app",
+      "root.ui.shell",
+      "function"
+    ],
+    [
+      "root.ui.device.stats",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.maps.canvas",
+      "root.ui.client",
+      "function"
+    ],
+    [
+      "root.ui.shell",
+      "root.ui.maps.canvas",
+      "navigation"
+    ],
+    [
+      "root.ui.shell",
+      "root.ui.admin.dashboard",
+      "navigation"
+    ],
+    [
+      "root.ui.shell",
+      "root.ui.device.stats",
+      "navigation"
+    ],
+    [
+      "root.server.drivers.miio",
+      "root.server.drivers.roborock.adapter",
+      "function"
+    ],
+    [
+      "root.server.drivers.roborock.adapter",
+      "root.server.drivers.miio",
+      "function"
+    ],
+    [
+      "root.server.drivers.miio",
+      "root.server.drivers.dreame.adapter",
+      "function"
+    ],
+    [
+      "root.server.drivers.dreame.adapter",
+      "root.server.drivers.miio",
+      "function"
+    ],
+    [
+      "root.server.drivers.miio",
+      "root.server.drivers.viomi.adapter",
+      "function"
+    ],
+    [
+      "root.server.drivers.viomi.adapter",
+      "root.server.drivers.miio",
+      "function"
+    ],
+    [
+      "root.server.drivers.msmart",
+      "root.server.drivers.midea.adapter",
+      "function"
+    ],
+    [
+      "root.server.drivers.midea.adapter",
+      "root.server.drivers.msmart",
+      "function"
+    ],
+    [
+      "root.server.drivers.registry",
+      "root.server.drivers.dreame.adapter",
+      "module"
+    ],
+    [
+      "root.server.drivers.registry",
+      "root.server.drivers.viomi.adapter",
+      "module"
+    ],
+    [
+      "root.server.drivers.registry",
+      "root.server.drivers.roborock.adapter",
+      "module"
+    ],
+    [
+      "root.server.drivers.registry",
+      "root.server.drivers.midea.adapter",
+      "module"
+    ],
+    [
+      "root.server.drivers.registry",
+      "root.server.drivers.mock",
+      "module"
+    ],
+    [
+      "root.server.http.snapshot",
+      "root.server.http.sse",
+      "function"
+    ],
+    [
+      "root.server.http.system",
+      "root.server.http.sse",
+      "function"
+    ],
+    [
+      "root.server.http.express",
+      "root.server.http.routes.dispatch",
+      "Express"
+    ],
+    [
+      "root.server.http.express",
+      "root.server.http.snapshot",
+      "Express"
+    ],
+    [
+      "root.server.http.express",
+      "root.server.http.system",
+      "Express"
+    ],
+    [
+      "root.server.http.express",
+      "root.server.http.connections",
+      "Express"
+    ],
+    [
+      "root.server.http.express",
+      "root.server.http.automation",
+      "Express"
+    ],
+    [
+      "root.server.http.express",
+      "root.server.http.alerts",
+      "Express"
+    ],
+    [
+      "root.server.http.express",
+      "root.server.http.versions",
+      "Express"
+    ],
+    [
+      "root.server.mqtt.topics",
+      "root.server.mqtt.discovery",
+      "function"
+    ],
+    [
+      "root.server.mqtt.topics",
+      "root.server.mqtt.commands",
+      "function"
+    ],
+    [
+      "root.server.mqtt.controller",
+      "root.server.mqtt.topics",
+      "function"
+    ],
+    [
+      "root.server.mqtt.discovery",
+      "root.server.mqtt.controller",
+      "function"
+    ],
+    [
+      "root.server.mqtt.publish",
+      "root.server.mqtt.controller",
+      "function"
+    ],
+    [
+      "root.server.mqtt.topics",
+      "root.server.mqtt.controller",
+      "function"
+    ],
+    [
+      "root.server.robot.model",
+      "root.server.robot.state",
+      "function"
+    ],
+    [
+      "root.server.robot.model",
+      "root.server.robot.caps",
+      "function"
+    ],
+    [
+      "root.server.runtime.events",
+      "root.server.runtime.handlers",
+      "function"
+    ],
+    [
+      "root.server.runtime.phoenix",
+      "root.server.runtime.events",
+      "function"
+    ],
+    [
+      "root.server.runtime.memory",
+      "root.server.runtime.phoenix",
+      "function"
+    ],
+    [
+      "root.server.scheduler.executor",
+      "root.server.scheduler.schedule",
+      "function"
+    ],
+    [
+      "root.server.scheduler.executor",
+      "root.server.scheduler.presets",
+      "function"
+    ],
+    [
+      "root.server.scheduler.executor",
+      "root.server.scheduler.actions",
+      "function"
+    ],
+    [
+      "root.server.updater.check",
+      "root.server.updater.releases",
+      "function"
+    ],
+    [
+      "root.server.updater.workflow",
+      "root.server.updater.check",
+      "function"
+    ],
+    [
+      "root.server.updater.workflow",
+      "root.server.updater.download",
+      "function"
+    ],
+    [
+      "root.server.updater.workflow",
+      "root.server.updater.apply",
+      "function"
+    ],
+    [
+      "root.ui.admin.dashboard",
+      "root.ui.admin.timers",
+      "function"
+    ],
+    [
+      "root.ui.admin.dashboard",
+      "root.ui.admin.diagnostics",
+      "function"
+    ],
+    [
+      "root.ui.admin.dashboard",
+      "root.ui.admin.updates",
+      "view"
+    ],
+    [
+      "root.ui.admin.dashboard",
+      "root.ui.admin.notices",
+      "view"
+    ],
+    [
+      "root.ui.device.stats",
+      "root.ui.device.supplies",
+      "view"
+    ],
+    [
+      "root.ui.device.stats",
+      "root.ui.device.manual",
+      "view"
+    ],
+    [
+      "root.ui.device.stats",
+      "root.ui.device.video",
+      "view"
+    ],
+    [
+      "root.ui.maps.canvas",
+      "root.ui.maps.render",
+      "function"
+    ],
+    [
+      "root.ui.maps.canvas",
+      "root.ui.maps.edit",
+      "view"
+    ],
+    [
+      "root.ui.maps.canvas",
+      "root.ui.maps.live",
+      "view"
+    ],
+    [
+      "root.server.drivers.dreame.adapter",
+      "root.server.drivers.dreame.dreame_map",
+      "function"
+    ],
+    [
+      "root.server.drivers.midea.adapter",
+      "root.server.drivers.midea.midea_map",
+      "function"
+    ],
+    [
+      "root.server.drivers.roborock.adapter",
+      "root.server.drivers.roborock.roborock_map",
+      "function"
+    ],
+    [
+      "root.server.drivers.viomi.adapter",
+      "root.server.drivers.viomi.viomi_map",
+      "function"
+    ],
+    [
+      "root.server.http.routes.dispatch",
+      "root.server.http.routes.clean",
+      "Express"
+    ],
+    [
+      "root.server.http.routes.dispatch",
+      "root.server.http.routes.steer",
+      "Express"
+    ],
+    [
+      "root.server.http.routes.dispatch",
+      "root.server.http.routes.layout",
+      "Express"
+    ],
+    [
+      "root.server.http.routes.dispatch",
+      "root.server.http.routes.saved",
+      "Express"
+    ],
+    [
+      "root.server.http.routes.dispatch",
+      "root.server.http.routes.tuning",
+      "Express"
+    ],
+    [
+      "root.server.http.routes.dispatch",
+      "root.server.http.routes.dock",
+      "Express"
+    ],
+    [
+      "root.server.http.routes.dispatch",
+      "root.server.http.routes.care",
+      "Express"
+    ],
+    [
+      "root.server.http.routes.dispatch",
+      "root.server.http.routes.extras",
+      "Express"
+    ]
+  ],
+  "stories": [
+    {
+      "id": "integration",
+      "title": "Robot protocols",
+      "description": "How the service turns vendor data into one common map and robot state.",
+      "subStoryIds": [
+        "receive_roborock",
+        "send_roborock",
+        "receive_dreame",
+        "send_dreame",
+        "receive_viomi",
+        "send_viomi",
+        "receive_midea",
+        "send_midea"
+      ]
+    },
+    {
+      "id": "receive_roborock",
+      "title": "Read a Roborock map",
+      "parent": {
+        "id": "integration",
+        "title": "Robot protocols"
+      },
+      "description": "Roborock firmware supplies a model-specific map. The adapter makes it available to the shared browser and automation interfaces.",
+      "sequence": "sequenceDiagram\n    root.firmware->>root.server.drivers.miio: Supply MiIO device data\n    root.server.drivers.miio->>root.server.drivers.roborock.adapter: Deliver model data\n    root.server.drivers.roborock.adapter->>root.server.drivers.roborock.roborock_map: Decode map payload\n    root.server.drivers.roborock.roborock_map->>root.server.robot.geometry: Construct layers and entities\n    root.server.drivers.roborock.roborock_map-->>root.server.drivers.roborock.adapter: Normalized geometry\n    root.server.drivers.roborock.adapter->>root.server.robot.state: Replace robot map\n    root.server.drivers.roborock.adapter->>root.server.robot.model: Notify map listeners"
+    },
+    {
+      "id": "send_roborock",
+      "title": "Deliver a Roborock command",
+      "parent": {
+        "id": "integration",
+        "title": "Robot protocols"
+      },
+      "description": "The Roborock implementation translates a supported operation for the robot firmware.",
+      "sequence": "sequenceDiagram\n    root.server.robot.caps->>root.server.drivers.roborock.adapter: Run model-specific implementation\n    root.server.drivers.roborock.adapter->>root.server.drivers.miio: Send device command\n    root.server.drivers.miio->>root.firmware: Deliver MiIO request\n    root.firmware-->>root.server.drivers.miio: Reply or error\n    root.server.drivers.miio-->>root.server.drivers.roborock.adapter: Return device result\n    root.server.drivers.roborock.adapter-->>root.server.robot.caps: Report outcome"
+    },
+    {
+      "id": "receive_dreame",
+      "title": "Read a Dreame map",
+      "parent": {
+        "id": "integration",
+        "title": "Robot protocols"
+      },
+      "description": "Dreame firmware supplies a model-specific map. The adapter makes it available to the shared browser and automation interfaces.",
+      "sequence": "sequenceDiagram\n    root.firmware->>root.server.drivers.miio: Supply MiIO device data\n    root.server.drivers.miio->>root.server.drivers.dreame.adapter: Deliver model data\n    root.server.drivers.dreame.adapter->>root.server.drivers.dreame.dreame_map: Decode map payload\n    root.server.drivers.dreame.dreame_map->>root.server.robot.geometry: Construct layers and entities\n    root.server.drivers.dreame.dreame_map-->>root.server.drivers.dreame.adapter: Normalized geometry\n    root.server.drivers.dreame.adapter->>root.server.robot.state: Replace robot map\n    root.server.drivers.dreame.adapter->>root.server.robot.model: Notify map listeners"
+    },
+    {
+      "id": "send_dreame",
+      "title": "Deliver a Dreame command",
+      "parent": {
+        "id": "integration",
+        "title": "Robot protocols"
+      },
+      "description": "The Dreame implementation translates a supported operation for the robot firmware.",
+      "sequence": "sequenceDiagram\n    root.server.robot.caps->>root.server.drivers.dreame.adapter: Run model-specific implementation\n    root.server.drivers.dreame.adapter->>root.server.drivers.miio: Send device command\n    root.server.drivers.miio->>root.firmware: Deliver MiIO request\n    root.firmware-->>root.server.drivers.miio: Reply or error\n    root.server.drivers.miio-->>root.server.drivers.dreame.adapter: Return device result\n    root.server.drivers.dreame.adapter-->>root.server.robot.caps: Report outcome"
+    },
+    {
+      "id": "receive_viomi",
+      "title": "Read a Viomi map",
+      "parent": {
+        "id": "integration",
+        "title": "Robot protocols"
+      },
+      "description": "Viomi firmware supplies a model-specific map. The adapter makes it available to the shared browser and automation interfaces.",
+      "sequence": "sequenceDiagram\n    root.firmware->>root.server.drivers.miio: Supply MiIO device data\n    root.server.drivers.miio->>root.server.drivers.viomi.adapter: Deliver model data\n    root.server.drivers.viomi.adapter->>root.server.drivers.viomi.viomi_map: Decode map payload\n    root.server.drivers.viomi.viomi_map->>root.server.robot.geometry: Construct layers and entities\n    root.server.drivers.viomi.viomi_map-->>root.server.drivers.viomi.adapter: Normalized geometry\n    root.server.drivers.viomi.adapter->>root.server.robot.state: Replace robot map\n    root.server.drivers.viomi.adapter->>root.server.robot.model: Notify map listeners"
+    },
+    {
+      "id": "send_viomi",
+      "title": "Deliver a Viomi command",
+      "parent": {
+        "id": "integration",
+        "title": "Robot protocols"
+      },
+      "description": "The Viomi implementation translates a supported operation for the robot firmware.",
+      "sequence": "sequenceDiagram\n    root.server.robot.caps->>root.server.drivers.viomi.adapter: Run model-specific implementation\n    root.server.drivers.viomi.adapter->>root.server.drivers.miio: Send device command\n    root.server.drivers.miio->>root.firmware: Deliver MiIO request\n    root.firmware-->>root.server.drivers.miio: Reply or error\n    root.server.drivers.miio-->>root.server.drivers.viomi.adapter: Return device result\n    root.server.drivers.viomi.adapter-->>root.server.robot.caps: Report outcome"
+    },
+    {
+      "id": "receive_midea",
+      "title": "Read a Midea map",
+      "parent": {
+        "id": "integration",
+        "title": "Robot protocols"
+      },
+      "description": "Midea firmware supplies a model-specific map. The adapter makes it available to the shared browser and automation interfaces.",
+      "sequence": "sequenceDiagram\n    root.firmware->>root.server.drivers.msmart: Supply MSmart device data\n    root.server.drivers.msmart->>root.server.drivers.midea.adapter: Deliver model data\n    root.server.drivers.midea.adapter->>root.server.drivers.midea.midea_map: Decode map payload\n    root.server.drivers.midea.midea_map->>root.server.robot.geometry: Construct layers and entities\n    root.server.drivers.midea.midea_map-->>root.server.drivers.midea.adapter: Normalized geometry\n    root.server.drivers.midea.adapter->>root.server.robot.state: Replace robot map\n    root.server.drivers.midea.adapter->>root.server.robot.model: Notify map listeners"
+    },
+    {
+      "id": "send_midea",
+      "title": "Deliver a Midea command",
+      "parent": {
+        "id": "integration",
+        "title": "Robot protocols"
+      },
+      "description": "The Midea implementation translates a supported operation for the robot firmware.",
+      "sequence": "sequenceDiagram\n    root.server.robot.caps->>root.server.drivers.midea.adapter: Run model-specific implementation\n    root.server.drivers.midea.adapter->>root.server.drivers.msmart: Send device command\n    root.server.drivers.msmart->>root.firmware: Deliver MSmart request\n    root.firmware-->>root.server.drivers.msmart: Reply or error\n    root.server.drivers.msmart-->>root.server.drivers.midea.adapter: Return device result\n    root.server.drivers.midea.adapter-->>root.server.robot.caps: Report outcome"
+    },
+    {
+      "id": "mapping",
+      "title": "Maps and rooms",
+      "description": "From a map snapshot to targeted cleaning and persistent edits.",
+      "subStoryIds": [
+        "map_live",
+        "watch",
+        "rooms",
+        "zones",
+        "goto",
+        "rename",
+        "restrict",
+        "reset_map"
+      ]
+    },
+    {
+      "id": "map_live",
+      "title": "Follow cleaning progress",
+      "parent": {
+        "id": "mapping",
+        "title": "Maps and rooms"
+      },
+      "description": "The live map starts from the latest snapshot. Updates change the visible layers, robot position and path.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.maps.canvas: Open live map\n    root.ui.maps.canvas->>root.ui.client: Request current geometry\n    root.ui.client->>root.server.http.snapshot: GET /robot/state/map\n    root.server.http.snapshot->>root.server.robot.state: Read latest map\n    root.server.http.snapshot-->>root.ui.client: Map snapshot\n    root.ui.client->>root.server.http.snapshot: GET /robot/state/map/sse\n    root.server.http.snapshot->>root.server.http.sse: Attach map subscriber\n    root.server.robot.model->>root.server.http.snapshot: Notify map update\n    root.server.http.snapshot->>root.server.http.sse: Send serialized map\n    root.server.http.sse->>root.ui.client: MapUpdated event\n    root.ui.client-->>root.ui.maps.canvas: Supply processed map\n    root.ui.maps.canvas->>root.ui.maps.render: Draw layers and path\n    root.ui.maps.render-->>root.ui.maps.canvas: Canvas layers"
+    },
+    {
+      "id": "watch",
+      "title": "Monitor status and battery",
+      "parent": {
+        "id": "mapping",
+        "title": "Maps and rooms"
+      },
+      "description": "The dashboard shows the latest attributes as cleaning progresses.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.controls: View robot status\n    root.ui.controls->>root.ui.client: Subscribe to attributes\n    root.ui.client->>root.server.http.snapshot: GET /robot/state/attributes\n    root.server.http.snapshot->>root.server.robot.model: Poll available state\n    root.server.robot.model->>root.server.robot.state: Read attributes\n    root.ui.client->>root.server.http.snapshot: GET /robot/state/attributes/sse\n    root.server.robot.model->>root.server.http.snapshot: Notify attribute changes\n    root.server.http.snapshot->>root.server.http.sse: Push attribute event\n    root.server.http.sse->>root.ui.client: StateAttributesUpdated event\n    root.ui.client-->>root.ui.controls: Update status and battery"
+    },
+    {
+      "id": "rooms",
+      "title": "Clean selected rooms",
+      "parent": {
+        "id": "mapping",
+        "title": "Maps and rooms"
+      },
+      "description": "The owner can repeat a room sequence and request custom order where supported.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.maps.live: Clean selected rooms\n    root.ui.maps.live->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.clean: PUT MapSegmentationCapability with segment IDs\n    root.server.http.routes.clean->>root.server.robot.caps: Execute the segment action\n    root.server.robot.caps-->>root.server.http.routes.clean: Operation result\n    root.server.http.routes.clean-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.maps.live: Refresh controls"
+    },
+    {
+      "id": "zones",
+      "title": "Clean selected zones",
+      "parent": {
+        "id": "mapping",
+        "title": "Maps and rooms"
+      },
+      "description": "A drawn area becomes a zone job with a chosen repeat count.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.maps.live: Clean selected zones\n    root.ui.maps.live->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.clean: PUT ZoneCleaningCapability with zones\n    root.server.http.routes.clean->>root.server.robot.caps: Start zone cleaning\n    root.server.robot.caps-->>root.server.http.routes.clean: Operation result\n    root.server.http.routes.clean-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.maps.live: Refresh controls"
+    },
+    {
+      "id": "goto",
+      "title": "Send the robot to a point",
+      "parent": {
+        "id": "mapping",
+        "title": "Maps and rooms"
+      },
+      "description": "The selected map coordinate becomes a destination.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.maps.live: Send the robot to a point\n    root.ui.maps.live->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.clean: PUT GoToLocationCapability with coordinates\n    root.server.http.routes.clean->>root.server.robot.caps: Navigate to the requested point\n    root.server.robot.caps-->>root.server.http.routes.clean: Operation result\n    root.server.http.routes.clean-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.maps.live: Refresh controls"
+    },
+    {
+      "id": "rename",
+      "title": "Rename a room",
+      "parent": {
+        "id": "mapping",
+        "title": "Maps and rooms"
+      },
+      "description": "A saved name makes a room recognizable on the map.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.maps.edit: Rename a room\n    root.ui.maps.edit->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.layout: PUT MapSegmentRenameCapability\n    root.server.http.routes.layout->>root.server.robot.caps: Rename the segment by ID\n    root.server.robot.caps-->>root.server.http.routes.layout: Operation result\n    root.server.http.routes.layout-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.maps.edit: Refresh controls"
+    },
+    {
+      "id": "restrict",
+      "title": "Edit restricted areas",
+      "parent": {
+        "id": "mapping",
+        "title": "Maps and rooms"
+      },
+      "description": "The map editor lets owners mark virtual walls and areas to avoid.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.maps.edit: Edit restricted areas\n    root.ui.maps.edit->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.layout: PUT CombinedVirtualRestrictionsCapability\n    root.server.http.routes.layout->>root.server.robot.caps: Apply updated restrictions\n    root.server.robot.caps-->>root.server.http.routes.layout: Operation result\n    root.server.http.routes.layout-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.maps.edit: Refresh controls"
+    },
+    {
+      "id": "reset_map",
+      "title": "Reset the map",
+      "parent": {
+        "id": "mapping",
+        "title": "Maps and rooms"
+      },
+      "description": "Supported models can clear the active map from the management screen.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.settings: Reset the map\n    root.ui.settings->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.saved: PUT MapResetCapability\n    root.server.http.routes.saved->>root.server.robot.caps: Reset the current map\n    root.server.robot.caps-->>root.server.http.routes.saved: Operation result\n    root.server.http.routes.saved-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.settings: Refresh controls"
+    },
+    {
+      "id": "operation",
+      "title": "Cleaning and care",
+      "description": "Owner controls gated by the capabilities of each robot and dock.",
+      "subStoryIds": [
+        "basic",
+        "preferences",
+        "docking",
+        "drive",
+        "stats",
+        "replace",
+        "camera_view"
+      ]
+    },
+    {
+      "id": "basic",
+      "title": "Start, pause or stop cleaning",
+      "parent": {
+        "id": "operation",
+        "title": "Cleaning and care"
+      },
+      "description": "The same controls send the robot home when the owner requests docking.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.controls: Start, pause or stop cleaning\n    root.ui.controls->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.clean: PUT BasicControlCapability\n    root.server.http.routes.clean->>root.server.robot.caps: Invoke start, pause, stop or home\n    root.server.robot.caps-->>root.server.http.routes.clean: Operation result\n    root.server.http.routes.clean-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.controls: Refresh controls"
+    },
+    {
+      "id": "preferences",
+      "title": "Choose cleaning settings",
+      "parent": {
+        "id": "operation",
+        "title": "Cleaning and care"
+      },
+      "description": "A model supplies the available fan, water and operation presets.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.controls: Choose cleaning settings\n    root.ui.controls->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.tuning: PUT preset with selected name\n    root.server.http.routes.tuning->>root.server.robot.caps: Select a supported preset\n    root.server.robot.caps-->>root.server.http.routes.tuning: Operation result\n    root.server.http.routes.tuning-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.controls: Refresh controls"
+    },
+    {
+      "id": "docking",
+      "title": "Trigger dock maintenance",
+      "parent": {
+        "id": "operation",
+        "title": "Cleaning and care"
+      },
+      "description": "Compatible docks can empty the bin, wash the mop or start drying.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.controls: Trigger dock maintenance\n    root.ui.controls->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.dock: PUT manual trigger action\n    root.server.http.routes.dock->>root.server.robot.caps: Start selected dock operation\n    root.server.robot.caps-->>root.server.http.routes.dock: Operation result\n    root.server.http.routes.dock-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.controls: Refresh controls"
+    },
+    {
+      "id": "drive",
+      "title": "Steer the robot manually",
+      "parent": {
+        "id": "operation",
+        "title": "Cleaning and care"
+      },
+      "description": "Manual control offers movement commands while the robot is in driving mode.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.device.manual: Steer the robot manually\n    root.ui.device.manual->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.steer: PUT enable, move or disable\n    root.server.http.routes.steer->>root.server.robot.caps: Apply the movement command or change driving mode\n    root.server.robot.caps-->>root.server.http.routes.steer: Operation result\n    root.server.http.routes.steer-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.device.manual: Refresh controls"
+    },
+    {
+      "id": "stats",
+      "title": "Review cleaning statistics",
+      "parent": {
+        "id": "operation",
+        "title": "Cleaning and care"
+      },
+      "description": "The robot supplies usage totals when it offers statistics.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.device.stats: Review cleaning statistics\n    root.ui.device.stats->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.care: GET TotalStatisticsCapability\n    root.server.http.routes.care->>root.server.robot.caps: Read total statistics\n    root.server.robot.caps-->>root.server.http.routes.care: Operation result\n    root.server.http.routes.care-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.device.stats: Refresh controls"
+    },
+    {
+      "id": "replace",
+      "title": "Reset a maintenance counter",
+      "parent": {
+        "id": "operation",
+        "title": "Cleaning and care"
+      },
+      "description": "After changing a consumable the owner can reset its remaining-life counter.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.device.supplies: Reset a maintenance counter\n    root.ui.device.supplies->>root.ui.client: Prepare request\n    root.ui.client->>root.server.http.routes.care: PUT reset for selected type and subtype\n    root.server.http.routes.care->>root.server.robot.caps: Reset the matching consumable\n    root.server.robot.caps-->>root.server.http.routes.care: Operation result\n    root.server.http.routes.care-->>root.ui.client: Return result or device error\n    root.ui.client-->>root.ui.device.supplies: Refresh controls"
+    },
+    {
+      "id": "camera_view",
+      "title": "View live video",
+      "parent": {
+        "id": "operation",
+        "title": "Cleaning and care"
+      },
+      "description": "A supported robot can stream video when enabled and the camera helper is available.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.device.video: Open camera viewer\n    root.ui.device.video->>root.server.http.routes.extras: GET DuststreamingCapability/stream\n    alt Streaming disabled or unavailable\n    root.server.http.routes.extras-->>root.ui.device.video: Forbidden or temporarily unavailable\n    else Streaming available\n    root.server.http.routes.extras->>root.server.robot.stream: Register subscriber\n    root.server.robot.stream->>root.camera: Manage helper process\n    root.camera->>root.server.robot.stream: Send transport packets over UDP\n    root.server.robot.stream->>root.server.http.routes.extras: Forward packets to subscriber\n    root.server.http.routes.extras-->>root.ui.device.video: Stream video/MP2T\n    end"
+    },
+    {
+      "id": "scheduling",
+      "title": "Scheduled cleaning",
+      "description": "Local routines stored on the robot.",
+      "subStoryIds": [
+        "save_timer",
+        "timer_run",
+        "now",
+        "sync"
+      ]
+    },
+    {
+      "id": "save_timer",
+      "title": "Schedule a cleanup",
+      "parent": {
+        "id": "scheduling",
+        "title": "Scheduled cleaning"
+      },
+      "description": "A weekly timer combines a UTC time with a full or room-specific cleaning job.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.admin.dashboard: Open service settings\n    root.ui.admin.dashboard->>root.ui.admin.timers: Edit a weekly timer\n    root.ui.admin.timers->>root.ui.client: Save schedule\n    root.ui.client->>root.server.http.automation: POST /timers or PUT /timers/:id\n    root.server.http.automation->>root.server.scheduler.schedule: Build normalized timer\n    root.server.http.automation->>root.server.runtime.config: Persist timers by ID\n    root.server.http.automation-->>root.ui.client: Saved timer result\n    root.ui.client-->>root.ui.admin.timers: Refresh timer list"
+    },
+    {
+      "id": "timer_run",
+      "title": "Run a scheduled job",
+      "parent": {
+        "id": "scheduling",
+        "title": "Scheduled cleaning"
+      },
+      "description": "Matching enabled timers apply optional settings before starting the requested cleanup.",
+      "sequence": "sequenceDiagram\n    root.server.scheduler.executor->>root.server.runtime.config: Read stored timers\n    root.server.scheduler.executor->>root.server.scheduler.schedule: Match enabled day, hour and minute in UTC\n    opt Matching timer\n    opt Pre-actions specified\n    root.server.scheduler.executor->>root.server.scheduler.presets: Resolve and run requested presets\n    root.server.scheduler.presets->>root.server.robot.caps: Apply each supported setting\n    end\n    root.server.scheduler.executor->>root.server.scheduler.actions: Run full or segment cleanup\n    root.server.scheduler.actions->>root.server.robot.caps: Start the requested job\n    end"
+    },
+    {
+      "id": "now",
+      "title": "Run a timer immediately",
+      "parent": {
+        "id": "scheduling",
+        "title": "Scheduled cleaning"
+      },
+      "description": "An owner can test a saved routine outside its regular schedule.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.admin.timers: Run now\n    root.ui.admin.timers->>root.ui.client: Select stored timer\n    root.ui.client->>root.server.http.automation: PUT /timers/:id/action with execute_now\n    root.server.http.automation->>root.server.runtime.config: Look up timer\n    root.server.http.automation->>root.server.scheduler.executor: Execute stored definition\n    root.server.scheduler.executor->>root.server.scheduler.actions: Run cleaning action\n    root.server.scheduler.actions->>root.server.robot.caps: Request cleanup"
+    },
+    {
+      "id": "sync",
+      "title": "Set the network clock",
+      "parent": {
+        "id": "scheduling",
+        "title": "Scheduled cleaning"
+      },
+      "description": "Time synchronization helps the robot run local timers at the intended time.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.settings: Choose time server\n    root.ui.settings->>root.ui.client: Submit time settings\n    root.ui.client->>root.server.http.connections: PUT /ntpclient/config\n    root.server.http.connections->>root.server.runtime.config: Save NTP settings\n    root.server.runtime.config->>root.server.network.ntp: Reconfigure polling\n    opt Synchronization enabled\n    root.server.network.ntp->>root.clock: Request network time\n    root.clock-->>root.server.network.ntp: Time sample\n    root.ui.client->>root.server.http.connections: GET /ntpclient/status\n    root.server.http.connections->>root.server.network.ntp: Read synchronization status\n    end"
+    },
+    {
+      "id": "service",
+      "title": "Service and maintenance",
+      "description": "Alerts, recovery, diagnostics and software releases.",
+      "subStoryIds": [
+        "event_response",
+        "recovery",
+        "logs",
+        "check_version",
+        "install"
+      ]
+    },
+    {
+      "id": "event_response",
+      "title": "Respond to a maintenance alert",
+      "parent": {
+        "id": "service",
+        "title": "Service and maintenance"
+      },
+      "description": "A depleted consumable alert offers a reset after replacement.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.admin.notices: View alerts\n    root.ui.admin.notices->>root.ui.client: Request active events\n    root.ui.client->>root.server.http.alerts: GET /events\n    root.server.http.alerts->>root.server.runtime.events: List stored events\n    root.ui.client->>root.server.http.alerts: PUT /events/:id/interact with reset\n    root.server.http.alerts->>root.server.runtime.events: Resolve event by ID\n    root.server.runtime.events->>root.server.runtime.handlers: Select consumable handler\n    root.server.runtime.handlers->>root.server.robot.caps: Reset consumable by type and subtype\n    root.server.runtime.handlers-->>root.server.runtime.events: Mark handled on success\n    root.ui.client->>root.server.http.alerts: Refresh event list"
+    },
+    {
+      "id": "recovery",
+      "title": "Restore state after a restart",
+      "parent": {
+        "id": "service",
+        "title": "Service and maintenance"
+      },
+      "description": "A managed restart can preserve the current map and outstanding events.",
+      "sequence": "sequenceDiagram\n    root.server.runtime.memory->>root.server.runtime.phoenix: Prepare a managed restart\n    root.server.runtime.phoenix->>root.server.robot.state: Read current map\n    root.server.runtime.phoenix->>root.server.runtime.events: Read outstanding events\n    root.server.runtime.phoenix->>root.server.boot: Request shutdown after saving temporary data\n    root.server.boot->>root.server.runtime.phoenix: Initialize recovery on startup\n    opt Saved state available\n    root.server.runtime.phoenix->>root.server.robot.state: Restore map\n    root.server.runtime.phoenix->>root.server.runtime.events: Rehydrate events\n    end"
+    },
+    {
+      "id": "logs",
+      "title": "Inspect diagnostics",
+      "parent": {
+        "id": "service",
+        "title": "Service and maintenance"
+      },
+      "description": "The dashboard displays host and runtime details alongside local log output.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.admin.dashboard: Open service dashboard\n    root.ui.admin.dashboard->>root.ui.admin.diagnostics: Show system and logs\n    root.ui.admin.diagnostics->>root.ui.client: Request diagnostics\n    root.ui.client->>root.server.http.system: GET /system/host/info and /system/runtime/info\n    root.ui.client->>root.server.http.system: GET /valetudo/log/content\n    root.server.http.system->>root.server.runtime.logger: Read log output\n    root.ui.client->>root.server.http.system: GET /valetudo/log/content/sse\n    root.server.http.system->>root.server.http.sse: Register log subscriber\n    root.server.http.sse->>root.ui.client: Stream log lines\n    root.ui.client-->>root.ui.admin.diagnostics: Show current log"
+    },
+    {
+      "id": "check_version",
+      "title": "Check for updates",
+      "parent": {
+        "id": "service",
+        "title": "Service and maintenance"
+      },
+      "description": "The selected release channel determines which builds are offered.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.admin.updates: Check for a new release\n    root.ui.admin.updates->>root.ui.client: Request check\n    root.ui.client->>root.server.http.versions: PUT /updater with check\n    root.server.http.versions->>root.server.updater.workflow: Start version check\n    root.server.updater.workflow->>root.server.updater.check: Compare available release\n    root.server.updater.check->>root.server.updater.releases: Query configured channel\n    opt GitHub provider enabled\n    root.server.updater.releases->>root.github: Request release metadata\n    root.github-->>root.server.updater.releases: Candidate version and assets\n    end\n    root.ui.client->>root.server.http.versions: GET /updater/state\n    root.server.http.versions->>root.server.updater.workflow: Read check result"
+    },
+    {
+      "id": "install",
+      "title": "Install a downloaded release",
+      "parent": {
+        "id": "service",
+        "title": "Service and maintenance"
+      },
+      "description": "The owner can monitor the download and apply the staged binary on supported installations.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.admin.updates: Download selected version\n    root.ui.admin.updates->>root.ui.client: Request download\n    root.ui.client->>root.server.http.versions: PUT /updater with download\n    root.server.http.versions->>root.server.updater.workflow: Begin download\n    root.server.updater.workflow->>root.server.updater.download: Stage release file\n    root.server.updater.download->>root.github: Fetch binary\n    root.server.updater.download-->>root.server.updater.workflow: Progress and staged path\n    root.owner->>root.ui.admin.updates: Apply downloaded version\n    root.ui.admin.updates->>root.ui.client: Confirm apply\n    root.ui.client->>root.server.http.versions: PUT /updater with apply\n    root.server.http.versions->>root.server.updater.workflow: Begin installation\n    root.server.updater.workflow->>root.server.updater.apply: Replace binary and restart as applicable"
+    },
+    {
+      "id": "setup",
+      "title": "Local setup",
+      "description": "How a robot starts and becomes available to a browser.",
+      "subStoryIds": [
+        "boot",
+        "open",
+        "provision",
+        "advertise",
+        "access",
+        "simulation"
+      ]
+    },
+    {
+      "id": "boot",
+      "title": "Start the robot service",
+      "parent": {
+        "id": "setup",
+        "title": "Local setup"
+      },
+      "description": "The service loads settings and selects the configured robot. Automatic detection requires an embedded installation.",
+      "sequence": "sequenceDiagram\n    root.server.boot->>root.server.runtime.config: Load stored settings or defaults\n    root.server.boot->>root.server.runtime.logger: Set output file and log level\n    root.server.boot->>root.server.robot.factory: Resolve the robot implementation\n    root.server.robot.factory->>root.server.runtime.config: Read robot and embedded settings\n    root.server.robot.factory->>root.server.drivers.registry: Look up model or run detection handlers\n    alt No match\n    root.server.boot->>root.server.runtime.logger: Log initialization failure and exit\n    else Model available\n    root.server.boot->>root.server.robot.model: Create selected implementation\n    root.server.robot.model->>root.server.robot.state: Initialize current robot state\n    root.server.robot.model->>root.server.robot.caps: Register supported operations\n    end"
+    },
+    {
+      "id": "open",
+      "title": "Open the local dashboard",
+      "parent": {
+        "id": "setup",
+        "title": "Local setup"
+      },
+      "description": "The browser loads the local app and shows controls supported by this model.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.app: Open the robot address\n    root.ui.app->>root.server.http.express: GET browser application\n    root.server.http.express-->>root.ui.app: Serve static bundle\n    root.ui.app->>root.ui.shell: Select setup or dashboard\n    root.ui.shell->>root.ui.client: Request robot details and features\n    root.ui.client->>root.server.http.snapshot: GET /robot\n    root.server.http.snapshot->>root.server.robot.model: Read model and manufacturer\n    root.ui.client->>root.server.http.routes.dispatch: GET /robot/capabilities\n    root.server.http.routes.dispatch->>root.server.robot.model: List registered capability types\n    root.server.http.routes.dispatch-->>root.ui.client: Supported types\n    root.ui.client-->>root.ui.shell: Show available controls"
+    },
+    {
+      "id": "provision",
+      "title": "Join a wireless network",
+      "parent": {
+        "id": "setup",
+        "title": "Local setup"
+      },
+      "description": "On supported devices the owner can scan for a network and save Wi-Fi settings.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.shell: Open provisioning\n    root.ui.shell->>root.ui.client: Request visible networks\n    root.ui.client->>root.server.http.routes.extras: GET WifiScanCapability\n    root.server.http.routes.extras->>root.server.robot.wifi: Scan nearby networks\n    root.server.robot.wifi-->>root.server.http.routes.extras: Networks in range\n    root.owner->>root.ui.settings: Choose SSID and credentials\n    root.ui.settings->>root.ui.client: Submit network settings\n    root.ui.client->>root.server.http.routes.extras: PUT WifiConfigurationCapability\n    root.server.http.routes.extras->>root.server.robot.wifi: Apply configuration"
+    },
+    {
+      "id": "advertise",
+      "title": "Find the robot on the LAN",
+      "parent": {
+        "id": "setup",
+        "title": "Local setup"
+      },
+      "description": "Network announcements help nearby clients discover the local service. Embedded devices also check gateway reachability.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.settings: Change network advertisement\n    root.ui.settings->>root.ui.client: Save preference\n    root.ui.client->>root.server.http.connections: PUT /networkadvertisement/config\n    root.server.http.connections->>root.server.runtime.config: Save enabled flag\n    root.server.runtime.config->>root.server.network.announce: Notify settings change\n    opt Advertising enabled\n    root.server.network.announce->>root.lan: Announce Bonjour and SSDP services\n    end\n    opt Embedded installation\n    root.server.network.stabilizer->>root.lan: Ping default gateway periodically\n    end"
+    },
+    {
+      "id": "access",
+      "title": "Change browser authentication",
+      "parent": {
+        "id": "setup",
+        "title": "Local setup"
+      },
+      "description": "The owner can change the basic authentication requirement while the server is running.",
+      "sequence": "sequenceDiagram\n    root.owner->>root.ui.settings: Edit access settings\n    root.ui.settings->>root.ui.client: Save authentication settings\n    root.ui.client->>root.server.http.system: PUT /valetudo/config/interfaces/http/auth/basic\n    root.server.http.system->>root.server.runtime.config: Update web server settings\n    root.server.runtime.config->>root.server.http.express: Notify web server\n    root.ui.app->>root.server.http.express: Request protected resources\n    alt Credentials required and absent\n    root.server.http.express-->>root.ui.app: Authentication challenge\n    else Access granted\n    root.server.http.express-->>root.ui.app: Requested resource\n    end"
+    },
+    {
+      "id": "simulation",
+      "title": "Run without a physical robot",
+      "parent": {
+        "id": "setup",
+        "title": "Local setup"
+      },
+      "description": "An explicit mock implementation lets developers exercise the same API locally.",
+      "sequence": "sequenceDiagram\n    root.server.boot->>root.server.robot.factory: Resolve configured implementation\n    root.server.robot.factory->>root.server.drivers.registry: Find mock entry\n    root.server.boot->>root.server.drivers.mock: Instantiate simulated robot\n    root.server.drivers.mock->>root.server.robot.caps: Register simulated capabilities\n    root.server.drivers.mock->>root.server.robot.state: Provide simulated attributes and map"
+    },
+    {
+      "id": "smart_home",
+      "title": "Home automation",
+      "description": "Local integration with the MQTT broker and Home Assistant.",
+      "subStoryIds": [
+        "mqtt_setup",
+        "discover",
+        "publish_status",
+        "remote",
+        "event_topics"
+      ]
+    },
+    {
+      "id": "mqtt_setup",
+      "title": "Connect to a broker",
+      "parent": {
+        "id": "smart_home",
+        "title": "Home automation"
+      },
+      "description": "The owner configures MQTT and checks the connection state.",
+      "sequence": "sequenceDiagram\n    %% chapter: connect | Configure MQTT\n    root.owner->>root.ui.settings: Enter broker settings\n    root.ui.settings->>root.ui.client: Submit settings\n    root.ui.client->>root.server.http.system: PUT /valetudo/config/interfaces/mqtt\n    root.server.http.system->>root.server.runtime.config: Save broker configuration\n    root.server.runtime.config->>root.server.mqtt.controller: Reconfigure connection\n    root.server.mqtt.controller->>root.broker: Connect with configured transport\n    root.server.mqtt.controller->>root.server.mqtt.topics: Register device handles\n    %% chapter: status | Inspect broker status\n    root.ui.client->>root.server.http.connections: GET /mqtt/status\n    root.server.http.connections->>root.server.mqtt.controller: Read status and counters"
+    },
+    {
+      "id": "discover",
+      "title": "Discover a vacuum in Home Assistant",
+      "parent": {
+        "id": "smart_home",
+        "title": "Home automation"
+      },
+      "description": "When discovery is enabled, compatible entities appear in Home Assistant.",
+      "sequence": "sequenceDiagram\n    root.server.mqtt.controller->>root.server.mqtt.topics: Register supported robot handles\n    root.server.mqtt.topics->>root.server.mqtt.discovery: Supply available device entities\n    root.server.mqtt.discovery->>root.server.mqtt.controller: Request publication of discovery data\n    root.server.mqtt.controller->>root.broker: Publish discovery configuration\n    root.broker->>root.ha: Deliver entity configuration"
+    },
+    {
+      "id": "publish_status",
+      "title": "Publish status and maps",
+      "parent": {
+        "id": "smart_home",
+        "title": "Home automation"
+      },
+      "description": "Subscribers receive the latest device state and map data over MQTT.",
+      "sequence": "sequenceDiagram\n    root.server.mqtt.topics->>root.server.robot.state: Subscribe to robot attributes\n    root.server.robot.state->>root.server.mqtt.publish: Notify status changes\n    root.server.mqtt.publish->>root.server.mqtt.controller: Request status publication\n    root.server.robot.model->>root.server.mqtt.topics: Notify map update\n    root.server.mqtt.topics->>root.server.mqtt.controller: Supply current map\n    root.server.mqtt.controller->>root.broker: Publish state and map topics\n    root.broker->>root.ha: Deliver subscribed updates"
+    },
+    {
+      "id": "remote",
+      "title": "Start cleaning from Home Assistant",
+      "parent": {
+        "id": "smart_home",
+        "title": "Home automation"
+      },
+      "description": "A broker command uses the same robot operation as the browser controls.",
+      "sequence": "sequenceDiagram\n    root.ha->>root.broker: Publish start command\n    root.broker->>root.server.mqtt.controller: Deliver subscribed message\n    root.server.mqtt.controller->>root.server.mqtt.topics: Route command by topic\n    root.server.mqtt.topics->>root.server.mqtt.commands: Interpret the requested action\n    root.server.mqtt.commands->>root.server.robot.caps: Invoke basic control start"
+    },
+    {
+      "id": "event_topics",
+      "title": "Respond to a robot event remotely",
+      "parent": {
+        "id": "smart_home",
+        "title": "Home automation"
+      },
+      "description": "An automation can acknowledge an event with its ID and an event-specific response.",
+      "sequence": "sequenceDiagram\n    root.server.runtime.events->>root.server.mqtt.topics: Notify event change\n    root.server.mqtt.topics->>root.server.mqtt.controller: Supply event list\n    root.server.mqtt.controller->>root.broker: Publish valetudo_events\n    root.broker->>root.server.mqtt.controller: Deliver valetudo_events/interact/set\n    root.server.mqtt.controller->>root.server.mqtt.topics: Route interaction\n    root.server.mqtt.topics->>root.server.runtime.events: Submit event ID and response\n    root.server.runtime.events->>root.server.runtime.handlers: Dispatch interaction"
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "/": {
+    "manufacturer": "Valetudo",
+    "modelName": "MockValetudoRobot",
+    "modelDetails": {
+      "supportedAttachments": [
+        "dustbin",
+        "watertank",
+        "mop"
+      ],
+      "supportedDockComponents": [
+        "water_tank_clean",
+        "water_tank_dirty",
+        "detergent",
+        "dustbag"
+      ]
+    },
+    "implementation": "MockValetudoRobot"
+  },
+  "/properties": {
+    "firmwareVersion": "2026.10.0"
+  },
+  "/state/attributes": [
+    {
+      "__class": "AttachmentStateAttribute",
+      "metaData": {},
+      "type": "dustbin",
+      "attached": false
+    },
+    {
+      "__class": "AttachmentStateAttribute",
+      "metaData": {},
+      "type": "watertank",
+      "attached": false
+    },
+    {
+      "__class": "AttachmentStateAttribute",
+      "metaData": {},
+      "type": "mop",
+      "attached": false
+    },
+    {
+      "__class": "DockComponentStateAttribute",
+      "metaData": {},
+      "type": "water_tank_clean",
+      "value": "unknown"
+    },
+    {
+      "__class": "DockComponentStateAttribute",
+      "metaData": {},
+      "type": "water_tank_dirty",
+      "value": "unknown"
+    },
+    {
+      "__class": "DockComponentStateAttribute",
+      "metaData": {},
+      "type": "detergent",
+      "value": "unknown"
+    },
+    {
+      "__class": "DockComponentStateAttribute",
+      "metaData": {},
+      "type": "dustbag",
+      "value": "unknown"
+    },
+    {
+      "__class": "StatusStateAttribute",
+      "metaData": {},
+      "value": "docked",
+      "flag": "none"
+    },
+    {
+      "__class": "BatteryStateAttribute",
+      "metaData": {},
+      "level": 100,
+      "flag": "none"
+    },
+    {
+      "__class": "PresetSelectionStateAttribute",
+      "metaData": {},
+      "type": "fan_speed",
+      "value": "medium"
+    },
+    {
+      "__class": "PresetSelectionStateAttribute",
+      "metaData": {},
+      "type": "water_grade",
+      "value": "medium"
+    },
+    {
+      "__class": "PresetSelectionStateAttribute",
+      "metaData": {},
+      "type": "operation_mode",
+      "value": "vacuum"
+    },
+    {
+      "__class": "DockStatusStateAttribute",
+      "metaData": {},
+      "value": "idle"
+    }
+  ],
+  "/capabilities": [
+    "BasicControlCapability",
+    "CarpetModeControlCapability",
+    "ConsumableMonitoringCapability",
+    "DoNotDisturbCapability",
+    "FanSpeedControlCapability",
+    "WaterUsageControlCapability",
+    "SpeakerVolumeControlCapability",
+    "SpeakerTestCapability",
+    "KeyLockCapability",
+    "ObstacleAvoidanceControlCapability",
+    "LocateCapability",
+    "WifiConfigurationCapability",
+    "WifiScanCapability",
+    "GoToLocationCapability",
+    "MapResetCapability",
+    "PersistentMapControlCapability",
+    "PendingMapChangeHandlingCapability",
+    "MapSegmentationCapability",
+    "ZoneCleaningCapability",
+    "AutoEmptyDockManualTriggerCapability",
+    "AutoEmptyDockAutoEmptyIntervalControlCapability",
+    "MappingPassCapability",
+    "VoicePackManagementCapability",
+    "ManualControlCapability",
+    "CurrentStatisticsCapability",
+    "TotalStatisticsCapability",
+    "OperationModeControlCapability",
+    "PetObstacleAvoidanceControlCapability",
+    "CollisionAvoidantNavigationControlCapability",
+    "CarpetSensorModeControlCapability",
+    "MopDockCleanManualTriggerCapability",
+    "MopDockDryManualTriggerCapability"
+  ],
+  "/capabilities/BasicControlCapability/properties": {},
+  "/capabilities/CarpetModeControlCapability/properties": {},
+  "/capabilities/CarpetModeControlCapability": {
+    "enabled": false
+  },
+  "/capabilities/ConsumableMonitoringCapability/properties": {
+    "availableConsumables": [
+      {
+        "type": "brush",
+        "subType": "main",
+        "unit": "minutes",
+        "maxValue": 60
+      },
+      {
+        "type": "brush",
+        "subType": "side_right",
+        "unit": "minutes",
+        "maxValue": 30
+      },
+      {
+        "type": "filter",
+        "subType": "main",
+        "unit": "minutes",
+        "maxValue": 10
+      },
+      {
+        "type": "cleaning",
+        "subType": "sensor",
+        "unit": "minutes",
+        "maxValue": 5
+      },
+      {
+        "type": "mop",
+        "subType": "main",
+        "unit": "percent",
+        "maxValue": 1
+      }
+    ]
+  },
+  "/capabilities/ConsumableMonitoringCapability": [
+    {
+      "__class": "ValetudoConsumable",
+      "metaData": {},
+      "type": "brush",
+      "subType": "main",
+      "remaining": {
+        "value": 60,
+        "unit": "minutes"
+      }
+    },
+    {
+      "__class": "ValetudoConsumable",
+      "metaData": {},
+      "type": "brush",
+      "subType": "side_right",
+      "remaining": {
+        "value": 30,
+        "unit": "minutes"
+      }
+    },
+    {
+      "__class": "ValetudoConsumable",
+      "metaData": {},
+      "type": "filter",
+      "subType": "main",
+      "remaining": {
+        "value": 10,
+        "unit": "minutes"
+      }
+    },
+    {
+      "__class": "ValetudoConsumable",
+      "metaData": {},
+      "type": "cleaning",
+      "subType": "sensor",
+      "remaining": {
+        "value": 5,
+        "unit": "minutes"
+      }
+    },
+    {
+      "__class": "ValetudoConsumable",
+      "metaData": {},
+      "type": "mop",
+      "subType": "main",
+      "remaining": {
+        "value": 1,
+        "unit": "minutes"
+      }
+    }
+  ],
+  "/capabilities/DoNotDisturbCapability/properties": {},
+  "/capabilities/DoNotDisturbCapability": {
+    "__class": "ValetudoDNDConfiguration",
+    "metaData": {},
+    "enabled": true,
+    "start": {
+      "hour": 22,
+      "minute": 0
+    },
+    "end": {
+      "hour": 8,
+      "minute": 0
+    }
+  },
+  "/capabilities/FanSpeedControlCapability/properties": {},
+  "/capabilities/FanSpeedControlCapability/presets": [
+    "off",
+    "min",
+    "low",
+    "medium",
+    "high",
+    "turbo",
+    "max"
+  ],
+  "/capabilities/WaterUsageControlCapability/properties": {},
+  "/capabilities/WaterUsageControlCapability/presets": [
+    "off",
+    "min",
+    "low",
+    "medium",
+    "high",
+    "max"
+  ],
+  "/capabilities/SpeakerVolumeControlCapability/properties": {},
+  "/capabilities/SpeakerVolumeControlCapability": {
+    "volume": 80
+  },
+  "/capabilities/SpeakerTestCapability/properties": {},
+  "/capabilities/KeyLockCapability/properties": {},
+  "/capabilities/KeyLockCapability": {
+    "enabled": false
+  },
+  "/capabilities/ObstacleAvoidanceControlCapability/properties": {},
+  "/capabilities/ObstacleAvoidanceControlCapability": {
+    "enabled": true
+  },
+  "/capabilities/LocateCapability/properties": {},
+  "/capabilities/WifiConfigurationCapability/properties": {
+    "provisionedReconfigurationSupported": false
+  },
+  "/capabilities/WifiConfigurationCapability": {
+    "__class": "ValetudoWifiStatus",
+    "metaData": {},
+    "state": "connected",
+    "details": {
+      "upspeed": 72.2,
+      "downspeed": 54,
+      "ips": [
+        "192.168.100.100",
+        "fe80::1ff:fe23:4567:890a",
+        "fdff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"
+      ],
+      "frequency": "2.4ghz",
+      "ssid": "Valetudo Wi-Fi"
+    }
+  },
+  "/capabilities/WifiScanCapability/properties": {},
+  "/capabilities/GoToLocationCapability/properties": {},
+  "/capabilities/MapResetCapability/properties": {},
+  "/capabilities/PersistentMapControlCapability/properties": {},
+  "/capabilities/PersistentMapControlCapability": {
+    "enabled": true
+  },
+  "/capabilities/PendingMapChangeHandlingCapability/properties": {},
+  "/capabilities/PendingMapChangeHandlingCapability": {
+    "pending": true
+  },
+  "/capabilities/MapSegmentationCapability/properties": {
+    "iterationCount": {
+      "min": 1,
+      "max": 2
+    },
+    "customOrderSupport": true
+  },
+  "/capabilities/MapSegmentationCapability": [
+    {
+      "__class": "ValetudoMapSegment",
+      "metaData": {},
+      "id": "foo_id",
+      "name": "Foo"
+    },
+    {
+      "__class": "ValetudoMapSegment",
+      "metaData": {},
+      "id": "bar_id",
+      "name": "Bar"
+    },
+    {
+      "__class": "ValetudoMapSegment",
+      "metaData": {},
+      "id": "b774401e-4227-43bb-8fde-c166cfa7a028"
+    }
+  ],
+  "/capabilities/ZoneCleaningCapability/properties": {
+    "zoneCount": {
+      "min": 1,
+      "max": 1
+    },
+    "iterationCount": {
+      "min": 1,
+      "max": 1
+    }
+  },
+  "/capabilities/AutoEmptyDockManualTriggerCapability/properties": {},
+  "/capabilities/AutoEmptyDockAutoEmptyIntervalControlCapability/properties": {
+    "supportedIntervals": [
+      "off",
+      "infrequent",
+      "normal",
+      "frequent"
+    ]
+  },
+  "/capabilities/AutoEmptyDockAutoEmptyIntervalControlCapability": {
+    "interval": "normal"
+  },
+  "/capabilities/MappingPassCapability/properties": {},
+  "/capabilities/VoicePackManagementCapability/properties": {},
+  "/capabilities/VoicePackManagementCapability": {
+    "currentLanguage": "EN",
+    "operationStatus": {
+      "__class": "ValetudoVoicePackOperationStatus",
+      "metaData": {},
+      "type": "idle"
+    }
+  },
+  "/capabilities/ManualControlCapability/properties": {
+    "supportedMovementCommands": [
+      "forward",
+      "backward",
+      "rotate_clockwise",
+      "rotate_counterclockwise"
+    ]
+  },
+  "/capabilities/ManualControlCapability": {
+    "enabled": false
+  },
+  "/capabilities/CurrentStatisticsCapability/properties": {
+    "availableStatistics": [
+      "time",
+      "area"
+    ]
+  },
+  "/capabilities/CurrentStatisticsCapability": [
+    {
+      "__class": "ValetudoDataPoint",
+      "metaData": {},
+      "type": "time",
+      "value": 1440
+    },
+    {
+      "__class": "ValetudoDataPoint",
+      "metaData": {},
+      "type": "area",
+      "value": 630000
+    }
+  ],
+  "/capabilities/TotalStatisticsCapability/properties": {
+    "availableStatistics": [
+      "time",
+      "area",
+      "count"
+    ]
+  },
+  "/capabilities/TotalStatisticsCapability": [
+    {
+      "__class": "ValetudoDataPoint",
+      "metaData": {},
+      "type": "time",
+      "value": 7200
+    },
+    {
+      "__class": "ValetudoDataPoint",
+      "metaData": {},
+      "type": "area",
+      "value": 3150000
+    },
+    {
+      "__class": "ValetudoDataPoint",
+      "metaData": {},
+      "type": "count",
+      "value": 5
+    }
+  ],
+  "/capabilities/OperationModeControlCapability/properties": {},
+  "/capabilities/OperationModeControlCapability/presets": [
+    "mop",
+    "vacuum",
+    "vacuum_and_mop",
+    "vacuum_then_mop"
+  ],
+  "/capabilities/PetObstacleAvoidanceControlCapability/properties": {},
+  "/capabilities/PetObstacleAvoidanceControlCapability": {
+    "enabled": true
+  },
+  "/capabilities/CollisionAvoidantNavigationControlCapability/properties": {},
+  "/capabilities/CollisionAvoidantNavigationControlCapability": {
+    "enabled": true
+  },
+  "/capabilities/CarpetSensorModeControlCapability/properties": {
+    "supportedModes": [
+      "lift",
+      "avoid",
+      "off"
+    ]
+  },
+  "/capabilities/CarpetSensorModeControlCapability": {
+    "mode": "lift"
+  },
+  "/capabilities/MopDockCleanManualTriggerCapability/properties": {},
+  "/capabilities/MopDockDryManualTriggerCapability/properties": {},
+  "/state/map": {
+    "__class": "ValetudoMap",
+    "metaData": {
+      "pendingMapChange": true,
+      "version": 2,
+      "totalLayerArea": 9090125
+    },
+    "size": {
+      "x": 5000,
+      "y": 5000
+    },
+    "pixelSize": 5,
+    "layers": [
+      {
+        "__class": "MapLayer",
+        "metaData": {
+          "area": 9030025
+        },
+        "type": "floor",
+        "pixels": [],
+        "dimensions": {
+          "x": {
+            "min": 200,
+            "max": 800,
+            "mid": 500,
+            "avg": 500
+          },
+          "y": {
+            "min": 200,
+            "max": 800,
+            "mid": 500,
+            "avg": 500
+          },
+          "pixelCount": 361201
+        },
+        "compressedPixels": "4654c31332bd6452c66f5d7dd4887f7ebaf4169e7efae4a2a4087cdf9e310dc2"
+      },
+      {
+        "__class": "MapLayer",
+        "metaData": {
+          "area": 60100
+        },
+        "type": "wall",
+        "pixels": [],
+        "dimensions": {
+          "x": {
+            "min": 200,
+            "max": 800,
+            "mid": 500,
+            "avg": 500
+          },
+          "y": {
+            "min": 200,
+            "max": 800,
+            "mid": 500,
+            "avg": 500
+          },
+          "pixelCount": 2404
+        },
+        "compressedPixels": "f2dfd6284bfbdd7652b027e1ab1b231e9cc291d0c382010bbf1688ea00e46ac9"
+      }
+    ],
+    "entities": [
+      {
+        "__class": "PointMapEntity",
+        "metaData": {},
+        "points": [
+          1050,
+          1000
+        ],
+        "type": "charger_location"
+      },
+      {
+        "__class": "PointMapEntity",
+        "metaData": {
+          "angle": 180
+        },
+        "points": [
+          1050,
+          1050
+        ],
+        "type": "robot_position"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"enabled":false,"server":"valetudo.pool.ntp.org","port":123,"interval":28800000,"timeout":10000}

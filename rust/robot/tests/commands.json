@@ -1,0 +1,486 @@
+[
+  {
+    "url": "/capabilities/BasicControlCapability",
+    "body": {
+      "action": "start"
+    },
+    "status": 200,
+    "attributes": [
+      "cleaning",
+      100,
+      "medium",
+      "medium",
+      "vacuum",
+      "idle"
+    ]
+  },
+  {
+    "url": "/capabilities/BasicControlCapability",
+    "body": {
+      "action": "pause"
+    },
+    "status": 200,
+    "attributes": [
+      "paused",
+      100,
+      "medium",
+      "medium",
+      "vacuum",
+      "idle"
+    ]
+  },
+  {
+    "url": "/capabilities/BasicControlCapability",
+    "body": {
+      "action": "home"
+    },
+    "status": 200,
+    "attributes": [
+      "returning",
+      100,
+      "medium",
+      "medium",
+      "vacuum",
+      "idle"
+    ]
+  },
+  {
+    "url": "/capabilities/BasicControlCapability",
+    "body": {
+      "action": "stop"
+    },
+    "status": 200,
+    "attributes": [
+      "idle",
+      100,
+      "medium",
+      "medium",
+      "vacuum",
+      "idle"
+    ]
+  },
+  {
+    "url": "/capabilities/CarpetModeControlCapability",
+    "body": {
+      "action": "enable"
+    },
+    "status": 200,
+    "read": {
+      "enabled": true
+    }
+  },
+  {
+    "url": "/capabilities/ConsumableMonitoringCapability/brush/main",
+    "body": {
+      "action": "reset"
+    },
+    "status": 200,
+    "read": [
+      {
+        "__class": "ValetudoConsumable",
+        "metaData": {},
+        "type": "brush",
+        "subType": "main",
+        "remaining": {
+          "value": 60,
+          "unit": "minutes"
+        }
+      },
+      {
+        "__class": "ValetudoConsumable",
+        "metaData": {},
+        "type": "brush",
+        "subType": "side_right",
+        "remaining": {
+          "value": 30,
+          "unit": "minutes"
+        }
+      },
+      {
+        "__class": "ValetudoConsumable",
+        "metaData": {},
+        "type": "filter",
+        "subType": "main",
+        "remaining": {
+          "value": 10,
+          "unit": "minutes"
+        }
+      },
+      {
+        "__class": "ValetudoConsumable",
+        "metaData": {},
+        "type": "cleaning",
+        "subType": "sensor",
+        "remaining": {
+          "value": 5,
+          "unit": "minutes"
+        }
+      },
+      {
+        "__class": "ValetudoConsumable",
+        "metaData": {},
+        "type": "mop",
+        "subType": "main",
+        "remaining": {
+          "value": 1,
+          "unit": "minutes"
+        }
+      }
+    ]
+  },
+  {
+    "url": "/capabilities/DoNotDisturbCapability",
+    "body": {
+      "enabled": false,
+      "start": {
+        "hour": 1,
+        "minute": 45
+      },
+      "end": {
+        "hour": 3,
+        "minute": 30
+      }
+    },
+    "status": 200,
+    "read": {
+      "__class": "ValetudoDNDConfiguration",
+      "metaData": {},
+      "enabled": false,
+      "start": {
+        "hour": 1,
+        "minute": 45
+      },
+      "end": {
+        "hour": 3,
+        "minute": 30
+      }
+    }
+  },
+  {
+    "url": "/capabilities/FanSpeedControlCapability/preset",
+    "body": {
+      "name": "turbo"
+    },
+    "status": 200,
+    "attributes": [
+      "idle",
+      100,
+      "turbo",
+      "medium",
+      "vacuum",
+      "idle"
+    ]
+  },
+  {
+    "url": "/capabilities/WaterUsageControlCapability/preset",
+    "body": {
+      "name": "high"
+    },
+    "status": 200,
+    "attributes": [
+      "idle",
+      100,
+      "turbo",
+      "high",
+      "vacuum",
+      "idle"
+    ]
+  },
+  {
+    "url": "/capabilities/OperationModeControlCapability/preset",
+    "body": {
+      "name": "mop"
+    },
+    "status": 200,
+    "attributes": [
+      "idle",
+      100,
+      "turbo",
+      "high",
+      "mop",
+      "idle"
+    ]
+  },
+  {
+    "url": "/capabilities/SpeakerVolumeControlCapability",
+    "body": {
+      "action": "set_volume",
+      "value": 49
+    },
+    "status": 200,
+    "read": {
+      "volume": 49
+    }
+  },
+  {
+    "url": "/capabilities/SpeakerTestCapability",
+    "body": {
+      "action": "play_test_sound"
+    },
+    "status": 200
+  },
+  {
+    "url": "/capabilities/KeyLockCapability",
+    "body": {
+      "action": "enable"
+    },
+    "status": 200,
+    "read": {
+      "enabled": true
+    }
+  },
+  {
+    "url": "/capabilities/ObstacleAvoidanceControlCapability",
+    "body": {
+      "action": "disable"
+    },
+    "status": 200,
+    "read": {
+      "enabled": false
+    }
+  },
+  {
+    "url": "/capabilities/LocateCapability",
+    "body": {
+      "action": "locate"
+    },
+    "status": 200
+  },
+  {
+    "url": "/capabilities/WifiConfigurationCapability",
+    "body": {
+      "ssid": "Sample",
+      "credentials": {
+        "type": "wpa2_psk",
+        "typeSpecificSettings": {
+          "password": "test"
+        }
+      }
+    },
+    "status": 200,
+    "read": {
+      "__class": "ValetudoWifiStatus",
+      "metaData": {},
+      "state": "not_connected",
+      "details": {}
+    }
+  },
+  {
+    "url": "/capabilities/GoToLocationCapability",
+    "body": {
+      "action": "goto",
+      "coordinates": {
+        "x": 330,
+        "y": 100
+      }
+    },
+    "status": 200
+  },
+  {
+    "url": "/capabilities/MapResetCapability",
+    "body": {
+      "action": "reset"
+    },
+    "status": 200
+  },
+  {
+    "url": "/capabilities/PersistentMapControlCapability",
+    "body": {
+      "action": "disable"
+    },
+    "status": 200,
+    "read": {
+      "enabled": false
+    }
+  },
+  {
+    "url": "/capabilities/PendingMapChangeHandlingCapability",
+    "body": {
+      "action": "reject"
+    },
+    "status": 200,
+    "read": {
+      "pending": true
+    }
+  },
+  {
+    "url": "/capabilities/MapSegmentationCapability",
+    "body": {
+      "action": "start_segment_action",
+      "segment_ids": [
+        "foo_id"
+      ]
+    },
+    "status": 200,
+    "read": [
+      {
+        "__class": "ValetudoMapSegment",
+        "metaData": {},
+        "id": "foo_id",
+        "name": "Foo"
+      },
+      {
+        "__class": "ValetudoMapSegment",
+        "metaData": {},
+        "id": "bar_id",
+        "name": "Bar"
+      },
+      {
+        "__class": "ValetudoMapSegment",
+        "metaData": {},
+        "id": "b774401e-4227-43bb-8fde-c166cfa7a028"
+      }
+    ],
+    "attributes": [
+      "cleaning",
+      100,
+      "turbo",
+      "high",
+      "mop",
+      "idle"
+    ]
+  },
+  {
+    "url": "/capabilities/ZoneCleaningCapability",
+    "body": {
+      "action": "clean",
+      "zones": [
+        {
+          "points": {
+            "pA": {
+              "x": 10,
+              "y": 10
+            },
+            "pB": {
+              "x": 20,
+              "y": 10
+            },
+            "pC": {
+              "x": 20,
+              "y": 20
+            },
+            "pD": {
+              "x": 10,
+              "y": 20
+            }
+          }
+        }
+      ]
+    },
+    "status": 200
+  },
+  {
+    "url": "/capabilities/AutoEmptyDockManualTriggerCapability",
+    "body": {
+      "action": "trigger"
+    },
+    "status": 200
+  },
+  {
+    "url": "/capabilities/AutoEmptyDockAutoEmptyIntervalControlCapability",
+    "body": {
+      "interval": "off"
+    },
+    "status": 200,
+    "read": {
+      "interval": "off"
+    }
+  },
+  {
+    "url": "/capabilities/MappingPassCapability",
+    "body": {
+      "action": "start_mapping"
+    },
+    "status": 200
+  },
+  {
+    "url": "/capabilities/VoicePackManagementCapability",
+    "body": {
+      "action": "download",
+      "url": "https://example.invalid",
+      "language": "DE"
+    },
+    "status": 200
+  },
+  {
+    "url": "/capabilities/ManualControlCapability",
+    "body": {
+      "action": "enable"
+    },
+    "status": 200,
+    "read": {
+      "enabled": true
+    }
+  },
+  {
+    "url": "/capabilities/ManualControlCapability",
+    "body": {
+      "action": "move",
+      "movementCommand": "rotate_clockwise"
+    },
+    "status": 200,
+    "read": {
+      "enabled": true
+    }
+  },
+  {
+    "url": "/capabilities/PetObstacleAvoidanceControlCapability",
+    "body": {
+      "action": "disable"
+    },
+    "status": 200,
+    "read": {
+      "enabled": false
+    }
+  },
+  {
+    "url": "/capabilities/CollisionAvoidantNavigationControlCapability",
+    "body": {
+      "action": "disable"
+    },
+    "status": 200,
+    "read": {
+      "enabled": false
+    }
+  },
+  {
+    "url": "/capabilities/CarpetSensorModeControlCapability",
+    "body": {
+      "mode": "avoid"
+    },
+    "status": 200,
+    "read": {
+      "mode": "avoid"
+    }
+  },
+  {
+    "url": "/capabilities/MopDockCleanManualTriggerCapability",
+    "body": {
+      "action": "start"
+    },
+    "status": 200,
+    "attributes": [
+      "cleaning",
+      100,
+      "turbo",
+      "high",
+      "mop",
+      "cleaning"
+    ]
+  },
+  {
+    "url": "/capabilities/MopDockDryManualTriggerCapability",
+    "body": {
+      "action": "start"
+    },
+    "status": 200,
+    "attributes": [
+      "cleaning",
+      100,
+      "turbo",
+      "high",
+      "mop",
+      "drying"
+    ]
+  }
+]

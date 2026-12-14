@@ -1,0 +1,33 @@
+[package]
+name = "valetudo-mqtt"
+version = "2026.10.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[workspace]
+
+[features]
+default = ["roborock", "dreame", "viomi", "midea", "simulator"]
+roborock = ["valetudo-robot/roborock"]
+dreame = ["valetudo-robot/dreame"]
+viomi = ["valetudo-robot/viomi"]
+midea = ["valetudo-robot/midea"]
+simulator = ["valetudo-robot/simulator"]
+
+[dependencies]
+serde = {version="1",features=["derive"]}
+crc32fast = "1"
+flate2 = "1"
+rumqttc = {version = "0.25", default-features = false, features = ["use-rustls-no-provider"]}
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs","std","tls12"] }
+rustls-native-certs = "0.8"
+rustls-pemfile = "2"
+serde_json = { version="1", features=["preserve_order"] }
+tokio = {version = "1", features = ["macros","rt-multi-thread","net","time","sync","io-util"]}
+valetudo-robot = { path = "../robot", default-features = false }
+
+[dev-dependencies]
+bytes = "1"
+rcgen = "0.13"
+tokio-rustls = {version="0.26",default-features=false}

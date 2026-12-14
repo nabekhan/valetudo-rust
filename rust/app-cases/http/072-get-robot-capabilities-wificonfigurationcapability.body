@@ -1,0 +1,1 @@
+{"__class":"ValetudoWifiStatus","metaData":{},"state":"connected","details":{"signal":-55,"upspeed":72.2,"downspeed":54,"ips":["192.168.100.100","fe80::1ff:fe23:4567:890a","fdff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"],"frequency":"2.4ghz","ssid":"Valetudo Wi-Fi"}}

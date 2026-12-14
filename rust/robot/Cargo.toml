@@ -1,0 +1,32 @@
+[package]
+name = "valetudo-robot"
+version = "2026.10.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[features]
+default = ["roborock", "dreame", "viomi", "midea", "simulator"]
+roborock = []
+dreame = []
+viomi = []
+midea = []
+simulator = ["dep:uuid", "dep:fastrand", "dep:chrono"]
+
+[build-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dependencies]
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+uuid = { version = "1", features = ["v4"], optional = true }
+fastrand = { version = "2", optional = true }
+chrono = {version = "0.4", default-features = false, features = ["clock"], optional = true}
+
+[dev-dependencies]
+sha2 = "0.10"
+
+[workspace]
+
+[[test]]
+name = "routes"
+required-features = ["simulator"]

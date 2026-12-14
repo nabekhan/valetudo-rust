@@ -1,0 +1,1546 @@
+{
+  "legacy": {
+    "1-1": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "attachments",
+      "message": "Dustbin missing",
+      "vendorErrorCode": "1-1"
+    },
+    "1-2": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "error"
+      },
+      "subsystem": "core",
+      "message": "Wheel lost floor contact",
+      "vendorErrorCode": "1-2"
+    },
+    "1-3": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "motors",
+      "message": "Wheel jammed",
+      "vendorErrorCode": "1-3"
+    },
+    "1-4": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "motors",
+      "message": "Side brush jammed",
+      "vendorErrorCode": "1-4"
+    },
+    "1-5": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "motors",
+      "message": "Main brush jammed",
+      "vendorErrorCode": "1-5"
+    },
+    "1-6": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "catastrophic"
+      },
+      "subsystem": "motors",
+      "message": "Fan speed abnormal",
+      "vendorErrorCode": "1-6"
+    },
+    "1-7": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "Stuck front bumper",
+      "vendorErrorCode": "1-7"
+    },
+    "1-8": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "LDS jammed",
+      "vendorErrorCode": "1-8"
+    },
+    "1-9": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "Cliff sensor dirty or robot on the verge of falling",
+      "vendorErrorCode": "1-9"
+    },
+    "1-10": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "info"
+      },
+      "subsystem": "power",
+      "message": "Low battery",
+      "vendorErrorCode": "1-10"
+    },
+    "1-11": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "sensors",
+      "message": "Tilted robot",
+      "vendorErrorCode": "1-11"
+    },
+    "1-12": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "LDS jammed",
+      "vendorErrorCode": "1-12"
+    },
+    "1-13": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "sensors",
+      "message": "Sensor dirty",
+      "vendorErrorCode": "1-13"
+    },
+    "1-14": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot trapped by virtual restrictions",
+      "vendorErrorCode": "1-14"
+    },
+    "1-15": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "info"
+      },
+      "subsystem": "sensors",
+      "message": "Magnetic interference",
+      "vendorErrorCode": "1-15"
+    },
+    "1-16": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "LDS bumper jammed",
+      "vendorErrorCode": "1-16"
+    },
+    "1-17": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "error"
+      },
+      "subsystem": "attachments",
+      "message": "Lost mop pad",
+      "vendorErrorCode": "1-17"
+    },
+    "1-18": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot stuck or trapped",
+      "vendorErrorCode": "1-18"
+    },
+    "1-19": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "power",
+      "message": "Charging station without power",
+      "vendorErrorCode": "1-19"
+    },
+    "1-21": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "attachments",
+      "message": "Sterilization module fault",
+      "vendorErrorCode": "1-21"
+    },
+    "1-23": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock dust collection error",
+      "vendorErrorCode": "1-23"
+    },
+    "1-24": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock dust bag full or dust duct clogged",
+      "vendorErrorCode": "1-24"
+    },
+    "1-25": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Dock communication error",
+      "vendorErrorCode": "1-25"
+    },
+    "1-26": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "sensors",
+      "message": "Tilted robot",
+      "vendorErrorCode": "1-26"
+    },
+    "1-160": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock dust collection error",
+      "vendorErrorCode": "1-160"
+    },
+    "1-161": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "core",
+      "message": "Bluetooth connection error",
+      "vendorErrorCode": "1-161"
+    },
+    "2-1": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "catastrophic"
+      },
+      "subsystem": "sensors",
+      "message": "LDS communication error",
+      "vendorErrorCode": "2-1"
+    },
+    "2-2": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "catastrophic"
+      },
+      "subsystem": "core",
+      "message": "Mainframe communication error",
+      "vendorErrorCode": "2-2"
+    },
+    "2-3": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "catastrophic"
+      },
+      "subsystem": "core",
+      "message": "Internal water system error",
+      "vendorErrorCode": "2-3"
+    },
+    "3-1": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Localization error",
+      "vendorErrorCode": "3-1"
+    },
+    "3-2": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "info"
+      },
+      "subsystem": "power",
+      "message": "Low battery",
+      "vendorErrorCode": "3-2"
+    },
+    "3-3": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "info"
+      },
+      "subsystem": "attachments",
+      "message": "Dustbin full",
+      "vendorErrorCode": "3-3"
+    },
+    "3-4": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "attachments",
+      "message": "Water tank empty",
+      "vendorErrorCode": "3-4"
+    },
+    "3-5": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "power",
+      "message": "Charging error",
+      "vendorErrorCode": "3-5"
+    },
+    "3-6": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "sensors",
+      "message": "Sensor dirty",
+      "vendorErrorCode": "3-6"
+    },
+    "3-7": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "error"
+      },
+      "subsystem": "power",
+      "message": "Battery temperature out of operating range",
+      "vendorErrorCode": "3-7"
+    },
+    "3-8": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "attachments",
+      "message": "Mop lift error",
+      "vendorErrorCode": "3-8"
+    },
+    "3-9": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock dust collection interrupted",
+      "vendorErrorCode": "3-9"
+    },
+    "3-10": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock dust collection error",
+      "vendorErrorCode": "3-10"
+    },
+    "3-11": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock cover open or missing dust bag",
+      "vendorErrorCode": "3-11"
+    },
+    "3-12": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock cover open or missing dust bag",
+      "vendorErrorCode": "3-12"
+    },
+    "3-13": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock dust bag full or dust duct clogged",
+      "vendorErrorCode": "3-13"
+    },
+    "3-14": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Wheel slipping",
+      "vendorErrorCode": "3-14"
+    },
+    "3-15": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "core",
+      "message": "Bluetooth connection error",
+      "vendorErrorCode": "3-15"
+    },
+    "3-16": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "info"
+      },
+      "subsystem": "core",
+      "message": "Child lock enabled",
+      "vendorErrorCode": "3-16"
+    },
+    "3-17": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "error"
+      },
+      "subsystem": "power",
+      "message": "Battery temperature out of operating range",
+      "vendorErrorCode": "3-17"
+    }
+  },
+  "modern": {
+    "1-1": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "attachments",
+      "message": "Dustbin missing",
+      "vendorErrorCode": "1-1"
+    },
+    "1-2": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "error"
+      },
+      "subsystem": "core",
+      "message": "Wheel lost floor contact",
+      "vendorErrorCode": "1-2"
+    },
+    "1-3": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "motors",
+      "message": "Wheel jammed",
+      "vendorErrorCode": "1-3"
+    },
+    "1-4": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "motors",
+      "message": "Side brush jammed",
+      "vendorErrorCode": "1-4"
+    },
+    "1-5": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "motors",
+      "message": "Main brush jammed",
+      "vendorErrorCode": "1-5"
+    },
+    "1-6": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "catastrophic"
+      },
+      "subsystem": "motors",
+      "message": "Fan speed abnormal",
+      "vendorErrorCode": "1-6"
+    },
+    "1-7": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "Stuck front bumper",
+      "vendorErrorCode": "1-7"
+    },
+    "1-8": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "LDS jammed",
+      "vendorErrorCode": "1-8"
+    },
+    "1-9": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "Cliff sensor dirty or robot on the verge of falling",
+      "vendorErrorCode": "1-9"
+    },
+    "1-10": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "info"
+      },
+      "subsystem": "power",
+      "message": "Low battery",
+      "vendorErrorCode": "1-10"
+    },
+    "1-11": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "sensors",
+      "message": "Tilted robot",
+      "vendorErrorCode": "1-11"
+    },
+    "1-12": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "LDS jammed",
+      "vendorErrorCode": "1-12"
+    },
+    "1-13": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "sensors",
+      "message": "Sensor dirty",
+      "vendorErrorCode": "1-13"
+    },
+    "1-14": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot trapped by virtual restrictions",
+      "vendorErrorCode": "1-14"
+    },
+    "1-15": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "info"
+      },
+      "subsystem": "sensors",
+      "message": "Magnetic interference",
+      "vendorErrorCode": "1-15"
+    },
+    "1-16": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "LDS bumper jammed",
+      "vendorErrorCode": "1-16"
+    },
+    "1-17": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "error"
+      },
+      "subsystem": "attachments",
+      "message": "Lost mop pad",
+      "vendorErrorCode": "1-17"
+    },
+    "1-18": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot stuck or trapped",
+      "vendorErrorCode": "1-18"
+    },
+    "1-19": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "power",
+      "message": "Charging station without power",
+      "vendorErrorCode": "1-19"
+    },
+    "1-20": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot stuck or trapped",
+      "vendorErrorCode": "1-20"
+    },
+    "1-21": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "attachments",
+      "message": "Sterilization module fault",
+      "vendorErrorCode": "1-21"
+    },
+    "1-22": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "attachments",
+      "message": "Water tank missing",
+      "vendorErrorCode": "1-22"
+    },
+    "1-23": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "attachments",
+      "message": "Wipe chip error",
+      "vendorErrorCode": "1-23"
+    },
+    "1-24": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "LDS temperature out of operating range",
+      "vendorErrorCode": "1-24"
+    },
+    "1-32": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "motors",
+      "message": "Hair cutter jammed",
+      "vendorErrorCode": "1-32"
+    },
+    "1-43": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "power",
+      "message": "Charging error",
+      "vendorErrorCode": "1-43"
+    },
+    "1-64": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "error"
+      },
+      "subsystem": "attachments",
+      "message": "Lost mop pad",
+      "vendorErrorCode": "1-64"
+    },
+    "1-65": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Rotation timeout",
+      "vendorErrorCode": "1-65"
+    },
+    "1-66": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Cannot navigate to the dock",
+      "vendorErrorCode": "1-66"
+    },
+    "1-67": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "power",
+      "message": "Charging error",
+      "vendorErrorCode": "1-67"
+    },
+    "1-68": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "power",
+      "message": "Charging station without power",
+      "vendorErrorCode": "1-68"
+    },
+    "1-69": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "LDS temperature control failed",
+      "vendorErrorCode": "1-69"
+    },
+    "1-80": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Cannot reach target",
+      "vendorErrorCode": "1-80"
+    },
+    "1-81": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot trapped by virtual restrictions",
+      "vendorErrorCode": "1-81"
+    },
+    "1-82": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot trapped by virtual restrictions",
+      "vendorErrorCode": "1-82"
+    },
+    "1-83": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "error"
+      },
+      "subsystem": "core",
+      "message": "Wheel lost floor contact",
+      "vendorErrorCode": "1-83"
+    },
+    "1-84": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot failed to exit dock",
+      "vendorErrorCode": "1-84"
+    },
+    "1-85": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot stuck or trapped",
+      "vendorErrorCode": "1-85"
+    },
+    "1-87": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "core",
+      "message": "Robot operation timeout",
+      "vendorErrorCode": "1-87"
+    },
+    "1-88": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Cannot start on carpet",
+      "vendorErrorCode": "1-88"
+    },
+    "1-89": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Stuck inside restricted area",
+      "vendorErrorCode": "1-89"
+    },
+    "1-90": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Stuck inside restricted area",
+      "vendorErrorCode": "1-90"
+    },
+    "1-91": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Stuck inside restricted area",
+      "vendorErrorCode": "1-91"
+    },
+    "1-92": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Cannot start while charging",
+      "vendorErrorCode": "1-92"
+    },
+    "1-93": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot stuck or trapped",
+      "vendorErrorCode": "1-93"
+    },
+    "1-94": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Navigation map error",
+      "vendorErrorCode": "1-94"
+    },
+    "1-96": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot stuck in narrow area",
+      "vendorErrorCode": "1-96"
+    },
+    "1-128": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Map creation error",
+      "vendorErrorCode": "1-128"
+    },
+    "1-160": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "sensors",
+      "message": "LDS temperature control failed",
+      "vendorErrorCode": "1-160"
+    },
+    "1-162": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Map creation error",
+      "vendorErrorCode": "1-162"
+    },
+    "1-164": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Localization error",
+      "vendorErrorCode": "1-164"
+    },
+    "2-1": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "catastrophic"
+      },
+      "subsystem": "sensors",
+      "message": "LDS communication error",
+      "vendorErrorCode": "2-1"
+    },
+    "2-2": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "catastrophic"
+      },
+      "subsystem": "core",
+      "message": "Mainframe communication error",
+      "vendorErrorCode": "2-2"
+    },
+    "3-1": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Localization error",
+      "vendorErrorCode": "3-1"
+    },
+    "3-2": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "info"
+      },
+      "subsystem": "power",
+      "message": "Low battery",
+      "vendorErrorCode": "3-2"
+    },
+    "3-3": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "info"
+      },
+      "subsystem": "attachments",
+      "message": "Dustbin full",
+      "vendorErrorCode": "3-3"
+    },
+    "3-4": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "attachments",
+      "message": "Water tank empty",
+      "vendorErrorCode": "3-4"
+    },
+    "3-5": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "power",
+      "message": "Charging error",
+      "vendorErrorCode": "3-5"
+    },
+    "3-6": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "sensors",
+      "message": "Sensor dirty",
+      "vendorErrorCode": "3-6"
+    },
+    "3-8": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "attachments",
+      "message": "Mop lift error",
+      "vendorErrorCode": "3-8"
+    },
+    "3-9": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock dust collection interrupted",
+      "vendorErrorCode": "3-9"
+    },
+    "3-10": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock dust collection error",
+      "vendorErrorCode": "3-10"
+    },
+    "3-11": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock cover open or missing dust bag",
+      "vendorErrorCode": "3-11"
+    },
+    "3-12": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock cover open or missing dust bag",
+      "vendorErrorCode": "3-12"
+    },
+    "3-13": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock dust bag full or dust duct clogged",
+      "vendorErrorCode": "3-13"
+    },
+    "3-32": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Cannot reach target",
+      "vendorErrorCode": "3-32"
+    },
+    "3-33": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Cannot start in current position",
+      "vendorErrorCode": "3-33"
+    },
+    "3-34": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Cannot start on carpet",
+      "vendorErrorCode": "3-34"
+    },
+    "3-35": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Stuck inside restricted area",
+      "vendorErrorCode": "3-35"
+    },
+    "3-37": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Stuck inside restricted area",
+      "vendorErrorCode": "3-37"
+    },
+    "3-100": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Dock communication error",
+      "vendorErrorCode": "3-100"
+    },
+    "3-101": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "navigation",
+      "message": "Robot not in dock",
+      "vendorErrorCode": "3-101"
+    },
+    "3-105": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Mop Dock Clean Water Tank not installed",
+      "vendorErrorCode": "3-105"
+    },
+    "3-106": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Mop Dock Clean Water Tank empty or not installed",
+      "vendorErrorCode": "3-106"
+    },
+    "3-107": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Dock close error",
+      "vendorErrorCode": "3-107"
+    },
+    "3-109": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Dock fan error",
+      "vendorErrorCode": "3-109"
+    },
+    "3-111": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Mop Dock Tray not installed",
+      "vendorErrorCode": "3-111"
+    },
+    "3-112": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Mop Dock Tray full of water",
+      "vendorErrorCode": "3-112"
+    },
+    "3-114": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "error"
+      },
+      "subsystem": "attachments",
+      "message": "Lost mop pad",
+      "vendorErrorCode": "3-114"
+    },
+    "3-117": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Dock water module not installed",
+      "vendorErrorCode": "3-117"
+    },
+    "3-121": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock dust bag full or dust duct clogged",
+      "vendorErrorCode": "3-121"
+    },
+    "3-125": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Dock communication error",
+      "vendorErrorCode": "3-125"
+    },
+    "3-128": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Dock cover not closed",
+      "vendorErrorCode": "3-128"
+    },
+    "3-129": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Auto-Empty Dock cover open or missing dust bag",
+      "vendorErrorCode": "3-129"
+    },
+    "3-131": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Dock cleaning liquid empty",
+      "vendorErrorCode": "3-131"
+    },
+    "3-134": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Dock water injection timeout",
+      "vendorErrorCode": "3-134"
+    },
+    "3-135": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Dock fortified liquid empty",
+      "vendorErrorCode": "3-135"
+    },
+    "3-136": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Dock water level sensor error",
+      "vendorErrorCode": "3-136"
+    },
+    "3-148": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Dock air motor error",
+      "vendorErrorCode": "3-148"
+    },
+    "3-149": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Dock motor raise error",
+      "vendorErrorCode": "3-149"
+    },
+    "3-150": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Dock motor down error",
+      "vendorErrorCode": "3-150"
+    },
+    "3-151": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "error"
+      },
+      "subsystem": "dock",
+      "message": "Dock temperature sensor error",
+      "vendorErrorCode": "3-151"
+    },
+    "3-152": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "permanent",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Mop Dock Wastewater Tank full or not installed",
+      "vendorErrorCode": "3-152"
+    },
+    "3-204": {
+      "__class": "ValetudoRobotError",
+      "metaData": {},
+      "severity": {
+        "kind": "transient",
+        "level": "warning"
+      },
+      "subsystem": "dock",
+      "message": "Dock communication error",
+      "vendorErrorCode": "3-204"
+    }
+  }
+}

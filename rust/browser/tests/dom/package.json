@@ -1,0 +1,11 @@
+{
+  "name": "valetudo-wasm-integration-tests",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "eventsource": "4.1.0",
+    "happy-dom": "20.0.11",
+    "web-worker": "1.5.0"
+  }
+}

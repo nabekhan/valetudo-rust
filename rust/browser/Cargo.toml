@@ -1,0 +1,50 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "valetudo-browser"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+regex-lite = "0.1"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+regex-lite = "0.1"
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+futures-channel = "0.3"
+futures-util = "0.3"
+gloo-timers = { version = "0.3", features = ["futures"] }
+gloo-events = "0.2"
+web-sys = { version = "0.3", features = [
+    "AudioScheduledSourceNode", "AudioParam", "GainNode", "OscillatorNode", "OscillatorType", "IirFilterNode",
+    "BiquadFilterNode", "BiquadFilterType", "DynamicsCompressorNode",
+    "AudioBuffer", "AudioBufferSourceNode", "AudioContext", "AudioDestinationNode", "AudioNode",
+    "Blob", "BlobPropertyBag", "Url", "HtmlAnchorElement", "Document", "Element", "Event", "EventSource", "EventSourceInit", "Headers",
+    "HtmlElement", "HtmlDialogElement", "HtmlInputElement", "HtmlSelectElement",
+    "Location", "MediaQueryList", "MessageEvent", "RequestCredentials",
+    "RequestInit", "AbortController", "AbortSignal", "RequestCache", "ReadableStream", "ReadableStreamDefaultReader", "Response", "Storage", "Window", "FontFaceSet",
+    "KeyboardEvent", "console", "HtmlCanvasElement", "CanvasRenderingContext2d", "ImageData", "HtmlTextAreaElement", "DomTokenList", "MouseEvent", "PointerEvent", "DomRect",
+    "Navigator", "WheelEvent", "TouchEvent", "TouchList", "Touch", "CanvasPattern", "DomMatrix", "SvgMatrix",
+    "HtmlImageElement", "TextMetrics", "Worker", "WorkerOptions", "WorkerType", "DedicatedWorkerGlobalScope"
+] }

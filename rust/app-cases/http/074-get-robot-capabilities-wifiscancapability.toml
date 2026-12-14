@@ -1,0 +1,17 @@
+[request]
+method = "GET"
+path = "/api/v2/robot/capabilities/WifiScanCapability"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-security-policy = "worker-src 'self';"
+content-type = "application/json; charset=utf-8"
+etag = "[..]"
+vary = "Accept-Encoding"
+x-castrop = "Rauxel"
+x-cq = "gonna"
+x-valetudo-commit-id = "8f8ec1e383ffd2d7c6b9073f7799b26e353b3632"
+x-valetudo-version = "2026.10.0"

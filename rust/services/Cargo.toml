@@ -1,0 +1,28 @@
+[package]
+name = "valetudo-services"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+default = ["universal"]
+universal = ["roborock", "dreame", "viomi", "midea", "simulator"]
+roborock = ["valetudo-robot/roborock"]
+dreame = ["valetudo-robot/dreame"]
+viomi = ["valetudo-robot/viomi"]
+midea = ["valetudo-robot/midea"]
+simulator = ["valetudo-robot/simulator"]
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+uuid = { version = "1", features = ["v4","v5"] }
+jsonschema = { version = "0.37", default-features = false }
+tempfile = "3"
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+sha2 = "0.10"
+
+valetudo-robot = { path = "../robot", default-features = false }
+
+[workspace]

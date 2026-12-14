@@ -1,0 +1,3569 @@
+{
+  "Dreame1CValetudoRobot": {
+    "poll": [
+      [
+        18,
+        1
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        18,
+        6
+      ],
+      [
+        18,
+        20
+      ],
+      [
+        18,
+        9
+      ],
+      [
+        22,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {},
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        26,
+        1
+      ],
+      "side_brush": [
+        28,
+        1
+      ],
+      "filter": [
+        27,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        26,
+        1
+      ],
+      "side_brush": [
+        28,
+        1
+      ],
+      "filter": [
+        27,
+        1
+      ]
+    }
+  },
+  "Dreame1TValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ]
+    }
+  },
+  "DreameD10SPlusValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": true,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ]
+    }
+  },
+  "DreameD10SProValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": true,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ]
+    }
+  },
+  "DreameD9ProPlusValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ]
+    }
+  },
+  "DreameD9ProValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ]
+    }
+  },
+  "DreameD9ValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ]
+    }
+  },
+  "DreameF9ValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ]
+    }
+  },
+  "DreameL10ProValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        23
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ]
+    }
+  },
+  "DreameL10SProUltraHeatValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": true,
+    "separate_key": true,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum"
+    },
+    "water": {
+      "1": "min",
+      "8": "low",
+      "16": "medium",
+      "24": "high",
+      "32": "max"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "mop": [
+        18,
+        1
+      ]
+    }
+  },
+  "DreameL10SProValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ]
+    ],
+    "delay": 100,
+    "detail": true,
+    "gen4": false,
+    "separate_key": true,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "mop": [
+        18,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "mop": [
+        18,
+        1
+      ]
+    }
+  },
+  "DreameL10SUltraValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        4,
+        50
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": false,
+    "separate_key": true,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "mop": [
+        18,
+        2
+      ],
+      "detergent": [
+        20,
+        1
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "mop": [
+        18,
+        1
+      ],
+      "detergent": [
+        20,
+        1
+      ]
+    }
+  },
+  "DreameL10UltraValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ]
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": false,
+    "separate_key": true,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "mop": [
+        18,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "mop": [
+        18,
+        1
+      ]
+    }
+  },
+  "DreameL20UltraValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": true,
+    "separate_key": true,
+    "new_order": true,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum",
+      "3": "vacuum_then_mop"
+    },
+    "water": {
+      "1": "min",
+      "8": "low",
+      "16": "medium",
+      "24": "high",
+      "32": "max"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    }
+  },
+  "DreameL40UltraValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": true,
+    "separate_key": true,
+    "new_order": true,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum",
+      "3": "vacuum_then_mop"
+    },
+    "water": {
+      "1": "min",
+      "8": "low",
+      "16": "medium",
+      "24": "high",
+      "32": "max"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    }
+  },
+  "DreameMovaP10ProUltraValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": true,
+    "separate_key": true,
+    "new_order": true,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum",
+      "3": "vacuum_then_mop"
+    },
+    "water": {
+      "1": "min",
+      "8": "low",
+      "16": "medium",
+      "24": "high",
+      "32": "max"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    }
+  },
+  "DreameMovaS20UltraValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": true,
+    "separate_key": true,
+    "new_order": true,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum",
+      "3": "vacuum_then_mop"
+    },
+    "water": {
+      "1": "min",
+      "8": "low",
+      "16": "medium",
+      "24": "high",
+      "32": "max"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "mop": [
+        18,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "mop": [
+        18,
+        1
+      ]
+    }
+  },
+  "DreameMovaV50UltraValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr536",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 300,
+    "detail": false,
+    "gen4": true,
+    "separate_key": true,
+    "new_order": true,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum",
+      "3": "vacuum_then_mop"
+    },
+    "water": {
+      "1": "min",
+      "8": "low",
+      "16": "medium",
+      "24": "high",
+      "32": "max"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    }
+  },
+  "DreameMovaZ500ValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ]
+    }
+  },
+  "DreameMovaZ60UltraRollerValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr536",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 300,
+    "detail": false,
+    "gen4": true,
+    "separate_key": true,
+    "new_order": true,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum",
+      "3": "vacuum_then_mop"
+    },
+    "water": {
+      "1": "min",
+      "8": "low",
+      "16": "medium",
+      "24": "high",
+      "32": "max"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "wheel": [
+        30,
+        1
+      ],
+      "roller_mop_fluffer": [
+        32,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "wheel": [
+        30,
+        1
+      ],
+      "roller_mop_fluffer": [
+        32,
+        1
+      ]
+    }
+  },
+  "DreameP2148ValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "secondary_filter": [
+        17,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "secondary_filter": [
+        17,
+        1
+      ]
+    }
+  },
+  "DreameP2149ValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        4,
+        25
+      ]
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "mop": [
+        18,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "mop": [
+        18,
+        1
+      ]
+    }
+  },
+  "DreameP2150ValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        23
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ]
+    }
+  },
+  "DreameS10PlusValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ]
+    ],
+    "delay": 0,
+    "detail": true,
+    "gen4": false,
+    "separate_key": true,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "mop": [
+        18,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "mop": [
+        18,
+        1
+      ]
+    }
+  },
+  "DreameW10ProValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        4,
+        25
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": false,
+    "separate_key": true,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "mop": [
+        18,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "mop": [
+        18,
+        1
+      ]
+    }
+  },
+  "DreameW10ValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        4,
+        25
+      ]
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "mop": [
+        18,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "mop": [
+        18,
+        1
+      ]
+    }
+  },
+  "DreameX10PlusValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": true,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "mop": [
+        18,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "mop": [
+        18,
+        1
+      ]
+    }
+  },
+  "DreameX30UltraValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": true,
+    "separate_key": true,
+    "new_order": true,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum",
+      "3": "vacuum_then_mop"
+    },
+    "water": {
+      "1": "min",
+      "8": "low",
+      "16": "medium",
+      "24": "high",
+      "32": "max"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    }
+  },
+  "DreameX40MasterValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": true,
+    "separate_key": true,
+    "new_order": true,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum",
+      "3": "vacuum_then_mop"
+    },
+    "water": {
+      "1": "min",
+      "8": "low",
+      "16": "medium",
+      "24": "high",
+      "32": "max"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    }
+  },
+  "DreameX40UltraValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        4,
+        23
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        27,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        27,
+        4
+      ]
+    ],
+    "camera": [
+      "--platform",
+      "dreame_mr813",
+      "--device",
+      "/dev/video0",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--framerate",
+      "30",
+      "--bitrate",
+      "1000000",
+      "--host",
+      "127.127.127.127",
+      "--port-ts",
+      "12727"
+    ],
+    "delay": 100,
+    "detail": false,
+    "gen4": true,
+    "separate_key": true,
+    "new_order": true,
+    "modes": {
+      "0": "vacuum_and_mop",
+      "1": "mop",
+      "2": "vacuum",
+      "3": "vacuum_then_mop"
+    },
+    "water": {
+      "1": "min",
+      "8": "low",
+      "16": "medium",
+      "24": "high",
+      "32": "max"
+    },
+    "filter_water": true,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ],
+      "wheel": [
+        30,
+        1
+      ]
+    }
+  },
+  "DreameZ10ProValetudoRobot": {
+    "poll": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        4,
+        23
+      ]
+    ],
+    "delay": 0,
+    "detail": false,
+    "gen4": false,
+    "separate_key": false,
+    "new_order": false,
+    "modes": {
+      "0": "vacuum",
+      "1": "mop",
+      "2": "vacuum_and_mop"
+    },
+    "water": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+    },
+    "filter_water": false,
+    "consumables": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        2
+      ],
+      "sensor": [
+        16,
+        2
+      ]
+    },
+    "resets": {
+      "main_brush": [
+        9,
+        1
+      ],
+      "side_brush": [
+        10,
+        1
+      ],
+      "filter": [
+        11,
+        1
+      ],
+      "sensor": [
+        16,
+        1
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+**/target/
+.app-record/
+*.log
+*.pid
+.overnight/
+
+__pycache__/
+
+# Local run history and machine-specific planning notes
+/receipts/
+/SHIFT.md
+/PLAN.md
+/research/analysis.txt

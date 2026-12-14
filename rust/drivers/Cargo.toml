@@ -1,0 +1,58 @@
+[package]
+name = "valetudo-drivers"
+version = "2026.10.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[features]
+default = ["roborock", "dreame", "viomi", "midea"]
+roborock = ["valetudo-robot/roborock", "valetudo-protocols/roborock", "dep:sha2", "dep:hmac"]
+dreame = ["valetudo-robot/dreame", "valetudo-protocols/dreame", "dep:sha2", "dep:hmac", "dep:serde", "dep:futures-util"]
+viomi = ["valetudo-robot/viomi", "valetudo-protocols/viomi", "dep:sha2", "dep:hmac", "dep:serde", "dep:futures-util"]
+midea = ["valetudo-robot/midea", "valetudo-protocols/midea", "dep:aes", "dep:cbc", "dep:hex", "dep:hyper", "dep:hyper-util", "dep:rand", "dep:rcgen", "dep:rumqttc", "dep:time", "dep:tokio-rustls", "dep:futures-util"]
+
+[dependencies]
+aes = { version = "0.8", optional = true }
+axum = "0.8"
+base64 = "0.22"
+bytes = "1"
+cbc = { version = "0.1", features = ["alloc"], optional = true }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"], optional = true }
+hex = { version = "0.4", optional = true }
+hmac = { version = "0.12", optional = true }
+hyper = { version = "1", features = ["server", "http1"], optional = true }
+hyper-util = { version = "0.1", features = ["tokio", "service"], optional = true }
+rand = { version = "0.8", optional = true }
+rcgen = { version = "0.13", default-features = false, features = ["crypto", "pem", "aws_lc_rs", "x509-parser"], optional = true }
+rumqttc = { version = "0.25", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = { version = "0.10", optional = true }
+thiserror = "2"
+time = { version = "0.3", optional = true }
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12"], optional = true }
+uuid = { version = "1", features = ["v4"] }
+valetudo-protocols = { path = "../protocols", default-features = false }
+valetudo-robot = { path = "../robot", default-features = false }
+
+[dev-dependencies]
+valetudo-robot = { path = "../robot", default-features = false, features = ["simulator"] }
+tokio = { version = "1", features = ["test-util"] }
+tower = { version = "0.5", features = ["util"] }
+
+[workspace]
+
+[[test]]
+name = "session"
+required-features = ["roborock", "dreame", "viomi"]
+
+[[test]]
+name = "web"
+required-features = ["roborock"]
+
+[[test]]
+name = "midea"
+required-features = ["midea"]

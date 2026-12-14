@@ -1,0 +1,1 @@
+{"availableConsumables":[{"type":"brush","subType":"main","unit":"minutes","maxValue":60},{"type":"brush","subType":"side_right","unit":"minutes","maxValue":30},{"type":"filter","subType":"main","unit":"minutes","maxValue":10},{"type":"cleaning","subType":"sensor","unit":"minutes","maxValue":5},{"type":"mop","subType":"main","unit":"percent","maxValue":1}]}

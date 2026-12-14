@@ -1,0 +1,37 @@
+[package]
+name = "valetudo-protocols"
+edition = "2024"
+version = "0.1.0"
+publish = false
+license = "Apache-2.0"
+
+[features]
+default = ["roborock", "dreame", "viomi", "midea"]
+roborock = ["dep:aes", "dep:cbc", "dep:md-5"]
+dreame = ["dep:aes", "dep:cbc", "dep:md-5", "dep:uuid", "dep:base64", "dep:regex"]
+viomi = ["dep:aes", "dep:cbc", "dep:md-5"]
+midea = ["dep:uuid", "dep:base64"]
+
+[dependencies]
+regex = { version = "1", optional = true }
+uuid = { version = "1", features = ["v5"], optional = true }
+aes = { version = "0.8", optional = true }
+cbc = { version = "0.1", features = ["alloc"], optional = true }
+md-5 = { version = "0.10", optional = true }
+flate2 = "1"
+base64 = { version = "0.22", optional = true }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+
+[dev-dependencies]
+hex = "0.4"
+
+[workspace]
+
+[[test]]
+name = "maps"
+required-features = ["roborock", "dreame", "viomi", "midea"]
+
+[[test]]
+name = "packets"
+required-features = ["roborock", "midea"]

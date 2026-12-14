@@ -1,0 +1,14 @@
+<p>Map annotations are the generic concept to house any kind of &quot;there is something on the map the robot needs to be aware of, which might not be reliably auto-determined&quot;.
+For example, depending on firmware support, that could be a passable threshold, a curtain, a ramp or similar.</p>
+<p>These things existing in the map make the firmware behave differently in some way relating to the location they're at.
+It might then take a specific path or trust its obstacle avoidance less or really anything like that.</p>
+<p>Specifically:</p>
+<h4>Thresholds</h4>
+<p>Thresholds hint the firmware that the obstacle it is seeing is actually something it can cross if it just tries harder.
+Without the annotation, it might not realize that it can.</p>
+<h4>Ramps</h4>
+<p>Ramps hint the firmware that there is a working dedicated path to take to reach a specific area.
+Without the annotation, it might not realize that it exists.</p>
+<h4>Curtains</h4>
+<p>Curtains hint the firmware that the obstacle it is looking at actually isn't one and that it can just drive into it.
+Without the annotation, it doesn't realize that that is the case.</p>

@@ -1,0 +1,74 @@
+// Exercise the real checkout's React dialog, including its local state,
+// MUI menu handling and validation. Only the query snapshots are supplied.
+import assert from "node:assert/strict";
+import {Window} from "happy-dom";
+import React from "react";
+import {setTimeout as sleep} from "node:timers/promises";
+import {scheduleReference} from "./controls-reference.mjs";
+import {waitFor} from "./environment.mjs";
+
+export async function originalDialog(data,template){
+    globalThis.window=new Window({width:1200,height:800});
+    globalThis.document=window.document;
+    for(const key of ["DocumentFragment","Element","Node","HTMLElement","MutationObserver","HTMLInputElement","Event","MouseEvent","getComputedStyle","requestAnimationFrame","cancelAnimationFrame"]){
+        globalThis[key]=window[key];
+    }
+    const {createRoot}=await import("react-dom/client");
+    const oracle=scheduleReference(data);
+    const host=document.body.appendChild(document.createElement("div"));
+    const root=createRoot(host);
+    const all=selector=>[...document.querySelectorAll(selector)];
+    const click=async el=>{el.click();await sleep(25)};
+    const fill=async(el,value)=>{
+        // Use the native setter so React observes the same input event as typing.
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(el,value);
+        el.dispatchEvent(new Event("input",{bubbles:true}));
+        el.dispatchEvent(new Event("change",{bubbles:true}));
+        await sleep(25);
+    };
+    const choose=async(index,label)=>{
+        const menu=all('[role="combobox"]')[index];
+        menu.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,button:0}));
+        const choice=()=>all("[role=option]").find(node=>node.textContent===label);
+        await waitFor(choice);
+        await click(choice());
+        await waitFor(()=>!document.querySelector("[role=listbox]"));
+    };
+    const save=()=>all("button").find(node=>node.textContent==="Save");
+    let submitted;
+    try{
+        root.render(React.createElement(oracle.Editor,{
+            timerInLocalTime:structuredClone(template),timerProperties:data["/timers/properties"],
+            onSave:timer=>{submitted=timer},onCancel:()=>assert.fail("Unexpected cancel")
+        }));
+        await waitFor(()=>save()&&!save().disabled);
+        const checkboxes=()=>all("input[type=checkbox]");
+        await click(checkboxes()[0]);
+        await fill(all("input")[1],"Early <kitchen> & dining room");
+        await click(all("[aria-label=Sunday]")[0]);
+        await fill(all("input[type=time]")[0],"00:01");
+        await click(checkboxes()[1]);
+        await choose(0,"High");
+        await choose(1,"Medium");
+        await click(checkboxes()[2]);
+        await click(checkboxes()[3]);
+        await choose(2,"Vacuum then Mop");
+        await click(checkboxes()[1]);
+        await click(checkboxes()[1]);
+        await choose(3,"Segment cleanup");
+        assert.ok(save().disabled);
+        await choose(4,"2 Iterations");
+        await click(checkboxes()[4]);
+        await click(all("[aria-label=add]")[1]);
+        assert.ok(!save().disabled);
+        await click(all("[aria-label=add]")[0]);
+        await click(all("[aria-label=remove]")[0]);
+        await click(all("[aria-label=add]")[0]);
+        await click(save());
+        await waitFor(()=>submitted);
+        return {oracle,expected:oracle.convertTimer(submitted,new Date().getTimezoneOffset())};
+    }finally{
+        root.unmount();
+        await window.happyDOM.close();
+    }
+}

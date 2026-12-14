@@ -1,0 +1,533 @@
+[
+  {
+    "name": "MapData",
+    "label": "Map data",
+    "kind": "Map",
+    "properties": [
+      {
+        "name": "map-data",
+        "label": "Raw map data",
+        "datatype": "string",
+        "format": "json, but deflated"
+      },
+      {
+        "name": "segments",
+        "label": "Map segments",
+        "datatype": "string",
+        "format": "json"
+      },
+      {
+        "name": "map-data-hass",
+        "label": "Raw map data for Home Assistant",
+        "datatype": "string"
+      }
+    ]
+  },
+  {
+    "name": "ValetudoEvents",
+    "label": "Valetudo Events",
+    "kind": "Events",
+    "properties": [
+      {
+        "name": "valetudo_events",
+        "label": "Events",
+        "datatype": "string",
+        "format": "json"
+      },
+      {
+        "name": "valetudo_events/interact",
+        "label": "Interact with Events",
+        "datatype": "string",
+        "format": "json",
+        "settable": true,
+        "command": true
+      }
+    ]
+  },
+  {
+    "name": "BasicControlCapability",
+    "label": "Basic control",
+    "kind": "Capability",
+    "properties": [
+      {
+        "name": "operation",
+        "label": "Operation",
+        "datatype": "enum",
+        "format": "START,STOP,PAUSE,HOME",
+        "settable": true,
+        "command": true
+      }
+    ]
+  },
+  {
+    "name": "CarpetModeControlCapability",
+    "label": "Carpet Mode",
+    "kind": "Capability",
+    "optional": true,
+    "properties": [
+      {
+        "name": "enabled",
+        "label": "Carpet Mode",
+        "datatype": "enum",
+        "format": "ON,OFF",
+        "settable": true
+      }
+    ]
+  },
+  {
+    "name": "ConsumableMonitoringCapability",
+    "label": "Consumables monitoring",
+    "kind": "Capability",
+    "optional": true,
+    "properties": [
+      {
+        "name": "brush-main",
+        "label": "Main Brush",
+        "datatype": "integer"
+      },
+      {
+        "name": "brush-main/reset",
+        "label": "Reset the consumable",
+        "datatype": "enum",
+        "format": "PERFORM",
+        "settable": true,
+        "command": true
+      },
+      {
+        "name": "brush-side_right",
+        "label": "Right Brush",
+        "datatype": "integer"
+      },
+      {
+        "name": "brush-side_right/reset",
+        "label": "Reset the consumable",
+        "datatype": "enum",
+        "format": "PERFORM",
+        "settable": true,
+        "command": true
+      },
+      {
+        "name": "filter-main",
+        "label": "Main Filter",
+        "datatype": "integer"
+      },
+      {
+        "name": "filter-main/reset",
+        "label": "Reset the consumable",
+        "datatype": "enum",
+        "format": "PERFORM",
+        "settable": true,
+        "command": true
+      },
+      {
+        "name": "cleaning-sensor",
+        "label": "Sensor Cleaning",
+        "datatype": "integer"
+      },
+      {
+        "name": "cleaning-sensor/reset",
+        "label": "Reset the consumable",
+        "datatype": "enum",
+        "format": "PERFORM",
+        "settable": true,
+        "command": true
+      },
+      {
+        "name": "mop-main",
+        "label": "Main Mop",
+        "datatype": "integer",
+        "format": "0:100",
+        "unit": "%"
+      },
+      {
+        "name": "mop-main/reset",
+        "label": "Reset the consumable",
+        "datatype": "enum",
+        "format": "PERFORM",
+        "settable": true,
+        "command": true
+      }
+    ]
+  },
+  {
+    "name": "FanSpeedControlCapability",
+    "label": "Fan control",
+    "kind": "Capability",
+    "properties": [
+      {
+        "name": "preset",
+        "label": "Fan",
+        "datatype": "enum",
+        "format": "off,min,low,medium,high,turbo,max",
+        "settable": true
+      }
+    ]
+  },
+  {
+    "name": "WaterUsageControlCapability",
+    "label": "Water control",
+    "kind": "Capability",
+    "properties": [
+      {
+        "name": "preset",
+        "label": "Water",
+        "datatype": "enum",
+        "format": "off,min,low,medium,high,max",
+        "settable": true
+      }
+    ]
+  },
+  {
+    "name": "SpeakerVolumeControlCapability",
+    "label": "Speaker volume control",
+    "kind": "Capability",
+    "optional": true,
+    "properties": [
+      {
+        "name": "value",
+        "label": "Speaker volume",
+        "datatype": "integer",
+        "format": "0:100",
+        "settable": true
+      }
+    ]
+  },
+  {
+    "name": "KeyLockCapability",
+    "label": "Lock Keys",
+    "kind": "Capability",
+    "optional": true,
+    "properties": [
+      {
+        "name": "enabled",
+        "label": "Lock Keys",
+        "datatype": "enum",
+        "format": "ON,OFF",
+        "settable": true
+      }
+    ]
+  },
+  {
+    "name": "ObstacleAvoidanceControlCapability",
+    "label": "Obstacle Avoidance",
+    "kind": "Capability",
+    "optional": true,
+    "properties": [
+      {
+        "name": "enabled",
+        "label": "Obstacle Avoidance",
+        "datatype": "enum",
+        "format": "ON,OFF",
+        "settable": true
+      }
+    ]
+  },
+  {
+    "name": "LocateCapability",
+    "label": "Locate",
+    "kind": "Capability",
+    "properties": [
+      {
+        "name": "locate",
+        "label": "Locate",
+        "datatype": "enum",
+        "format": "PERFORM",
+        "settable": true,
+        "command": true
+      }
+    ]
+  },
+  {
+    "name": "WifiConfigurationCapability",
+    "label": "Wi-Fi configuration",
+    "kind": "Capability",
+    "properties": [
+      {
+        "name": "ssid",
+        "label": "Wireless network",
+        "datatype": "string"
+      },
+      {
+        "name": "ips",
+        "label": "IP addresses",
+        "datatype": "string"
+      },
+      {
+        "name": "frequency",
+        "label": "Frequency",
+        "datatype": "string"
+      },
+      {
+        "name": "signal",
+        "label": "Signal",
+        "datatype": "integer",
+        "unit": "dBm"
+      }
+    ]
+  },
+  {
+    "name": "GoToLocationCapability",
+    "label": "Go to location",
+    "kind": "Capability",
+    "properties": [
+      {
+        "name": "go",
+        "label": "Go to location",
+        "datatype": "string",
+        "format": "same json as the REST interface",
+        "settable": true,
+        "command": true
+      }
+    ]
+  },
+  {
+    "name": "MapSegmentationCapability",
+    "label": "Segment cleaning",
+    "kind": "Capability",
+    "properties": [
+      {
+        "name": "clean",
+        "label": "Clean segments",
+        "datatype": "string",
+        "format": "same json as the REST interface",
+        "settable": true,
+        "command": true
+      }
+    ]
+  },
+  {
+    "name": "ZoneCleaningCapability",
+    "label": "Zone cleaning",
+    "kind": "Capability",
+    "properties": [
+      {
+        "name": "start",
+        "label": "Start zoned cleaning",
+        "datatype": "string",
+        "format": "same json as the REST interface",
+        "settable": true,
+        "command": true
+      }
+    ]
+  },
+  {
+    "name": "AutoEmptyDockManualTriggerCapability",
+    "label": "Auto Empty Dock Manual Trigger",
+    "kind": "Capability",
+    "properties": [
+      {
+        "name": "trigger",
+        "label": "Auto Empty Dock Manual Trigger",
+        "datatype": "enum",
+        "format": "PERFORM",
+        "settable": true,
+        "command": true
+      }
+    ]
+  },
+  {
+    "name": "CurrentStatisticsCapability",
+    "label": "Current Statistics",
+    "kind": "Capability",
+    "optional": true,
+    "properties": [
+      {
+        "name": "time",
+        "label": "Current Statistics Time",
+        "datatype": "integer",
+        "unit": "s"
+      },
+      {
+        "name": "area",
+        "label": "Current Statistics Area",
+        "datatype": "integer",
+        "unit": "cm²"
+      }
+    ]
+  },
+  {
+    "name": "TotalStatisticsCapability",
+    "label": "Total Statistics",
+    "kind": "Capability",
+    "optional": true,
+    "properties": [
+      {
+        "name": "time",
+        "label": "Total Statistics Time",
+        "datatype": "integer",
+        "unit": "s"
+      },
+      {
+        "name": "area",
+        "label": "Total Statistics Area",
+        "datatype": "integer",
+        "unit": "cm²"
+      },
+      {
+        "name": "count",
+        "label": "Total Statistics Count",
+        "datatype": "integer",
+        "unit": "#"
+      }
+    ]
+  },
+  {
+    "name": "OperationModeControlCapability",
+    "label": "Mode control",
+    "kind": "Capability",
+    "properties": [
+      {
+        "name": "preset",
+        "label": "Mode",
+        "datatype": "enum",
+        "format": "mop,vacuum,vacuum_and_mop,vacuum_then_mop",
+        "settable": true
+      }
+    ]
+  },
+  {
+    "name": "PetObstacleAvoidanceControlCapability",
+    "label": "Pet Obstacle Avoidance",
+    "kind": "Capability",
+    "optional": true,
+    "properties": [
+      {
+        "name": "enabled",
+        "label": "Pet Obstacle Avoidance",
+        "datatype": "enum",
+        "format": "ON,OFF",
+        "settable": true
+      }
+    ]
+  },
+  {
+    "name": "CarpetSensorModeControlCapability",
+    "label": "Carpet Sensor Mode",
+    "kind": "Capability",
+    "optional": true,
+    "properties": [
+      {
+        "name": "mode",
+        "label": "Carpet Sensor Mode",
+        "datatype": "enum",
+        "format": "lift,avoid,off",
+        "settable": true
+      }
+    ]
+  },
+  {
+    "name": "AttachmentStateAttribute",
+    "label": "Attachment state",
+    "kind": "Status",
+    "properties": [
+      {
+        "name": "dustbin",
+        "label": "Dust bin",
+        "datatype": "boolean"
+      },
+      {
+        "name": "watertank",
+        "label": "Water tank",
+        "datatype": "boolean"
+      },
+      {
+        "name": "mop",
+        "label": "Mop",
+        "datatype": "boolean"
+      }
+    ]
+  },
+  {
+    "name": "DockComponentStateAttribute",
+    "label": "Dock Component state",
+    "kind": "Status",
+    "properties": [
+      {
+        "name": "water_tank_clean",
+        "label": "Freshwater",
+        "datatype": "enum",
+        "format": "ok,missing,empty,full,unknown"
+      },
+      {
+        "name": "water_tank_dirty",
+        "label": "Wastewater",
+        "datatype": "enum",
+        "format": "ok,missing,empty,full,unknown"
+      },
+      {
+        "name": "detergent",
+        "label": "Detergent",
+        "datatype": "enum",
+        "format": "ok,missing,empty,full,unknown"
+      },
+      {
+        "name": "dustbag",
+        "label": "Dustbag",
+        "datatype": "enum",
+        "format": "ok,missing,empty,full,unknown"
+      }
+    ]
+  },
+  {
+    "name": "StatusStateAttribute",
+    "label": "Vacuum status",
+    "kind": "Status",
+    "properties": [
+      {
+        "name": "status",
+        "label": "Status",
+        "datatype": "enum",
+        "format": "error,docked,idle,returning,cleaning,paused,manual_control,moving"
+      },
+      {
+        "name": "flag",
+        "label": "Status flag",
+        "datatype": "enum",
+        "format": "none,zone,segment,spot,target,resumable,mapping"
+      },
+      {
+        "name": "error_description",
+        "label": "Error description",
+        "datatype": "string"
+      },
+      {
+        "name": "error",
+        "label": "Robot Error",
+        "datatype": "string",
+        "format": "json"
+      }
+    ]
+  },
+  {
+    "name": "BatteryStateAttribute",
+    "label": "Battery state",
+    "kind": "Status",
+    "properties": [
+      {
+        "name": "level",
+        "label": "Battery level",
+        "datatype": "integer",
+        "unit": "%"
+      },
+      {
+        "name": "status",
+        "label": "Battery status",
+        "datatype": "enum",
+        "format": "none,charging,discharging,charged"
+      }
+    ]
+  },
+  {
+    "name": "DockStatusStateAttribute",
+    "label": "Dock state",
+    "kind": "Status",
+    "properties": [
+      {
+        "name": "status",
+        "label": "Status",
+        "datatype": "enum",
+        "format": "error,idle,pause,emptying,cleaning,drying"
+      }
+    ]
+  }
+]

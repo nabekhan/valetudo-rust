@@ -1,0 +1,58 @@
+[package]
+name = "valetudo"
+version = "2026.10.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+description = "Local Valetudo HTTP service and robot runtime"
+
+[features]
+default = ["universal"]
+universal = ["roborock", "dreame", "viomi", "midea", "simulator"]
+roborock = ["valetudo-robot/roborock", "valetudo-mqtt/roborock", "valetudo-services/roborock", "valetudo-drivers/roborock"]
+dreame = ["valetudo-robot/dreame", "valetudo-mqtt/dreame", "valetudo-services/dreame", "valetudo-drivers/dreame"]
+viomi = ["valetudo-robot/viomi", "valetudo-mqtt/viomi", "valetudo-services/viomi", "valetudo-drivers/viomi"]
+midea = ["valetudo-robot/midea", "valetudo-mqtt/midea", "valetudo-services/midea", "valetudo-drivers/midea"]
+simulator = ["valetudo-robot/simulator", "valetudo-mqtt/simulator", "valetudo-services/simulator"]
+replay = ["simulator"]
+
+[dependencies]
+hyper = { version = "1", features = ["client", "server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio", "service"] }
+http-body-util = "0.1"
+percent-encoding = "2"
+futures-core = "0.3"
+httpdate = "1"
+http-range-header = "0.4"
+tokio-util = { version = "0.7", features = ["io"] }
+uuid = "1"
+axum = "0.8"
+async-stream = "0.3"
+async-compression = { version = "0.4", features = ["tokio", "brotli", "gzip", "zlib"] }
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.10"
+simple-dns = "0.11"
+subtle = "2"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "fs", "io-util", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+tower-http = { version = "0.6", features = ["fs", "compression-gzip", "compression-br", "compression-deflate"] }
+valetudo-drivers = { path = "../drivers", default-features = false }
+valetudo-robot = { path = "../robot", default-features = false }
+valetudo-services = { path = "../services", default-features = false }
+valetudo-mqtt = { path = "../mqtt", default-features = false }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+bytes = "1"
+rcgen = { version = "0.13", default-features = false, features = ["crypto", "pem", "aws_lc_rs"] }
+rumqttc = { version = "0.25", default-features = false }
+tokio-rustls = { version = "0.26", default-features = false }
+valetudo-protocols = { path = "../protocols", default-features = false }
+tower = { version = "0.5", features = ["util"] }
+
+[workspace]

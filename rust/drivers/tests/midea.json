@@ -1,0 +1,4915 @@
+{
+  "MideaE20EvoPlusValetudoRobot": {
+    "initial": [
+      {
+        "__class": "AttachmentStateAttribute",
+        "metaData": {},
+        "type": "mop",
+        "attached": false
+      },
+      {
+        "__class": "DockStatusStateAttribute",
+        "metaData": {},
+        "value": "idle"
+      }
+    ],
+    "caps": [
+      "CurrentStatisticsCapability",
+      "SpeakerTestCapability",
+      "FanSpeedControlCapability",
+      "OperationModeControlCapability",
+      "WaterUsageControlCapability",
+      "MapSegmentRenameCapability",
+      "PersistentMapControlCapability",
+      "BasicControlCapability",
+      "CarpetModeControlCapability",
+      "CombinedVirtualRestrictionsCapability",
+      "DoNotDisturbCapability",
+      "KeyLockCapability",
+      "LocateCapability",
+      "MapSegmentEditCapability",
+      "MapSegmentationCapability",
+      "SpeakerVolumeControlCapability",
+      "ZoneCleaningCapability",
+      "MappingPassCapability",
+      "MapResetCapability",
+      "AutoEmptyDockManualTriggerCapability",
+      "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "AutoEmptyDockAutoEmptyDurationControlCapability"
+    ],
+    "steps": [
+      {
+        "data": {
+          "battery_percent": 81,
+          "work_status": 2,
+          "fan_level": 4,
+          "water_level": 2,
+          "mopMode": 0,
+          "elevator_switch": true,
+          "station_work_status": 4,
+          "has_mop": true,
+          "job_state": 1
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 81,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "cleaning",
+            "flag": "none"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 77
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 77,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "idle",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 100
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "docked",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 16,
+          "station_error_code": 106
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "emptying"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "unknown",
+                "level": "unknown"
+              },
+              "subsystem": "unknown",
+              "message": "Unknown error 3-106",
+              "vendorErrorCode": "3-106"
+            }
+          }
+        ],
+        "events": [
+          "Unknown error 3-106",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 152
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "emptying"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "unknown",
+                "level": "unknown"
+              },
+              "subsystem": "unknown",
+              "message": "Unknown error 3-152",
+              "vendorErrorCode": "3-152"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 13
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "emptying"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Auto-Empty Dock dust bag full or dust duct clogged",
+              "vendorErrorCode": "3-13"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 11,
+          "error_type": 1,
+          "error_desc": 2,
+          "station_error_code": 0
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "transient",
+                "level": "error"
+              },
+              "subsystem": "core",
+              "message": "Wheel lost floor contact",
+              "vendorErrorCode": "1-2"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "error_desc": 255
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "unknown",
+                "level": "unknown"
+              },
+              "subsystem": "unknown",
+              "message": "Unknown error 1-255",
+              "vendorErrorCode": "1-255"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 6,
+          "job_state": 0,
+          "station_work_status": 50
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "docked",
+            "flag": "none"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 5,
+          "fan_level": 2,
+          "water_level": 1,
+          "elevator_switch": false,
+          "mopMode": 3
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": false
+            },
+            "type": "operation_mode",
+            "value": "vacuum"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "fan_speed",
+            "value": "medium"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 1
+            },
+            "type": "water_grade",
+            "value": "low"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "idle",
+            "flag": "none"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      }
+    ]
+  },
+  "MideaE20PlusValetudoRobot": {
+    "initial": [
+      {
+        "__class": "AttachmentStateAttribute",
+        "metaData": {},
+        "type": "mop",
+        "attached": false
+      },
+      {
+        "__class": "DockStatusStateAttribute",
+        "metaData": {},
+        "value": "idle"
+      }
+    ],
+    "caps": [
+      "CurrentStatisticsCapability",
+      "SpeakerTestCapability",
+      "FanSpeedControlCapability",
+      "OperationModeControlCapability",
+      "WaterUsageControlCapability",
+      "MapSegmentRenameCapability",
+      "PersistentMapControlCapability",
+      "BasicControlCapability",
+      "CarpetModeControlCapability",
+      "CombinedVirtualRestrictionsCapability",
+      "DoNotDisturbCapability",
+      "KeyLockCapability",
+      "LocateCapability",
+      "MapSegmentEditCapability",
+      "MapSegmentationCapability",
+      "SpeakerVolumeControlCapability",
+      "ZoneCleaningCapability",
+      "MappingPassCapability",
+      "MapResetCapability",
+      "AutoEmptyDockManualTriggerCapability",
+      "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "AutoEmptyDockAutoEmptyDurationControlCapability"
+    ],
+    "steps": [
+      {
+        "data": {
+          "battery_percent": 81,
+          "work_status": 2,
+          "fan_level": 4,
+          "water_level": 2,
+          "mopMode": 0,
+          "elevator_switch": true,
+          "station_work_status": 4,
+          "has_mop": true,
+          "job_state": 1
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 81,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "cleaning",
+            "flag": "none"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 77
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 77,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "idle",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 100
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "docked",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 16,
+          "station_error_code": 106
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "emptying"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "unknown",
+                "level": "unknown"
+              },
+              "subsystem": "unknown",
+              "message": "Unknown error 3-106",
+              "vendorErrorCode": "3-106"
+            }
+          }
+        ],
+        "events": [
+          "Unknown error 3-106",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 152
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "emptying"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "unknown",
+                "level": "unknown"
+              },
+              "subsystem": "unknown",
+              "message": "Unknown error 3-152",
+              "vendorErrorCode": "3-152"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 13
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "emptying"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Auto-Empty Dock dust bag full or dust duct clogged",
+              "vendorErrorCode": "3-13"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 11,
+          "error_type": 1,
+          "error_desc": 2,
+          "station_error_code": 0
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "transient",
+                "level": "error"
+              },
+              "subsystem": "core",
+              "message": "Wheel lost floor contact",
+              "vendorErrorCode": "1-2"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "error_desc": 255
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "unknown",
+                "level": "unknown"
+              },
+              "subsystem": "unknown",
+              "message": "Unknown error 1-255",
+              "vendorErrorCode": "1-255"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 6,
+          "job_state": 0,
+          "station_work_status": 50
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": true
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "docked",
+            "flag": "none"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 5,
+          "fan_level": 2,
+          "water_level": 1,
+          "elevator_switch": false,
+          "mopMode": 3
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "idle"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": false
+            },
+            "type": "operation_mode",
+            "value": "vacuum"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "fan_speed",
+            "value": "medium"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 1
+            },
+            "type": "water_grade",
+            "value": "low"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "idle",
+            "flag": "none"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      }
+    ]
+  },
+  "MideaJ12UltraValetudoRobot": {
+    "initial": [
+      {
+        "__class": "AttachmentStateAttribute",
+        "metaData": {},
+        "type": "mop",
+        "attached": false
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "water_tank_clean",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "water_tank_dirty",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "dustbag",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockStatusStateAttribute",
+        "metaData": {},
+        "value": "idle"
+      }
+    ],
+    "caps": [
+      "CurrentStatisticsCapability",
+      "SpeakerTestCapability",
+      "FanSpeedControlCapability",
+      "OperationModeControlCapability",
+      "WaterUsageControlCapability",
+      "LocateCapability",
+      "BasicControlCapability",
+      "DoNotDisturbCapability",
+      "SpeakerVolumeControlCapability",
+      "MapResetCapability",
+      "MappingPassCapability",
+      "MapSegmentEditCapability",
+      "MapSegmentationCapability",
+      "ZoneCleaningCapability",
+      "CombinedVirtualRestrictionsCapability",
+      "KeyLockCapability",
+      "AutoEmptyDockManualTriggerCapability",
+      "MopDockCleanManualTriggerCapability",
+      "MopDockDryManualTriggerCapability",
+      "MopDockMopAutoDryingControlCapability",
+      "MapSegmentRenameCapability",
+      "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "CarpetModeControlCapability",
+      "CarpetSensorModeControlCapability",
+      "MopTwistControlCapability",
+      "MopDockMopDryingTimeControlCapability",
+      "AutoEmptyDockAutoEmptyDurationControlCapability",
+      "QuirksCapability"
+    ],
+    "steps": [
+      {
+        "data": {
+          "battery_percent": 81,
+          "work_status": 2,
+          "fan_level": 4,
+          "water_level": 2,
+          "mopMode": 0,
+          "elevator_switch": true,
+          "station_work_status": 4,
+          "has_mop": true,
+          "job_state": 1
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 81,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "docked",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 77
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 77,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "moving",
+            "flag": "mapping"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 100
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "moving",
+            "flag": "mapping"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 16,
+          "station_error_code": 106
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "empty"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Mop Dock Clean Water Tank empty or not installed",
+              "vendorErrorCode": "3-106"
+            }
+          }
+        ],
+        "events": [
+          "Mop Dock Clean Water Tank empty or not installed",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 152
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "full"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Mop Dock Wastewater Tank full or not installed",
+              "vendorErrorCode": "3-152"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 13
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "full"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Auto-Empty Dock dust bag full or dust duct clogged",
+              "vendorErrorCode": "3-13"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 9,
+          "error_type": 1,
+          "error_desc": 2,
+          "station_error_code": 0
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "transient",
+                "level": "error"
+              },
+              "subsystem": "core",
+              "message": "Wheel lost floor contact",
+              "vendorErrorCode": "1-2"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "error_desc": 255
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "unknown",
+                "level": "unknown"
+              },
+              "subsystem": "unknown",
+              "message": "Unknown error 1-255",
+              "vendorErrorCode": "1-255"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 6,
+          "job_state": 0,
+          "station_work_status": 50
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "pause"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "paused",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 5,
+          "fan_level": 2,
+          "water_level": 1,
+          "elevator_switch": false,
+          "mopMode": 3
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "pause"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "fan_speed",
+            "value": "medium"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 3
+            },
+            "type": "operation_mode",
+            "value": "vacuum_then_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 1
+            },
+            "type": "water_grade",
+            "value": "low"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "cleaning",
+            "flag": "none"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      }
+    ]
+  },
+  "MideaJ15MaxUltraValetudoRobot": {
+    "initial": [
+      {
+        "__class": "AttachmentStateAttribute",
+        "metaData": {},
+        "type": "mop",
+        "attached": false
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "water_tank_clean",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "water_tank_dirty",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "dustbag",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockStatusStateAttribute",
+        "metaData": {},
+        "value": "idle"
+      }
+    ],
+    "caps": [
+      "CurrentStatisticsCapability",
+      "SpeakerTestCapability",
+      "FanSpeedControlCapability",
+      "OperationModeControlCapability",
+      "WaterUsageControlCapability",
+      "LocateCapability",
+      "BasicControlCapability",
+      "DoNotDisturbCapability",
+      "SpeakerVolumeControlCapability",
+      "MapResetCapability",
+      "MappingPassCapability",
+      "MapSegmentEditCapability",
+      "MapSegmentationCapability",
+      "ZoneCleaningCapability",
+      "CombinedVirtualRestrictionsCapability",
+      "KeyLockCapability",
+      "AutoEmptyDockManualTriggerCapability",
+      "MopDockCleanManualTriggerCapability",
+      "MopDockDryManualTriggerCapability",
+      "MopDockMopAutoDryingControlCapability",
+      "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "MopExtensionControlCapability",
+      "CameraLightControlCapability",
+      "ObstacleAvoidanceControlCapability",
+      "MopDockMopWashTemperatureControlCapability",
+      "CarpetSensorModeControlCapability",
+      "PetObstacleAvoidanceControlCapability",
+      "MopTwistControlCapability",
+      "MopExtensionFurnitureLegHandlingControlCapability",
+      "CollisionAvoidantNavigationControlCapability",
+      "CarpetModeControlCapability",
+      "MapSegmentMaterialControlCapability",
+      "CleanRouteControlCapability",
+      "MopDockMopDryingTimeControlCapability",
+      "AutoEmptyDockAutoEmptyDurationControlCapability",
+      "ObstacleImagesCapability",
+      "DuststreamingCapability",
+      "MapSegmentRenameCapability",
+      "QuirksCapability"
+    ],
+    "steps": [
+      {
+        "data": {
+          "battery_percent": 81,
+          "work_status": 2,
+          "fan_level": 4,
+          "water_level": 115,
+          "mopMode": 0,
+          "elevator_switch": true,
+          "station_work_status": 4,
+          "has_mop": true,
+          "job_state": 1
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 81,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "docked",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 77
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 77,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "moving",
+            "flag": "mapping"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 100
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "moving",
+            "flag": "mapping"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 16,
+          "station_error_code": 106
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "empty"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Mop Dock Clean Water Tank empty or not installed",
+              "vendorErrorCode": "3-106"
+            }
+          }
+        ],
+        "events": [
+          "Mop Dock Clean Water Tank empty or not installed",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 152
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "full"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Mop Dock Wastewater Tank full or not installed",
+              "vendorErrorCode": "3-152"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 13
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "full"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Auto-Empty Dock dust bag full or dust duct clogged",
+              "vendorErrorCode": "3-13"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 9,
+          "error_type": 1,
+          "error_desc": 2,
+          "station_error_code": 0
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "transient",
+                "level": "error"
+              },
+              "subsystem": "core",
+              "message": "Wheel lost floor contact",
+              "vendorErrorCode": "1-2"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "error_desc": 255
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "unknown",
+                "level": "unknown"
+              },
+              "subsystem": "unknown",
+              "message": "Unknown error 1-255",
+              "vendorErrorCode": "1-255"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 6,
+          "job_state": 0,
+          "station_work_status": 50
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "pause"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "paused",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 5,
+          "fan_level": 2,
+          "water_level": 1,
+          "elevator_switch": false,
+          "mopMode": 3
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "pause"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "fan_speed",
+            "value": "medium"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 3
+            },
+            "type": "operation_mode",
+            "value": "vacuum_then_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "cleaning",
+            "flag": "none"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      }
+    ]
+  },
+  "MideaJ15ProUltraValetudoRobot": {
+    "initial": [
+      {
+        "__class": "AttachmentStateAttribute",
+        "metaData": {},
+        "type": "mop",
+        "attached": false
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "water_tank_clean",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "water_tank_dirty",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "dustbag",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockStatusStateAttribute",
+        "metaData": {},
+        "value": "idle"
+      }
+    ],
+    "caps": [
+      "CurrentStatisticsCapability",
+      "SpeakerTestCapability",
+      "FanSpeedControlCapability",
+      "OperationModeControlCapability",
+      "WaterUsageControlCapability",
+      "LocateCapability",
+      "BasicControlCapability",
+      "DoNotDisturbCapability",
+      "SpeakerVolumeControlCapability",
+      "MapResetCapability",
+      "MappingPassCapability",
+      "MapSegmentEditCapability",
+      "MapSegmentationCapability",
+      "ZoneCleaningCapability",
+      "CombinedVirtualRestrictionsCapability",
+      "KeyLockCapability",
+      "AutoEmptyDockManualTriggerCapability",
+      "MopDockCleanManualTriggerCapability",
+      "MopDockDryManualTriggerCapability",
+      "MopDockMopAutoDryingControlCapability",
+      "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "MopExtensionControlCapability",
+      "CameraLightControlCapability",
+      "ObstacleAvoidanceControlCapability",
+      "MopDockMopWashTemperatureControlCapability",
+      "CarpetSensorModeControlCapability",
+      "PetObstacleAvoidanceControlCapability",
+      "MopTwistControlCapability",
+      "MopExtensionFurnitureLegHandlingControlCapability",
+      "CollisionAvoidantNavigationControlCapability",
+      "CarpetModeControlCapability",
+      "MapSegmentMaterialControlCapability",
+      "CleanRouteControlCapability",
+      "MopDockMopDryingTimeControlCapability",
+      "AutoEmptyDockAutoEmptyDurationControlCapability",
+      "ObstacleImagesCapability",
+      "DuststreamingCapability",
+      "MapSegmentRenameCapability",
+      "QuirksCapability"
+    ],
+    "steps": [
+      {
+        "data": {
+          "battery_percent": 81,
+          "work_status": 2,
+          "fan_level": 4,
+          "water_level": 115,
+          "mopMode": 0,
+          "elevator_switch": true,
+          "station_work_status": 4,
+          "has_mop": true,
+          "job_state": 1
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 81,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "docked",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 77
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 77,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "moving",
+            "flag": "mapping"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 100
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "moving",
+            "flag": "mapping"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 16,
+          "station_error_code": 106
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "empty"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Mop Dock Clean Water Tank empty or not installed",
+              "vendorErrorCode": "3-106"
+            }
+          }
+        ],
+        "events": [
+          "Mop Dock Clean Water Tank empty or not installed",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 152
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "full"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Mop Dock Wastewater Tank full or not installed",
+              "vendorErrorCode": "3-152"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 13
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "full"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Auto-Empty Dock dust bag full or dust duct clogged",
+              "vendorErrorCode": "3-13"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 9,
+          "error_type": 1,
+          "error_desc": 2,
+          "station_error_code": 0
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "transient",
+                "level": "error"
+              },
+              "subsystem": "core",
+              "message": "Wheel lost floor contact",
+              "vendorErrorCode": "1-2"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "error_desc": 255
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "unknown",
+                "level": "unknown"
+              },
+              "subsystem": "unknown",
+              "message": "Unknown error 1-255",
+              "vendorErrorCode": "1-255"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 6,
+          "job_state": 0,
+          "station_work_status": 50
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "pause"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "paused",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 5,
+          "fan_level": 2,
+          "water_level": 1,
+          "elevator_switch": false,
+          "mopMode": 3
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "pause"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "fan_speed",
+            "value": "medium"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 3
+            },
+            "type": "operation_mode",
+            "value": "vacuum_then_mop"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 115
+            },
+            "type": "water_grade",
+            "value": "medium"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "cleaning",
+            "flag": "none"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      }
+    ]
+  },
+  "MideaJ15UltraValetudoRobot": {
+    "initial": [
+      {
+        "__class": "AttachmentStateAttribute",
+        "metaData": {},
+        "type": "mop",
+        "attached": false
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "water_tank_clean",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "water_tank_dirty",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockComponentStateAttribute",
+        "metaData": {},
+        "type": "dustbag",
+        "value": "unknown"
+      },
+      {
+        "__class": "DockStatusStateAttribute",
+        "metaData": {},
+        "value": "idle"
+      }
+    ],
+    "caps": [
+      "CurrentStatisticsCapability",
+      "SpeakerTestCapability",
+      "FanSpeedControlCapability",
+      "OperationModeControlCapability",
+      "WaterUsageControlCapability",
+      "LocateCapability",
+      "BasicControlCapability",
+      "DoNotDisturbCapability",
+      "SpeakerVolumeControlCapability",
+      "MapResetCapability",
+      "MappingPassCapability",
+      "MapSegmentEditCapability",
+      "MapSegmentationCapability",
+      "ZoneCleaningCapability",
+      "CombinedVirtualRestrictionsCapability",
+      "KeyLockCapability",
+      "AutoEmptyDockManualTriggerCapability",
+      "MopDockCleanManualTriggerCapability",
+      "MopDockDryManualTriggerCapability",
+      "MopDockMopAutoDryingControlCapability",
+      "AutoEmptyDockAutoEmptyIntervalControlCapability",
+      "MopExtensionControlCapability",
+      "CameraLightControlCapability",
+      "ObstacleAvoidanceControlCapability",
+      "MopDockMopWashTemperatureControlCapability",
+      "CarpetSensorModeControlCapability",
+      "PetObstacleAvoidanceControlCapability",
+      "MopTwistControlCapability",
+      "MopExtensionFurnitureLegHandlingControlCapability",
+      "CollisionAvoidantNavigationControlCapability",
+      "CarpetModeControlCapability",
+      "MapSegmentMaterialControlCapability",
+      "CleanRouteControlCapability",
+      "MopDockMopDryingTimeControlCapability",
+      "AutoEmptyDockAutoEmptyDurationControlCapability",
+      "ObstacleImagesCapability",
+      "DuststreamingCapability",
+      "MapSegmentRenameCapability",
+      "QuirksCapability"
+    ],
+    "steps": [
+      {
+        "data": {
+          "battery_percent": 81,
+          "work_status": 2,
+          "fan_level": 4,
+          "water_level": 115,
+          "mopMode": 0,
+          "elevator_switch": true,
+          "station_work_status": 4,
+          "has_mop": true,
+          "job_state": 1
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 81,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "docked",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 77
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 77,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "moving",
+            "flag": "mapping"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 12,
+          "battery_percent": 100
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "unknown"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "moving",
+            "flag": "mapping"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 16,
+          "station_error_code": 106
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "empty"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Mop Dock Clean Water Tank empty or not installed",
+              "vendorErrorCode": "3-106"
+            }
+          }
+        ],
+        "events": [
+          "Mop Dock Clean Water Tank empty or not installed",
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 152
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "full"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Mop Dock Wastewater Tank full or not installed",
+              "vendorErrorCode": "3-152"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "station_error_code": 13
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "full"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "permanent",
+                "level": "warning"
+              },
+              "subsystem": "dock",
+              "message": "Auto-Empty Dock dust bag full or dust duct clogged",
+              "vendorErrorCode": "3-13"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 9,
+          "error_type": 1,
+          "error_desc": 2,
+          "station_error_code": 0
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "transient",
+                "level": "error"
+              },
+              "subsystem": "core",
+              "message": "Wheel lost floor contact",
+              "vendorErrorCode": "1-2"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "error_desc": 255
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "drying"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "error",
+            "flag": "resumable",
+            "error": {
+              "__class": "ValetudoRobotError",
+              "metaData": {},
+              "severity": {
+                "kind": "unknown",
+                "level": "unknown"
+              },
+              "subsystem": "unknown",
+              "message": "Unknown error 1-255",
+              "vendorErrorCode": "1-255"
+            }
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 6,
+          "job_state": 0,
+          "station_work_status": 50
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "pause"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 4
+            },
+            "type": "fan_speed",
+            "value": "min"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 0
+            },
+            "type": "operation_mode",
+            "value": "vacuum_and_mop"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "paused",
+            "flag": "resumable"
+          }
+        ],
+        "events": [
+          "attributes"
+        ]
+      },
+      {
+        "data": {
+          "work_status": 5,
+          "fan_level": 2,
+          "water_level": 1,
+          "elevator_switch": false,
+          "mopMode": 3
+        },
+        "attributes": [
+          {
+            "__class": "AttachmentStateAttribute",
+            "metaData": {},
+            "type": "mop",
+            "attached": true
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_clean",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "water_tank_dirty",
+            "value": "ok"
+          },
+          {
+            "__class": "DockComponentStateAttribute",
+            "metaData": {},
+            "type": "dustbag",
+            "value": "ok"
+          },
+          {
+            "__class": "DockStatusStateAttribute",
+            "metaData": {},
+            "value": "pause"
+          },
+          {
+            "__class": "BatteryStateAttribute",
+            "metaData": {},
+            "level": 100,
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 2
+            },
+            "type": "fan_speed",
+            "value": "medium"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 3
+            },
+            "type": "operation_mode",
+            "value": "vacuum_then_mop"
+          },
+          {
+            "__class": "StatusStateAttribute",
+            "metaData": {},
+            "value": "cleaning",
+            "flag": "none"
+          },
+          {
+            "__class": "PresetSelectionStateAttribute",
+            "metaData": {
+              "rawValue": 1
+            },
+            "type": "water_grade",
+            "value": "low"
+          }
+        ],
+        "events": [
+          "poll",
+          "attributes"
+        ]
+      }
+    ]
+  }
+}

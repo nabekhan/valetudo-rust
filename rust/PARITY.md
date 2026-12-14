@@ -1,0 +1,70 @@
+# Comparing the Rust backend with the original
+
+Run from the repository root with the original Node dependencies, generated
+Midea protobufs, reference frontend build, Python 3, Rust Anything and cached
+Cargo dependencies available. The tests use loopback peers and synthetic data.
+Use a writable Cargo cache and scratch directory. This checkout has a local
+copy of the cache under the app build directory. If that directory is
+cleaned, set `CARGO_HOME` to a populated offline cache and recreate
+`rust/app/target` before setting `TMPDIR`.
+
+```sh
+export CARGO_HOME="$PWD/rust/app/target/parity-cargo"
+export TMPDIR="$PWD/rust/app/target"
+sh rust/checks/backend.sh
+rust-anything obligations . --check
+```
+
+The first command after the exports runs formatting, locked offline tests,
+strict Clippy and local comparison checks. It builds with the replay feature
+for the saved HTTP suite and restores the normal debug executable. The second
+command reports the repository's independent migration gate. As of this
+comparison it exits 1 with 2,484 blockers, comprising 2,478 obligations
+without recorded cases and six families whose enumeration is incomplete.
+The local checks do not bind or attest obligations.
+
+## Focused checks
+
+```sh
+cargo test --offline --locked --manifest-path rust/drivers/Cargo.toml original_telemetry
+cargo test --offline --locked --manifest-path rust/protocols/Cargo.toml --test maps
+cargo test --offline --locked --manifest-path rust/services/Cargo.toml original_scheduler
+cargo build --offline --locked --manifest-path rust/app/Cargo.toml
+python3 -B rust/checks/http_diff.py
+python3 -B rust/checks/map_diff.py
+python3 -B rust/checks/timer_diff.py
+# Camera scenarios also need sh rust/browser/build.sh
+python3 -B rust/checks/camera_diff.py
+python3 -B rust/checks/camera_diff.py recover
+cargo test --offline --locked --manifest-path rust/drivers/Cargo.toml original_multi_property
+python3 -B rust/checks/rejection_diff.py
+```
+
+| Boundary | What is compared |
+| --- | --- |
+| HTTP settings and access | `http_diff.py` compares the original routers with Rust, including malformed private MQTT fields, missing credentials, redaction round trips, Basic Auth parsing, password rotation and authenticated restart. `smoke.py` separately checks the Rust public asset boundary. |
+| [Camera](checks/camera_diff.py) | Run the original Duststreamer manager and Rust supervisor with the same executable and UDP destination. Compare S8 arguments, packet data, refusal on failure and process termination. The optional recover case waits 61 seconds on each runtime and checks a fresh Rust stream after cooldown. The regular suite also exercises the release Wasm viewer. |
+| [MiIO bursts](drivers/tests/session.rs) | The original Roborock and Dreame cloud handlers supply 150 callbacks apiece. Rust receives the same encrypted requests and completes a command before draining the callbacks. The checks preserve a map frame within the Dreame burst and the subsequent connection notification. |
+| [Vendor state](drivers/PORTING.md) | 1,192 successive updates across 12 models. The original JS and Rust each reduce their own state and report events and poll requests. |
+| [Map parsers](protocols/README.md) | 34 original binary samples, 39 damaged variants and 31 incremental Midea updates. Cases distinguish a rejected frame from an ignored one. |
+| [Map uploads](checks/map_diff.py) | Roborock, Dreame and Viomi decode identical uploads on both sides. Each sequence checks the full map, preservation after a bad upload, new nonces, room lists and restrictions. |
+| [Scheduling](services/PORTING.md) | 14 synthetic clock samples plus 46 HTTP and state observations and eight imported timer cases. Seven warnings and errors are compared by level, timer ID and diagnostic prefix. Runtime exception details are excluded. The process check includes the real five-second firmware wait. |
+| [Capability routing](robot/PORTING.md) | 251 captured Express calls and responses, including singleton arrays accepted by the original method lookup tables. |
+| [HTTP failures](checks/rejection_diff.py) | Rust Anything records a fresh 46-request flow twice on JS and replays it on Rust. It includes 43 error responses plus three successful controls. The disposable recording leaves the original 86 saved cases intact. |
+
+## Integration limits
+
+The runtime is native Rust. Node is required for the direct JS comparisons
+in the test suites. A successful comparison establishes the particular
+inputs exercised. It does not establish coverage of every vendor model,
+malformed wire format, firmware version or schedule. The map decoder retains
+a 16 MiB inflation limit. The 3irobotix raw diagnostic API reports a missing
+advertised image while the compressed upload path ignores that frame. The
+scheduler compares job order at dispatch, without assuming completion order
+for concurrent firmware operations. The tests do not contact physical
+robots, change the host clock or exercise real network provisioning.
+
+The debug build includes the fixes. To refresh the independent executable
+with the embedded Rust browser, follow [PACKAGING.md](PACKAGING.md).
+The native package and original npm entry points are unchanged by these
+checks.

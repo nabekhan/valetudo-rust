@@ -1,0 +1,1 @@
+{"manufacturer":"Valetudo","modelName":"MockValetudoRobot","modelDetails":{"supportedAttachments":["dustbin","watertank","mop"],"supportedDockComponents":["water_tank_clean","water_tank_dirty","detergent","dustbag"]},"implementation":"MockValetudoRobot"}

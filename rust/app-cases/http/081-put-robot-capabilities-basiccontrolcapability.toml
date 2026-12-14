@@ -1,0 +1,21 @@
+[request]
+method = "PUT"
+path = "/api/v2/robot/capabilities/BasicControlCapability"
+body = '{"action":"bad-action"}'
+
+[request.headers]
+Content-Type = "application/json"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+content-security-policy = "worker-src 'self';"
+content-type = "text/plain; charset=utf-8"
+etag = "[..]"
+vary = "Accept-Encoding"
+x-castrop = "Rauxel"
+x-cq = "around"
+x-valetudo-commit-id = "8f8ec1e383ffd2d7c6b9073f7799b26e353b3632"
+x-valetudo-version = "2026.10.0"
