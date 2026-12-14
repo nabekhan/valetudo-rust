@@ -611,10 +611,9 @@ async fn run() -> Result<(), Error> {
                 }
                 let file = PathBuf::from(file);
                 browser::separate_settings(&assets, &file)?;
-                let data = serde_json::from_slice(&fs::read(file)?)?;
                 let mut sandbox = Sandbox::production(&config)?;
                 sandbox.transport_file = transport_file;
-                sandbox.device = Some(Arc::new(device::Device::parse(data)?));
+                sandbox.device = Some(Arc::new(device::Device::from_file(&file)?));
                 let services = sandbox.services()?;
                 let cycle = if let Some(dir) = env::var_os("VALETUDO_RECOVERY_DIR") {
                     let dir = PathBuf::from(dir);

@@ -76,6 +76,7 @@ pub(super) struct Device {
     camera: Option<CameraInput>,
     supervisor: Option<Arc<Supervisor>>,
     removed: Arc<AtomicBool>,
+    disabled_marker: Option<std::path::PathBuf>,
 }
 
 impl Device {
@@ -89,6 +90,21 @@ impl Device {
         }
         #[cfg(not(any(feature = "midea", feature = "dreame")))]
         Self::parse_with_sources(value, LinuxWifi::system, LinuxInfo::system)
+    }
+    pub fn from_file(path: &std::path::Path) -> Result<Self, Error> {
+        let mut device = Self::parse(serde_json::from_slice(&std::fs::read(path)?)?)?;
+        if device.camera.is_some() {
+            let mut marker = path.canonicalize()?.into_os_string();
+            marker.push(".camera-disabled");
+            let marker = std::path::PathBuf::from(marker);
+            // A dangling symlink or unreadable marker must never re-enable a camera.
+            match marker.symlink_metadata() {
+                Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+                _ => device.removed.store(true, Ordering::Release),
+            }
+            device.disabled_marker = Some(marker);
+        }
+        Ok(device)
     }
     pub fn parse_fixture(value: Value) -> Result<Self, Error> {
         Self::parse_with_sources(
@@ -193,6 +209,7 @@ impl Device {
             camera: data.camera,
             supervisor,
             removed: Arc::new(AtomicBool::new(false)),
+            disabled_marker: None,
         })
     }
 
@@ -243,6 +260,7 @@ impl Device {
                 supervisor: self.supervisor.clone(),
                 playback: None,
                 removed: self.removed.clone(),
+                disabled_marker: self.disabled_marker.clone(),
             };
             match &mut driver {
                 #[cfg(feature = "dreame")]
@@ -344,6 +362,7 @@ struct CameraSource {
     supervisor: Option<Arc<Supervisor>>,
     playback: Option<tokio::sync::mpsc::Receiver<()>>,
     removed: Arc<AtomicBool>,
+    disabled_marker: Option<std::path::PathBuf>,
 }
 
 impl valetudo_drivers::camera::CameraHost for CameraSource {
@@ -392,6 +411,18 @@ impl valetudo_drivers::camera::CameraHost for CameraSource {
     }
     fn uninstall(&mut self) -> io::Result<()> {
         self.removed.store(true, Ordering::Release);
+        if let Some(path) = &self.disabled_marker {
+            match std::fs::File::create_new(path) {
+                Ok(file) => {
+                    file.sync_all()?;
+                    if let Some(parent) = path.parent() {
+                        std::fs::File::open(parent)?.sync_all()?;
+                    }
+                }
+                Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
+                Err(e) => return Err(e),
+            }
+        }
         Ok(())
     }
 }
@@ -418,4 +449,38 @@ mod tests {
         drop(first);
         assert_eq!(Rooms(device).load().unwrap(), Some(edited));
     }
+}
+
+#[cfg(test)]
+#[test]
+fn camera_kill_survives_device_restart_without_overwriting_a_marker() {
+    use valetudo_drivers::camera::CameraHost;
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("settings.json");
+    std::fs::write(
+        &path,
+        br#"{"files":{},"camera":{"peer":"127.0.0.1:19101","port":19102}}"#,
+    )
+    .unwrap();
+    let boot = || {
+        let d = Device::from_file(&path).unwrap();
+        CameraSource {
+            input: d.camera.unwrap(),
+            socket: None,
+            supervisor: None,
+            playback: None,
+            removed: d.removed,
+            disabled_marker: d.disabled_marker,
+        }
+    };
+    let mut first = boot();
+    assert!(first.installed());
+    first.uninstall().unwrap();
+    assert!(!boot().installed());
+    let marker = dir.path().join("settings.json.camera-disabled");
+    std::fs::write(&marker, "preserve").unwrap();
+    boot().uninstall().unwrap();
+    assert_eq!(std::fs::read_to_string(&marker).unwrap(), "preserve");
+    std::fs::remove_file(marker).unwrap();
+    assert!(boot().installed());
 }

@@ -172,9 +172,11 @@ startup watchdog. After PLAYING, five seconds of silence ends the stream.
 Failure closes viewers and prevents a retry for 60 seconds. Losing the last
 viewer starts a three-minute idle grace period. Rust fires deadlines when
 due. The upstream strict greater-than checks can miss an exact timer boundary.
-A kill or disable stops delivery and marks the helper absent for the rest of
-this run. It leaves the executable intact. Upstream attempts to unlink it.
-Full process restart therefore restores availability if the file remains.
+A kill or disable stops delivery and marks the helper absent. Device mode
+creates an empty `.camera-disabled` marker appended to the canonical device
+filename. The directory must be writable for this to survive a restart.
+To restore access, remove the marker and restart the service. The executable
+stays intact. Fixtures keep this state only for the process lifetime.
 
 After building the UI and app, run `python3 -B rust/checks/camera_diff.py`
 from the repository root. Add `--package` after packaging to check the
