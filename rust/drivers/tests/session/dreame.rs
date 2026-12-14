@@ -162,7 +162,12 @@ async fn original_models_state_and_capabilities() {
     let models = FIXTURE.as_object().unwrap();
     assert_eq!(models.len(), 31);
     let mut tasks = tokio::task::JoinSet::new();
+    // Each model owns multiple UDP sockets and runs on the same Tokio
+    // thread. Bound simultaneous handshakes without extending deadlines.
     for (name, data) in models {
+        if tasks.len() >= 4 {
+            tasks.join_next().await.unwrap().unwrap();
+        }
         tasks.spawn(replay(name, data));
     }
     while let Some(result) = tasks.join_next().await {
