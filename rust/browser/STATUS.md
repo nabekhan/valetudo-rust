@@ -135,6 +135,8 @@ path. The release application has no dependency on it.
 
 ```sh
 sh rust/app/package.sh
+python3 -B rust/checks/browser_vendor.py --package
+python3 -B rust/checks/browser_report.py --begin
 cd rust/browser
 export VALETUDO_TEST_APP="$PWD/../app/target/dist/valetudo"
 npm ci --prefix tests/dom
@@ -151,16 +153,43 @@ for profile in desktop mobile; do
   node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile"
 done
 node tests/simulator.mjs
-# Optional second browser engine
+# Both engines are required for the combined report
 npm install --prefix target/playwright --no-save playwright-core@1.65.2
 node target/playwright/node_modules/playwright-core/cli.js install webkit
 node tests/simulator.mjs --webkit
+for engine in chrome webkit; do
+  node tests/embedded-wifi.mjs "$engine"
+  for view in desktop mobile; do
+    for model in DreameD9ValetudoRobot ViomiV8ValetudoRobot; do
+      node tests/profiles.mjs "$engine" "$view" "$model"
+    done
+  done
+done
 sh tests/dom/run.sh
 node tests/dom/shell.mjs cache
 for scenario in directVideo consent polling; do
   node tests/dom/device.mjs "$scenario"
 done
+python3 -B ../checks/browser_report.py
 ```
+
+The report under `target/browser.json` can be imported into a fresh parity
+journal with `observe`. Run these commands serially and stop on any failure.
+The collector rejects observations older than the start marker and changes
+to the source tree. Its tested revision and content digest identify the run.
+A subsequent commit of the identical files can reuse those observations.
+
+The profile tests replay standalone D9 and V8 capability lists over a
+loopback simulator with synthetic status, presets and timers. They end the
+first attributes stream after START and send the cleaning state on the
+second stream. The report compares controls, menu entries, selected read
+counts, writes and timer navigation. Native S7 and S8 sessions use the
+separate vendor test. The embedded Mock reports HTTP 500 for its Wi-Fi
+status. Both UIs stop after four attempts and offer Reload. The separate
+admin workflow verifies that failure before providing a connected Wi-Fi
+response for the diagnostics and update checks. The paired video sample compares row 41 after an
+HTTP 503 with JSMpeg. The Rust decoder tests also check all 12 full frames
+against independently generated JSMpeg hashes. Map hashes use Skia.
 
 The extra cases use real timers. Cache eviction takes five minutes and
 device polling covers the one-minute statistics and five-minute maintenance

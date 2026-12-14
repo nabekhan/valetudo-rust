@@ -2,7 +2,7 @@
 // not lay out elements, so supply matching CSS canvas boxes to Skia.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {readFile} from "node:fs/promises";
+import {readFile,writeFile} from "node:fs/promises";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {setTimeout as sleep} from "node:timers/promises";
@@ -242,8 +242,10 @@ async function exercise(origin,rust){
         const eye=find('[aria-label="toggle password visibility"]');
         const save=()=>all("main button").find(e=>e.textContent==="Save configuration");
         assert.ok(password.disabled&&save().disabled);
+        const authStates=[password.disabled,save().disabled];
         checkbox.click();
         await until(()=>!password.disabled&&!save().disabled);
+        authStates.push(password.disabled,save().disabled);
         password.focus();
         const down=new w.MouseEvent("mousedown",{bubbles:true,cancelable:true});
         eye.dispatchEvent(down);
@@ -252,6 +254,7 @@ async function exercise(origin,rust){
             eye.click();
             await until(()=>password.type===type);
             assert.equal(doc.activeElement===password,true);
+            authStates.push([password.type,doc.activeElement===password,down.defaultPrevented]);
         }
         find('[aria-label="back"]').click();
         await until(()=>doc.title===connectivity);
@@ -268,7 +271,7 @@ async function exercise(origin,rust){
         assert.equal(view.badge,"4");
         assert.equal(sources.length,2);
         return {view,initial:digest(initial),updated:digest(updated),stats,controls,states,movement,menu,
-            homeRequests,requests:requests.map(r=>r.join(" ")).sort(),connectivity,settings,auth};
+            homeRequests,requests:requests.map(r=>r.join(" ")).sort(),connectivity,settings,auth,authStates};
     }finally{
         await close();
     }
@@ -278,6 +281,13 @@ try{
     const reference=await simulator(original,url=>exercise(url,false));
     const actual=await simulator("target/assets",url=>exercise(url,true));
     assert.deepEqual(actual,reference);
+    const summarize=({view,initial,updated,controls,states,movement,menu,requests,settings,auth,authStates})=>({
+        dimensions:view.dimensions,light:initial,dark:updated,controls,states,mapEvents:movement.length,
+        menu,requests,settings,auth,authStates
+    });
+    await writeFile("target/dom-"+profile+".json",JSON.stringify({
+        original:summarize(reference),rust:summarize(actual)
+    }));
     console.log(profile,actual.view.dimensions,"light and dark RGBA",actual.initial,actual.updated);
     console.log(actual.menu.length,"routes,",actual.requests.length,"API responses,",actual.states,
         actual.movement.length,"map events, controls, settings and back navigation matched");

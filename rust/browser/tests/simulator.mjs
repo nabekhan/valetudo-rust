@@ -1,3 +1,4 @@
+import {press as hit} from "./press.mjs";
 // Real browser comparison. Run from rust/browser with both release UIs built.
 import assert from "node:assert/strict";
 import {writeFile} from "node:fs/promises";
@@ -21,27 +22,7 @@ async function exercise(url,rust,mobile){
             const {data}=await call("Page.captureScreenshot",{format:"png"});
             await writeFile("target/"+name+"-"+page+".png",Buffer.from(data,"base64"));
         };
-        // Hit-test through the compositor. A hidden or obstructed target
-        // must fail even if calling its DOM click() directly would work.
-        const press=async selector=>{
-            const target="document.querySelector("+JSON.stringify(selector)+")";
-            await until(target+'?.matches(":not(:disabled)")');
-            const [x,y]=await evaluate(`(()=>{
-                const node=${target};
-                node.scrollIntoView({block:"nearest"});
-                const rect=node.getBoundingClientRect();
-                return [rect.x+rect.width/2,rect.y+rect.height/2];
-            })()`);
-            await until(target+".contains(document.elementFromPoint("+x+","+y+"))");
-            if(mobile){
-                await call("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x,y}]});
-                await call("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
-            }else{
-                for(const type of ["mousePressed","mouseReleased"]){
-                    await call("Input.dispatchMouseEvent",{type,button:"left",x,y,clickCount:1});
-                }
-            }
-        };
+        const press=selector=>hit({call,evaluate,until},mobile,selector);
         await call("Page.navigate",{url});
         await until('[...document.querySelectorAll("button")].some(b=>b.textContent==="Hide")');
         await evaluate('[...document.querySelectorAll("button")].find(b=>b.textContent==="Hide").click()');
@@ -64,7 +45,11 @@ async function exercise(url,rust,mobile){
             await capture("controls");
         }
         const status=rust?"#status":".MuiTypography-overline";
-        const state=value=>until(`document.querySelector('${status}')?.textContent.startsWith('${value}')`);
+        const states=[];
+        const state=async value=>{
+            await until(`document.querySelector('${status}')?.textContent.startsWith('${value}')`);
+            states.push(value);
+        };
         await state("docked");
         const group=rust?"#commands":".MuiButtonGroup-root";
         await press(group+" button:first-child");
@@ -97,7 +82,7 @@ async function exercise(url,rust,mobile){
         if(rust)await until("document.querySelector('.heading')?.innerText.includes('Connectivity')");
         assert.deepEqual(errors,[]);
         console.log(name,dimensions,"SSE, API, drawer and back passed");
-        return {dimensions,menu,writes};
+        return {dimensions,menu,writes,states,backTitle:await evaluate("document.title")};
     });
 }
 
@@ -105,4 +90,6 @@ for(const mobile of [false,true]){
     const reference=await simulator((process.env.VALETUDO_ORIGINAL ?? "../..")+"/frontend/build",url=>exercise(url,false,mobile));
     const actual=await simulator("target/assets",url=>exercise(url,true,mobile));
     assert.deepEqual(actual,reference);
+    const profile=(webkit?"webkit":"chrome")+(mobile?"-mobile":"-desktop");
+    await writeFile("target/"+profile+".json",JSON.stringify({original:reference,rust:actual}));
 }

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
 import {once} from "node:events";
-import {readFileSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {setTimeout as sleep} from "node:timers/promises";
 import {mount,find,waitFor,click,fill,route} from "./environment.mjs";
 import {scheduleReference} from "./controls-reference.mjs";
@@ -66,8 +66,9 @@ if(scenario==="failure"){
     failures.add("/timers/properties");
     failures.add("/events");
 }
+const labels=["Cafe\u0301 🧹 夜", "a".repeat(22)+"🧹!", "<b>洗浄</b>"];
 const original=scenario==="interactive"
-    ?await (await import("./timer-dialog-reference.mjs")).originalDialog(data,template):null;
+    ?await (await import("./timer-dialog-reference.mjs")).originalDialog(data,template,labels):null;
 const reference=original?.oracle??scheduleReference(data);
 const server=createServer(async(req,res)=>{
     if(req.url==="/test/"){
@@ -232,6 +233,16 @@ async function interactive(){
     await act("timer-add");
     await waitFor(()=>all(".timer-preset select").length===3);
     await click("#timer-enabled");
+    const observed=labels.map(label=>{
+        fill("timer-label",label);
+        return find("#timer-label").value;
+    });
+    assert.deepEqual(observed,[labels[0],labels[1].slice(0,24),labels[2]]);
+    assert.deepEqual(observed,original.observed);
+    // A half surrogate is not a valid Rust scalar. Keep only the intact prefix.
+    fill("timer-label","a".repeat(23)+"🧹");
+    assert.equal(find("#timer-label").value,"a".repeat(23));
+    writeFileSync("target/labels.json",JSON.stringify({original:original.observed,rust:observed}));
     fill("timer-label","Early <kitchen> & dining room");
     await click("#timer-day-0");
     fill("timer-time","00:01");

@@ -2,7 +2,7 @@
 // robot, system clock or host environment is involved in these scenarios.
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {readFileSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {once} from "node:events";
 import {setTimeout as sleep} from "node:timers/promises";
 import {mount,find,waitFor,click,fill,route} from "./environment.mjs";
@@ -233,6 +233,9 @@ async function updater(){
     original.innerHTML=originalMarkdown(approval.changelog);
     const semantics=root=>Array.from(root.querySelectorAll("a,code,details summary,kbd,strong"),e=>[e.localName,e.textContent,e.getAttribute("href")]);
     assert.deepEqual(semantics(find(".changelog div")),semantics(original));
+    writeFileSync("target/markdown.json",JSON.stringify({
+        original:semantics(original),rust:semantics(find(".changelog div"))
+    }));
     find(".changelog").removeAttribute("open");
     await click("#refresh-updater");
     assert.ok(!find(".changelog").hasAttribute("open"));

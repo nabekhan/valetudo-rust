@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {readFileSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {once} from "node:events";
 import {setTimeout as sleep} from "node:timers/promises";
 import {mount,find,waitFor,click,fill,route} from "./environment.mjs";
@@ -317,6 +317,7 @@ try{
         await openNetwork();
         assert.equal(count(network),1);
         data[auth].username="updated while away";
+        const start=performance.now();
         await sleep(301000);
         await openAuth();
         assert.equal(count(auth),2);
@@ -326,6 +327,10 @@ try{
         assert.equal(count("/robot/capabilities"),1);
         assert.equal(count("/valetudo"),1);
         assert.deepEqual(writes,[]);
+        writeFileSync("target/cache.json",JSON.stringify({
+            elapsedMs:Math.round(performance.now()-start),authReads:count(auth),activeNetworkReads:count(network),
+            refreshed:true,writes:writes.length
+        }));
     }else if(scenario==="assistant"){
         const {assistant}=await import("./assistant.mjs");
         await assistant();
@@ -365,6 +370,10 @@ try{
         await waitFor(()=>count(attrs+"/sse")===3);
         stream(attrs,"StateAttributesUpdated",'[{"__class":"StatusStateAttribute","value":"returning"}]');
         await waitFor(()=>find("#status").textContent==="returning");
+        assert.deepEqual(writes,[]);
+        writeFileSync("target/reconnect.json",JSON.stringify({
+            firstResponse:503,connections:count(attrs+"/sse"),writes:writes.length,final:find("#status").textContent
+        }));
     }else await shellTest();
     assert.deepEqual(unknown,[]);
     console.log(scenario,"passed",calls.length,"API requests,",writes.length,"mutations");

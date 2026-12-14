@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {once} from "node:events";
 import {createServer} from "node:http";
-import {readFileSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {setTimeout as sleep} from "node:timers/promises";
 import {mount,find,waitFor,click,fill,route} from "./environment.mjs";
 import {installCanvas} from "./canvas.mjs";
@@ -500,6 +500,12 @@ try{
     if(scenario!=="directVideo")await waitFor(()=>find(".heading")?.textContent.includes("Robot Options"));
     await ({full,limited,empty,polling,consent,directVideo,maintenance,resets,feedback,invalidVideo,video,unavailable:video,snapshot:snapshots,errors})[scenario]();
     assert.deepEqual(unknown,[]);
+    if(["directVideo","consent","polling"].includes(scenario)){
+        writeFileSync("target/"+scenario+".json",JSON.stringify({
+            reads:reads.length,writes:writes.length,comparisons,streams:count(camera+"/stream"),
+            statistics:count(stats),maintenance:count(supplies)
+        }));
+    }
     console.log("device",scenario,"passed",reads.length,"reads",writes.length,"writes",comparisons,"original request comparisons");
 }catch(e){console.error(e,reads,writes);process.exitCode=1}
 finally{server.close();server.closeAllConnections();process.exit(process.exitCode??0)}

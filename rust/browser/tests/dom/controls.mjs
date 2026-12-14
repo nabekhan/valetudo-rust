@@ -1,6 +1,8 @@
+import {root} from "../original.mjs";
+import {pathToFileURL} from "node:url";
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {readFileSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {once} from "node:events";
 import {setTimeout as sleep} from "node:timers/promises";
 import {mount,find,waitFor,click,fill,route} from "./environment.mjs";
@@ -490,7 +492,7 @@ async function video(){
     await waitFor(()=>ctx.getImageData(0,1,1,1).data[0]>0);
     // Compare a complete unobscured row of the actual Wasm canvas
     // with the original decoder on the same repeated test sequence.
-    const {MPEG1Video,TSDemuxer,Canvas2DRenderer}=await import("jsmpeg");
+    const {MPEG1Video,TSDemuxer,Canvas2DRenderer}=await import(pathToFileURL(root+"/node_modules/jsmpeg/dist/index.js"));
     const decoder=new MPEG1Video({decodeFirstFrame:false});
     const ts=new TSDemuxer();
     let row;
@@ -507,6 +509,14 @@ async function video(){
     ts.write(new Uint8Array(readFileSync("tests/camera.mpegts")));
     while(decoder.decode()){}
     await waitFor(()=>ctx.getImageData(0,41,96,1).data.every((x,i)=>x===row[i]));
+    const bytes=ctx.getImageData(0,41,96,1).data;
+    assert.deepEqual([...bytes],[...row]);
+    assert.equal(count(videoPath),2);
+    assert.deepEqual(writes,[]);
+    writeFileSync("target/video-recovery.json",JSON.stringify({
+        firstResponse:503,requests:count(videoPath),writes:writes.length,
+        row:41,original:[...row],rust:[...bytes]
+    }));
     await route("/");
     await waitFor(()=>!connected);
     assert.equal(canvas.isConnected,false);

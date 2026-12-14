@@ -59,8 +59,26 @@ try{
         assert.equal(res.status,200,path);
         return res.json();
     };
-    await mount(base+"/#/valetudo/system_information");
+    // Embedded Mock inherits the original unimplemented Wi-Fi getter.
+    // Prove that contract first. Supply only the connected network status
+    // required to reach the diagnostics being exercised here.
+    const wifi="/api/v2/robot/capabilities/WifiConfigurationCapability";
+    const unavailable=await fetch(base+wifi);
+    assert.equal(unavailable.status,500);
+    assert.match(await unavailable.text(),/not implemented/i);
+    let wifiReads=0;
+    await mount(base+"/#/valetudo/system_information",undefined,w=>{
+        const get=w.fetch.bind(w);
+        w.fetch=(input,options)=>{
+            if(new URL(input,w.location.href).href===base+wifi && (options?.method??"GET")==="GET"){
+                wifiReads++;
+                return Promise.resolve(w.Response.json({state:"connected",details:{}}));
+            }
+            return get(input,options);
+        };
+    });
     await waitFor(()=>find("#info-runtime button")&&find(".ratio")&&find("#info-robot dd"));
+    assert.equal(wifiReads,1);
     assert.ok(find("#info-host").textContent.includes("arm"));
     assert.ok(find('[title="10.00 MiB"]'));
     assert.ok(find("#info-valetudo").textContent.includes((await read("valetudo/version")).release));

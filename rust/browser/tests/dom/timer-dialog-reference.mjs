@@ -8,7 +8,7 @@ import {originalRequire} from "../original.mjs";
 import {scheduleReference} from "./controls-reference.mjs";
 import {waitFor} from "./environment.mjs";
 
-export async function originalDialog(data,template){
+export async function originalDialog(data,template,labels){
     globalThis.window=new Window({width:1200,height:800});
     globalThis.document=window.document;
     for(const key of ["DocumentFragment","Element","Node","HTMLElement","MutationObserver","HTMLInputElement","Event","MouseEvent","getComputedStyle","requestAnimationFrame","cancelAnimationFrame"]){
@@ -46,6 +46,11 @@ export async function originalDialog(data,template){
         await waitFor(()=>save()&&!save().disabled);
         const checkboxes=()=>all("input[type=checkbox]");
         await click(checkboxes()[0]);
+        const observed=[];
+        for(const label of labels){
+            await fill(all("input")[1],label);
+            observed.push(all("input")[1].value);
+        }
         await fill(all("input")[1],"Early <kitchen> & dining room");
         await click(all("[aria-label=Sunday]")[0]);
         await fill(all("input[type=time]")[0],"00:01");
@@ -68,7 +73,7 @@ export async function originalDialog(data,template){
         await click(all("[aria-label=add]")[0]);
         await click(save());
         await waitFor(()=>submitted);
-        return {oracle,expected:oracle.convertTimer(submitted,new Date().getTimezoneOffset())};
+        return {oracle,observed,expected:oracle.convertTimer(submitted,new Date().getTimezoneOffset())};
     }finally{
         root.unmount();
         await window.happyDOM.close();
