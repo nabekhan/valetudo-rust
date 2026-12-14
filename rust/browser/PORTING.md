@@ -2,8 +2,8 @@
 
 This crate builds an rlib and a Wasm cdylib. The browser runs the Rust start
 function through wasm-bindgen's generated module. The only JavaScript in the
-bundle is the unmodified generated binding. The loader uses a source-phase
-Wasm import, so it needs a browser with support for that syntax. Serve it
+bundle is the generated web binding followed by `await __wbg_init();`.
+This fetches the sibling Wasm module in both the page and worker. Serve it
 over HTTP with the Wasm MIME type and its sibling files. Opening index.html
 directly from disk is insufficient.
 
@@ -97,7 +97,7 @@ VALETUDO_ORIGINAL="$HOME/Valetudo" node tests/dom/admin.mjs logs
 VALETUDO_ORIGINAL="$HOME/Valetudo" node tests/dom/admin.mjs race
 ```
 
-Use Node 24 with source-phase imports. After building the assets, the DOM
+Use Node 24. After building the assets, the DOM
 tests execute those generated bindings and the actual Wasm under Happy DOM
 and EventSource. They use real loopback HTTP with a synthetic server and the
 Rust simulator. Map tests use Skia via @napi-rs/canvas and Node worker
@@ -811,8 +811,7 @@ computed styles. Native time pickers, touch gestures, exact Material styling
 and animation, and physical devices remain unverified. The label limit is
 24 UTF-16 units. Rust drops a final character that would split a surrogate
 pair. A malformed iteration range spanning more than 10,000 steps produces
-a load error to bound DOM allocation. The existing source-phase Wasm import
-requirement still applies.
+a load error to bound DOM allocation.
 
 ### Verification on this checkout
 
@@ -972,7 +971,7 @@ tests/dom/run.sh
 ```
 
 The paired test loads the original production HTML and JavaScript in
-Happy DOM. The Rust page uses Node's source-phase Wasm loader after the
+Happy DOM. The Rust page uses a local fetch adapter after the
 test compares the served binding and Wasm with the build files. Both run
 the actual map workers, paint in Skia and connect to real HTTP and SSE.
 The test supplies canvas boxes because Happy DOM has no layout engine.
@@ -994,11 +993,10 @@ battery change produced a second idle event. Light and dark map RGBA hashes
 matched at 780 × 1440 and 799 × 800 backing pixels.
 
 For a native comparison, run `node tests/simulator.mjs` with a Chrome
-executable supporting source-phase imports. Set `CHROME` if needed. This
+executable. Set `VALETUDO_ORIGINAL` to the original checkout and `CHROME` if needed. This
 runner uses CDP pipes, dispatches mouse and touch input, checks command
-bodies and stream events, and writes screenshots under `target`. Chrome
-and WebKit both aborted before page load in the sandbox. No native screenshots,
-compositor hit testing or full-page pixel results were obtained here.
+bodies and stream events, and writes screenshots under `target`. The desktop and mobile Chrome runs passed with the web loader.
+The tests compare canvas dimensions and behavior. Full-page screenshots are for manual review.
 
 Local verification passed all 88 Rust tests, strict Clippy on native and
 wasm32, formatting, strict Rustdoc, the reference and video checks, and

@@ -2,8 +2,9 @@
 # Compare the served files with a fresh generation, independently of build.sh.
 set -eu
 cd "$(dirname "$0")/.."
-wasm-bindgen --target module --no-typescript --out-name valetudo --out-dir target/check-bindings \
+wasm-bindgen --target web --no-typescript --out-name valetudo --out-dir target/check-bindings \
     target/wasm32-unknown-unknown/release/valetudo_browser.wasm
+printf '\nawait __wbg_init();\n' >> target/check-bindings/valetudo.js
 cmp target/assets/valetudo.js target/check-bindings/valetudo.js
 cmp target/assets/valetudo_bg.wasm target/check-bindings/valetudo_bg.wasm
 node --input-type=module <<'NODE'
@@ -22,13 +23,13 @@ for (const [,path] of fonts.matchAll(/url\(\.\/(.*?)\)/g)) {
     assert.ok(statSync(base+path).isFile(),path);
 }
 const glue=readFileSync(base+"valetudo.js","utf8");
-assert.deepEqual(glue.match(/^\s*import\b.*$/gm)?.map(line=>line.trim()),
-    ['import source wasmModule from "./valetudo_bg.wasm";']);
+assert.doesNotMatch(glue,/^\s*import\b/m);
+assert.ok(glue.trimEnd().endsWith("await __wbg_init();"));
 assert.doesNotMatch(glue,/\bimport\s*\(|\brequire\s*\(|\bexport\s+[^;\n]*\bfrom\s+['"]/);
 const wasm=readFileSync(base+"valetudo_bg.wasm");
 assert.ok(WebAssembly.validate(wasm));
 const imports=WebAssembly.Module.imports(new WebAssembly.Module(wasm));
-// wasm-bindgen's module target supplies this namespace inside valetudo.js.
+// wasm-bindgen's web target supplies this namespace inside valetudo.js.
 assert.deepEqual([...new Set(imports.map(i=>i.module))],["./valetudo_bg.js"]);
 assert.ok(imports.every(i=>i.kind==="function"));
 assert.ok(glue.includes('"./valetudo_bg.js": import0'));
@@ -39,6 +40,6 @@ for(const file of files.filter(name=>/\.(html|svg)$/i.test(name))){
     if(file!=="index.html")assert.doesNotMatch(markup,/<script\b/i,file);
     assert.doesNotMatch(markup,/\son\w+\s*=|javascript\s*:/i,file);
 }
-console.log(files.filter(f=>statSync(base+f).isFile()).length,"files,",imports.length,"Wasm imports, generated bindings only.");
+console.log(files.filter(f=>statSync(base+f).isFile()).length,"files,",imports.length,"Wasm imports, generated bindings and web initialization.");
 console.log("Generated JS and Wasm match. Shell and font resources resolve.");
 NODE

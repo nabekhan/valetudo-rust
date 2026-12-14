@@ -16,8 +16,10 @@ stage=$(mktemp -d "$CARGO_TARGET_DIR/bundle.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
 out="$stage/assets"
 mkdir -p "$out/files"
-wasm-bindgen --target module --no-typescript --out-name valetudo --out-dir "$out" \
+wasm-bindgen --target web --no-typescript --out-name valetudo --out-dir "$out" \
     target/wasm32-unknown-unknown/release/valetudo_browser.wasm
+# Run the generated web loader in both the page and the map worker.
+printf '\nawait __wbg_init();\n' >> "$out/valetudo.js"
 cp web/* "$out/"
 # Serve the original local artwork and music on demand. Decode at build
 # time so the renderer also works without browser DecompressionStream.

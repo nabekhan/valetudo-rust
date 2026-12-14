@@ -101,7 +101,7 @@ async function exercise(url,rust,mobile){
 }
 
 for(const mobile of [false,true]){
-    const reference=await simulator("../../frontend/build",url=>exercise(url,false,mobile));
+    const reference=await simulator((process.env.VALETUDO_ORIGINAL ?? "../..")+"/frontend/build",url=>exercise(url,false,mobile));
     const actual=await simulator("target/assets",url=>exercise(url,true,mobile));
     assert.deepEqual(actual,reference);
 }

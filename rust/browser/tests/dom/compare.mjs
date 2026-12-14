@@ -9,12 +9,12 @@ import {setTimeout as sleep} from "node:timers/promises";
 import {GlobalFonts,DOMPoint,Path2D} from "@napi-rs/canvas";
 import {Browser} from "happy-dom";
 import {EventSource} from "eventsource";
-import Worker from "web-worker";
+import Worker from "./worker.mjs";
 import {simulator} from "../loopback.mjs";
 import {installCanvas} from "./canvas.mjs";
 import {loadWasm} from "./environment.mjs";
 
-const original="../../frontend/build";
+const original=(process.env.VALETUDO_ORIGINAL ?? "../..")+"/frontend/build";
 const profile=process.argv[2];
 assert.ok(["mobile","desktop"].includes(profile),"Choose mobile or desktop");
 const mobile=profile==="mobile";
@@ -104,7 +104,7 @@ async function openPage(origin,rust){
     await page.goto(origin+"/");
     const w=page.mainFrame.window;
     if(rust){
-        // Node handles source-phase imports. Verify both files against
+        // Node reads Wasm from disk. Verify both files against
         // the HTTP responses before loading the release modules from disk.
         const startup=page.virtualConsolePrinter.readAsString();
         assert.match(startup,/^NotSupportedError: Failed to load module "\.\/valetudo.js". JavaScript file loading is disabled\./);

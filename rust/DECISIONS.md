@@ -14,7 +14,7 @@ entry points and firmware builds in place. The host distribution embeds
 the Rust browser and serves it with the API on one loopback origin. The
 checkout supplies build-time resources. The native service can run with an
 empty PATH. The browser still uses generated wasm-bindgen glue and requires
-source-phase Wasm imports. Use `VALETUDO_ASSETS` only for an explicit,
+WebAssembly and ES modules. Use `VALETUDO_ASSETS` only for an explicit,
 trusted public tree. It replaces the entire embedded tree. Keep settings
 and logs separate. The [handoff](HANDOFF.md) gives the build and run commands.
 

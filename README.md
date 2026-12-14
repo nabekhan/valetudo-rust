@@ -15,7 +15,7 @@ sh rust/app/package.sh
 PORT=8080 rust/app/target/dist/valetudo
 ```
 
-Open <http://127.0.0.1:8080/> in a browser supporting WebAssembly source phase imports. Stop the process with Ctrl-C.
+Open <http://127.0.0.1:8080/> in a browser supporting WebAssembly and ES modules. Stop the process with Ctrl-C.
 
 For a smaller package, pass `roborock`, `dreame`, `viomi`, or `midea` to the packaging script. Each of these builds excludes the simulator and requires an explicit configuration. See [vendor packaging](rust/PACKAGING.md#vendor-packages).
 

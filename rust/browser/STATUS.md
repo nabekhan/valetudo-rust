@@ -119,8 +119,8 @@ advertisement, scheduled execution or installation on hardware.
 * `tests/bundle.sh` checks generated files byte for byte, inspects module
   imports and rejects extra scripts, Wasm modules and executable markup in
   the served HTML and SVG files. The bundle contains 83 files. The only
-  script is the wasm-bindgen module, whose only source import is
-  `./valetudo_bg.wasm`. All 333 Wasm imports are functions supplied by the
+  script is the wasm-bindgen web module with one initialization call.
+  It fetches `./valetudo_bg.wasm`. All 334 Wasm imports are functions supplied by the
   generated module's internal `./valetudo_bg.js` namespace. There is no
   separate runtime dependency on that filename. The map worker runs the
   same generated module. Original application code runs only as a test
@@ -170,7 +170,7 @@ env -i TMPDIR="$PWD/target" PORT=8080 VALETUDO_ASSETS="$PWD/target/assets" ../ap
 
 Open `http://127.0.0.1:8080/`. Keep the assets and `./api/v2` on the same
 origin, with the Wasm MIME type and a trailing slash on a path prefix.
-The module needs source-phase Wasm imports. The [local Rust package](../PACKAGING.md)
+The module uses top-level await. The [local Rust package](../PACKAGING.md)
 now embeds this UI. The original npm entry points remain unchanged.
 
 ## Differences and limits
@@ -178,8 +178,8 @@ now embeds this UI. The original npm entry points remain unchanged.
 * Happy DOM supplies browser APIs and Skia draws test canvases. Native page
   layout, Material transitions, physical touch, GPU compositing, audible
   output, download dialogs and authentication prompts remain unverified.
-  Native browser startup failed during the earlier paired tests. No hardware or external providers were
-  used. Firmware-specific behavior used synthetic responses.
+  The new Chrome comparison exercised desktop and mobile layout, hit testing,
+  SSE, navigation and commands with isolated profiles. WebKit remains unverified. Firmware-specific behavior used synthetic responses.
 * Map expansion retains the 16-megapixel budget. Camera playback targets
   MPEG-1 I/P frames, with a 2 MiB PES limit and a 4,194,304-pixel frame
   limit. Noise, display timing and worker fallback can differ.

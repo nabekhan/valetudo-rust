@@ -6,7 +6,7 @@ import {readFileSync} from "node:fs";
 import {once} from "node:events";
 import {setTimeout as sleep} from "node:timers/promises";
 import assert from "node:assert/strict";
-import Worker from "web-worker";
+import Worker from "./worker.mjs";
 import {checkEdits} from "./edit.mjs";
 import {compare,matches} from "./map-reference.mjs";
 

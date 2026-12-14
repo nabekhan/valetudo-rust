@@ -19,7 +19,7 @@ try{
     const [line]=await Promise.race([once(createInterface({input:sim.stderr}),"line"),once(sim,"exit")]);
     const url=String(line).match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
     assert.ok(url,line);
-    // Node loads source-phase Wasm imports from disk. Execute the exact pair
+    // Node reads the local Wasm file through a fetch adapter. Execute the exact pair
     // returned by the server, after comparing them to our local build.
     for(const [file,type] of [["valetudo.js","text/javascript"],["valetudo_bg.wasm","application/wasm"]]){
         const response=await fetch(url+"/"+file,{redirect:"error"});

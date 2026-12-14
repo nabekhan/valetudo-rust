@@ -1,4 +1,5 @@
-// Supply the browser's standard DOM types to Node's source-phase Wasm loader.
+// Supply DOM types and local Wasm fetch support in Node.
+import "./wasm-fetch.mjs";
 // The application and its generated bindings are loaded unchanged.
 import {Browser} from "happy-dom";
 import {EventSource} from "eventsource";

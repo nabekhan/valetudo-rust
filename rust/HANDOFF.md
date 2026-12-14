@@ -40,8 +40,8 @@ sh rust/app/package.sh
 env -i PATH="" TMPDIR="$TMPDIR" PORT=8080 "$PWD/rust/app/target/dist/valetudo"
 ```
 
-Open <http://127.0.0.1:8080/> in a browser supporting source-phase Wasm
-imports. The API is under `/api/v2` on that origin. Use `PORT=0` for a
+Open <http://127.0.0.1:8080/> in a browser supporting WebAssembly and ES
+modules. The API is under `/api/v2` on that origin. Use `PORT=0` for a
 free port and read the address on stderr. Ctrl-C stops the process and
 removes the temporary settings and extracted browser. A forced stop can
 leave temporary files. The executable needs writable temporary space.

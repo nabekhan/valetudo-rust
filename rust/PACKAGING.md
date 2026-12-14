@@ -70,9 +70,8 @@ Node, original application build or JavaScript compiler. A fresh Cargo cache
 needs the locked dependencies fetched before enabling offline mode. Both
 crates retain their own workspace and Cargo.lock.
 
-The module uses a source-phase import of `./valetudo_bg.wasm`. Use a
-browser supporting this syntax, WebAssembly and ES modules. A browser
-without this syntax can stall at the splash screen. Opening the HTML
+The wasm-bindgen web loader fetches `./valetudo_bg.wasm`. Use a browser
+supporting WebAssembly, ES modules and top-level await. Opening the HTML
 from disk bypasses the API and HTTP MIME handling.
 
 ### Selecting the original UI

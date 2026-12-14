@@ -74,7 +74,7 @@ def session(folder, binary, device=None):
                 hello, endpoint = peer.recvfrom(64)
                 assert hello == bytes.fromhex("21310020" + "ff"*28) and endpoint[0] == "127.0.0.1"
                 peer.sendto(packet(), endpoint)
-                # Node loads the generated source-phase imports from disk.
+                # Node reads the generated bindings and Wasm from disk.
                 # Verify the server is serving exactly those same artifacts.
                 for asset in ("valetudo.js", "valetudo_bg.wasm"):
                     assert call(port, "/" + asset) == (BROWSER / "target/assets" / asset).read_bytes(), asset

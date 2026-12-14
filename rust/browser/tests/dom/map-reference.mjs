@@ -5,7 +5,11 @@ import {readFileSync} from "node:fs";
 import {createCanvas, ImageData, Image, DOMPoint, DOMMatrix} from "@napi-rs/canvas";
 import assert from "node:assert/strict";
 
-const source=file=>readFileSync(new URL("../../../../frontend/src/"+file,import.meta.url),"utf8");
+import {pathToFileURL} from "node:url";
+const frontend = process.env.VALETUDO_ORIGINAL
+    ? pathToFileURL(process.env.VALETUDO_ORIGINAL+"/frontend/src/")
+    : new URL("../../../../frontend/src/",import.meta.url);
+const source=file=>readFileSync(new URL(file,frontend),"utf8");
 function ts(file){
     return source(file+".ts").replace(/^import .*$/gm,"")
         .replace(/^export default .*$/gm,"").replace(/^export /gm,"");
