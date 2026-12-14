@@ -14,6 +14,7 @@ Linux can use the following device file with a configured vendor transport.
 {"linuxDeviceInfo":true,"linuxWifi":true}
 ```
 
+* `VALETUDO_TRANSPORT_PATH` optionally names a separate JSON file with the same fields as `robot.implementationSpecificConfig`. Set that object to `{}` in the application configuration. Use a regular file outside browser assets with mode 0600 and owner root or the service account. The service reopens it on each generation. This keeps credentials out of persisted application settings. Fixtures cannot enable it.
 * `linuxDeviceInfo` reads the model and version from the [supported paths](app/src/device/linux_info.rs). Detection discards raw device configuration contents. Transport credentials and ports still come from explicit settings.
 * `linuxWifi` obtains status and scan data via `iw` and `ip`. It excludes synthetic link, scan and address fields. Network configuration uses the vendor transport. Midea defaults to its local provisioning service at 127.0.0.1 port 9999 in this mode. MiIO sends its router configuration command. A successful command response cannot establish that the new network became reachable.
 * `linuxObstacleImages` allows Dreame and Midea to stream regular files approved by the current map and driver. The reader rejects symbolic links, hard links and traversal. Omit the snapshot `images` field.

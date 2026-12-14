@@ -19,13 +19,16 @@ def run(binary):
         config = home / "config.json"
         config.write_text(json.dumps({
             "embedded": True,
-            "robot": {"implementation": "auto", "implementationSpecificConfig": {
-                "deviceId": 9, "localSecret": "29" * 16, "cloudSecret": "2a" * 16,
-                "localPort": peer.getsockname()[1], "cloudPort": 0, "uploadPort": 0,
-            }},
+            "robot": {"implementation": "auto", "implementationSpecificConfig": {}},
             "networkAdvertisement": {"enabled": False},
             "ntpClient": {"enabled": False, "server":"127.0.0.1","port":123,"interval":28800000,"timeout":10000},
         }))
+        transport = home / "transport.json"
+        transport.write_text(json.dumps({
+            "deviceId": 9, "localSecret": "29" * 16, "cloudSecret": "2a" * 16,
+            "localPort": peer.getsockname()[1], "cloudPort": 0, "uploadPort": 0,
+        }))
+        transport.chmod(0o600)
         device = home / "observations.json"
         device.write_text(json.dumps({"files": {
             "/etc/miio/device.conf": "did=9\nkey=test\nmodel=viomi.vacuum.v8",
@@ -40,7 +43,7 @@ def run(binary):
             "generation": 0, "history": history,
         })}))
         with patch.dict(os.environ, clear=True, PATH=os.defpath, TMPDIR=tmp,
-                        VALETUDO_DEVICE_PATH=str(device), VALETUDO_RECOVERY_DIR=str(recovery)):
+                        VALETUDO_DEVICE_PATH=str(device), VALETUDO_TRANSPORT_PATH=str(transport), VALETUDO_RECOVERY_DIR=str(recovery)):
             with simulator(config, binary=binary) as port:
                 data, addr = peer.recvfrom(64)
                 assert data == bytes.fromhex("21310020" + "ff" * 28)
@@ -51,6 +54,8 @@ def run(binary):
                 assert read("networkadvertisement/properties")["port"] == port
                 assert read("events")[0]["description"] == "supervisor test"
                 assert not marker.exists()
+                assert "localSecret" not in config.read_text()
+                assert "cloudSecret" not in config.read_text()
     print("Embedded boot, profile selection, firmware version, HTTP port and recovery passed")
 
 

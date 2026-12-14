@@ -138,8 +138,8 @@ impl Application {
                 eprintln!("{line}");
             }
         };
-        let selection =
-            selection::Selection::parse(&services).inspect_err(|_| initialization_failed())?;
+        let selection = selection::Selection::parse(&services, sandbox.transport_file.as_deref())
+            .inspect_err(|_| initialization_failed())?;
         let listener = TcpListener::bind(("127.0.0.1", port.unwrap_or(configured))).await?;
         // Keep vendor callbacks and firmware uploads on their own loopback sockets.
         let lan = match (fixture, env::var_os("VALETUDO_BIND_ADDRESS")) {
@@ -568,6 +568,15 @@ async fn main() -> Result<(), Error> {
         }
     };
     browser::separate_settings(&assets, &config)?;
+    let transport_file = env::var_os("VALETUDO_TRANSPORT_PATH").map(PathBuf::from);
+    if let Some(path) = &transport_file {
+        if env::var_os("VALETUDO_DEVICE_PATH").is_none()
+            || env::var_os("VALETUDO_SERVICE_FIXTURE").is_some()
+        {
+            return Err("Private transport settings require device mode".into());
+        }
+        browser::separate_settings(&assets, path)?;
+    }
     let application = match env::var("VALETUDO_SERVICE_FIXTURE") {
         Ok(input) => {
             let mut input: Value = serde_json::from_str(&input)?;
@@ -597,6 +606,7 @@ async fn main() -> Result<(), Error> {
                 browser::separate_settings(&assets, &file)?;
                 let data = serde_json::from_slice(&fs::read(file)?)?;
                 let mut sandbox = Sandbox::production(&config)?;
+                sandbox.transport_file = transport_file;
                 sandbox.device = Some(Arc::new(device::Device::parse(data)?));
                 let services = sandbox.services()?;
                 let cycle = if let Some(dir) = env::var_os("VALETUDO_RECOVERY_DIR") {

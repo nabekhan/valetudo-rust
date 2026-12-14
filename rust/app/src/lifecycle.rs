@@ -20,6 +20,7 @@ const EVENTS: &str = "valetudo_phnx_events.json";
 
 pub(super) struct Sandbox {
     pub settings: PathBuf,
+    pub transport_file: Option<PathBuf>,
     pub install: Option<crate::update::Install>,
     pub device: Option<std::sync::Arc<crate::device::Device>>,
     recovery: Option<(PathBuf, File)>,
@@ -78,6 +79,7 @@ impl Sandbox {
             settings: settings.to_owned(),
             install: None,
             device: None,
+            transport_file: None,
             recovery: None,
             folder,
             log,

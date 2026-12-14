@@ -1,5 +1,5 @@
 //! Parse the selected implementation's standalone inputs before opening sockets.
-//! No file, environment or network fallback for device keys or peer addresses.
+//! A private transport document can replace inline settings on embedded devices.
 use crate::{Error, Value};
 use serde::Deserialize;
 use std::net::Ipv4Addr;
@@ -133,9 +133,54 @@ pub(super) enum Selection {
     MSmart(msmart::Config),
 }
 
+// Reopen on each generation so an atomic replacement rotates the transport
+// without copying its contents into service configuration or Phoenix state.
+fn private_settings(path: &std::path::Path) -> Result<Value, Error> {
+    use rustix::fs::{Mode, OFlags, open};
+    use std::{fs::File, io::Read, os::unix::fs::MetadataExt};
+    let file = File::from(open(
+        path,
+        OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::CLOEXEC | OFlags::NONBLOCK,
+        Mode::empty(),
+    )?);
+    let meta = file.metadata()?;
+    if !meta.is_file()
+        || meta.nlink() != 1
+        || meta.mode() & 0o077 != 0
+        || ![0, rustix::process::geteuid().as_raw()].contains(&meta.uid())
+    {
+        return Err(
+            "Transport file must be a private regular file owned by root or the service user"
+                .into(),
+        );
+    }
+    const MAX: u64 = 256 * 1024;
+    let mut bytes = Vec::new();
+    file.take(MAX + 1).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > MAX {
+        return Err("Transport file too large".into());
+    }
+    serde_json::from_slice(&bytes).map_err(|_| "Invalid private transport document".into())
+}
+
 impl Selection {
-    pub(super) fn parse(services: &Services) -> Result<Option<Self>, Error> {
+    pub(super) fn parse(
+        services: &Services,
+        path: Option<&std::path::Path>,
+    ) -> Result<Option<Self>, Error> {
         let settings = &services.config()["robot"]["implementationSpecificConfig"];
+        let private;
+        let settings = if let Some(path) = path {
+            if services.config()["embedded"] != true
+                || !settings.as_object().is_some_and(|obj| obj.is_empty())
+            {
+                return Err("Private transport settings require embedded mode and empty implementationSpecificConfig".into());
+            }
+            private = private_settings(path)?;
+            &private
+        } else {
+            settings
+        };
         // Do not forward serde errors that can contain private input values.
         match services.profile().family() {
             #[cfg(feature = "simulator")]
@@ -199,5 +244,42 @@ impl Selection {
         )
         .await?;
         Ok((session, uploads))
+    }
+}
+
+#[cfg(test)]
+mod transport_tests {
+    use super::*;
+    use std::{
+        fs,
+        os::unix::fs::{PermissionsExt, symlink},
+    };
+    #[test]
+    fn private_settings_detect_rotation_and_refuse_exposure() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("transport");
+        let replace = |data: &str| {
+            let temp = dir.path().join("next");
+            fs::write(&temp, data).unwrap();
+            fs::set_permissions(&temp, fs::Permissions::from_mode(0o600)).unwrap();
+            fs::rename(temp, &file).unwrap();
+        };
+        replace(r#"{"deviceId":1}"#);
+        assert_eq!(private_settings(&file).unwrap()["deviceId"], 1);
+        replace(r#"{"deviceId":2}"#);
+        assert_eq!(private_settings(&file).unwrap()["deviceId"], 2);
+        let other = dir.path().join("other");
+        symlink(&file, &other).unwrap();
+        assert!(private_settings(&other).is_err());
+        replace("sensitive");
+        assert!(
+            !private_settings(&file)
+                .unwrap_err()
+                .to_string()
+                .contains("sensitive")
+        );
+        replace("{}");
+        fs::set_permissions(&file, fs::Permissions::from_mode(0o644)).unwrap();
+        assert!(private_settings(&file).is_err());
     }
 }
