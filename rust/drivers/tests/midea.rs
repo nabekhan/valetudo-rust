@@ -935,9 +935,7 @@ async fn provisioning_rejects_bad_frames_and_early_close() {
 fn room_file_replacement_preserves_permissions() {
     use std::os::unix::fs::{MetadataExt, PermissionsExt};
     use valetudo_drivers::midea::RoomStore;
-    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("target")
-        .join(format!("rooms-{}.json", uuid::Uuid::new_v4()));
+    let path = std::env::temp_dir().join(format!("rooms-{}.json", uuid::Uuid::new_v4()));
     assert!(path.load().unwrap().is_none());
     std::fs::write(&path, b"invalid").unwrap();
     assert!(path.load().is_err());
@@ -1246,21 +1244,11 @@ async fn live_midea_registry_embedded_providers_and_updates() {
 
 #[tokio::test(start_paused = true)]
 async fn original_telemetry_and_error_transitions() {
-    let result = std::process::Command::new("node")
-        .arg("tests/midea_telemetry.cjs")
-        .output()
-        .unwrap();
-    assert!(
-        result.status.success(),
-        "{}",
-        String::from_utf8_lossy(&result.stderr)
-    );
     let (s, _) = session().await;
     let mut robots = std::collections::BTreeMap::new();
     let mut failures = vec![];
     let mut count = 0;
-    for line in result
-        .stdout
+    for line in include_bytes!("reference/midea.jsonl")
         .split(|&b| b == b'\n')
         .filter(|s| !s.is_empty())
     {

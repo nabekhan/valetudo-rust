@@ -693,10 +693,6 @@ fn http_ntp_projection_preserves_missing_fields_and_drops_extras_on_disk() {
 
 #[test]
 fn original_scheduler_clock_and_action_traces() {
-    use std::{
-        io::Write,
-        process::{Command, Stdio},
-    };
     // First sample crosses from Saturday to Sunday. Keep decimal JSON
     // representations to exercise JS Number equality after a config reload.
     let sunday = 3 * 86_400_000_i64;
@@ -746,25 +742,10 @@ fn original_scheduler_clock_and_action_traces() {
     let steps = samples.map(|(delta, embedded, build, synced)| {
         json!({"now":sunday+delta,"embedded":embedded,"build":build,"synced":synced})
     });
-    let mut child = Command::new("node")
-        .arg("tests/scheduler.cjs")
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .spawn()
-        .unwrap();
-    child
-        .stdin
-        .take()
-        .unwrap()
-        .write_all(
-            json!({"timers":timers,"steps":steps})
-                .to_string()
-                .as_bytes(),
-        )
-        .unwrap();
-    let output = child.wait_with_output().unwrap();
-    assert!(output.status.success());
-    let reference: Vec<Value> = serde_json::from_slice(&output.stdout).unwrap();
+    let input: Value = serde_json::from_str(include_str!("../tests/scheduler-input.json")).unwrap();
+    assert_eq!(input, json!({"timers":timers,"steps":steps}));
+    let reference: Vec<Value> =
+        serde_json::from_str(include_str!("../tests/scheduler-output.json")).unwrap();
     assert_eq!(reference.len(), steps.len());
     assert_eq!(reference[8].as_array().unwrap().len(), 59);
     let (_dir, mut svc) = new_services();

@@ -111,17 +111,8 @@ fn extra_dreame_samples() {
 }
 
 fn original(mode: &str) -> Vec<Value> {
-    let result = std::process::Command::new("node")
-        .args(["tests/map_oracle.cjs", mode])
-        .output()
-        .unwrap();
-    assert!(
-        result.status.success(),
-        "{}",
-        String::from_utf8_lossy(&result.stderr)
-    );
-    result
-        .stdout
+    std::fs::read(format!("tests/reference/{mode}.jsonl"))
+        .unwrap()
         .split(|&b| b == b'\n')
         .filter(|s| !s.is_empty())
         .map(|s| serde_json::from_slice(s).unwrap())

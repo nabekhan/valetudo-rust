@@ -4,18 +4,8 @@ mod xm;
 
 #[test]
 fn tracker_matches_original_through_order_jump() {
-    let output = std::process::Command::new("node")
-        .arg("tests/xm-reference.mjs")
-        .output()
-        .unwrap();
-    assert!(
-        output.status.success(),
-        "{}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-    let (song, reference) = output
-        .stdout
-        .split_at(output.stdout.len() - 750 * 2 * 256 * 4);
+    let output = include_bytes!("reference/xm.bin");
+    let (song, reference) = output.split_at(output.len() - 750 * 2 * 256 * 4);
     assert!(xm::Player::load(&song[..100]).is_none());
     let mut player = xm::Player::load(song).unwrap();
     let mut left = [0.; 4096];

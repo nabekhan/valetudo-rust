@@ -701,17 +701,8 @@ mod viomi;
 mod live;
 
 fn telemetry(model: &str) -> Vec<Value> {
-    let result = std::process::Command::new("node")
-        .args(["tests/miio_telemetry.cjs", model])
-        .output()
-        .unwrap();
-    assert!(
-        result.status.success(),
-        "{}",
-        String::from_utf8_lossy(&result.stderr)
-    );
-    result
-        .stdout
+    std::fs::read(format!("tests/reference/{model}.jsonl"))
+        .unwrap()
         .split(|&b| b == b'\n')
         .filter(|s| !s.is_empty())
         .map(|line| serde_json::from_slice(line).unwrap())
@@ -819,12 +810,7 @@ async fn cloud_command_limit_is_released_by_a_reply_and_shutdown() {
 
 #[tokio::test]
 async fn original_multi_property_bursts_survive_a_busy_reducer() {
-    let output = std::process::Command::new("node")
-        .args(["tests/events.cjs", "--burst"])
-        .output()
-        .unwrap();
-    assert!(output.status.success());
-    let cases: Vec<Value> = serde_json::from_slice(&output.stdout).unwrap();
+    let cases: Vec<Value> = serde_json::from_slice(include_bytes!("reference/burst.json")).unwrap();
     assert_eq!(cases.len(), 2);
     for case in cases {
         let (mut session, _, mut cloud) = setup(case["model"].as_str().unwrap()).await;

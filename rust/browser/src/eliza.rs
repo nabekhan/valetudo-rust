@@ -314,17 +314,8 @@ mod tests {
     #[test]
     #[cfg(not(target_arch = "wasm32"))]
     fn compare_original_dialogues() {
-        let reference = std::process::Command::new("node")
-            .arg("tests/eliza-reference.mjs")
-            .output()
-            .unwrap();
-        assert!(
-            reference.status.success(),
-            "{}",
-            String::from_utf8_lossy(&reference.stderr)
-        );
         let dialogues: [Vec<(String, String, bool)>; 3] =
-            serde_json::from_slice(&reference.stdout).unwrap();
+            serde_json::from_slice(include_bytes!("../tests/reference/eliza.json")).unwrap();
         let draws: [fn() -> f64; 3] = [|| 0., || 0.5, || 0.999];
         for (draw, cases) in draws.into_iter().zip(dialogues) {
             let mut bot = Bot::new(draw);
