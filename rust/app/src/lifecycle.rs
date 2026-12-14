@@ -441,3 +441,70 @@ mod tests {
         assert!(!root.path().join(EVENTS).exists());
     }
 }
+
+// Configure the main thread before Tokio creates its workers. On Linux each
+// worker inherits the creating thread's nice value.
+struct Process<'a> {
+    oom: &'a Path,
+}
+
+impl ProcessControls for Process<'_> {
+    fn read(&self, control: Control) -> io::Result<i32> {
+        match control {
+            Control::OomScoreAdj => fs::read_to_string(self.oom)?
+                .trim()
+                .parse()
+                .map_err(|_| io::ErrorKind::InvalidData.into()),
+            Control::Priority => Ok(rustix::process::getpriority_process(None)?),
+        }
+    }
+    fn write(&self, control: Control, value: i32) -> io::Result<()> {
+        match control {
+            Control::OomScoreAdj => fs::OpenOptions::new()
+                .write(true)
+                .truncate(true)
+                .open(self.oom)?
+                .write_all(value.to_string().as_bytes()),
+            Control::Priority => Ok(rustix::process::setpriority_process(None, value)?),
+        }
+    }
+}
+
+pub(super) fn process_settings() -> Result<(), Error> {
+    if std::env::var("VALETUDO_PROCESS_LIMITS").as_deref() != Ok("1") {
+        return Ok(());
+    }
+    if !cfg!(target_os = "linux")
+        || std::env::var_os("VALETUDO_DEVICE_PATH").is_none()
+        || std::env::var_os("VALETUDO_CONFIG_PATH").is_none()
+        || std::env::var_os("VALETUDO_SERVICE_FIXTURE").is_some()
+    {
+        return Err("Process limits require Linux device mode".into());
+    }
+    let host = Process {
+        oom: Path::new("/proc/self/oom_score_adj"),
+    };
+    for control in [Control::OomScoreAdj, Control::Priority] {
+        if let Err(error) = configure(&host, control) {
+            eprintln!("Could not configure {control:?}: {error}");
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn process_limits_only_raise_the_oom_adjustment() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("oom");
+    let host = Process { oom: &path };
+    assert!(configure(&host, Control::OomScoreAdj).is_err());
+    assert!(!path.exists());
+    for (value, expected) in [(-100, 666), (800, 800)] {
+        fs::write(&path, format!("{value}\n")).unwrap();
+        assert_eq!(
+            configure(&host, Control::OomScoreAdj).unwrap(),
+            (value, expected)
+        );
+        assert_eq!(host.read(Control::OomScoreAdj).unwrap(), expected);
+    }
+}

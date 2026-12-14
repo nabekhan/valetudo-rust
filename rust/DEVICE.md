@@ -30,6 +30,7 @@ Linux can use the following device file with a configured vendor transport.
 | `VALETUDO_ALLOW_REMOTE_MQTT=1` | Allows the configured broker hostname or address. TLS uses normal trust roots or the supplied CA. Certificate exceptions remain limited to literal loopback IPs. |
 | `VALETUDO_NTP_MODE=network` | On an embedded profile with NTP enabled, resolves the configured server and applies replies to the scheduling clock. The default mode is off. |
 | `VALETUDO_NTP_MODE=system` | Also sets the Unix clock. Requires clock-setting privileges and a trusted time source. Avoid enabling it on a development host. |
+| `VALETUDO_PROCESS_LIMITS=1` | In Linux device mode, raises the process OOM adjustment to at least 666 and requests nice level 10 before creating worker threads. This makes the service more likely to be killed under memory pressure. |
 | `VALETUDO_GATEWAY_PING=1` | On embedded Linux, selects the lowest-metric active default route from /proc/net/route and issues a bounded ping every 15 minutes. |
 | `VALETUDO_RUST_UPDATE` | Selects a [pinned native release](app/UPDATING.md). The update workflow checks a local file or direct HTTPS source, verifies the digest, preserves a recovery link and exits after installation. |
 | `VALETUDO_RECOVERY_DIR` | Enables supervised memory recovery. Use a dedicated, existing private directory with mode 0700 outside the asset tree, unique to this device configuration. |

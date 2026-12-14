@@ -6,7 +6,7 @@ original=$(cd "${1:?Supply a built Valetudo JavaScript checkout}" && pwd)
 test -f "$original/frontend/build/index.html"
 test -d "$original/node_modules"
 python3 -B rust/checks/architecture.py --check --original "$original"
-unset VALETUDO_TRANSPORT_PATH VALETUDO_SERVICE_FIXTURE VALETUDO_DEVICE_PATH VALETUDO_NTP_MODE VALETUDO_GATEWAY_PING \
+unset VALETUDO_PROCESS_LIMITS VALETUDO_TRANSPORT_PATH VALETUDO_SERVICE_FIXTURE VALETUDO_DEVICE_PATH VALETUDO_NTP_MODE VALETUDO_GATEWAY_PING \
       VALETUDO_ALLOW_REMOTE_MQTT VALETUDO_BIND_ADDRESS VALETUDO_RUST_UPDATE VALETUDO_EMBED_UI
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/rust/app/target}"
 cargo build --locked --manifest-path rust/app/Cargo.toml
