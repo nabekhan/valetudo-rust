@@ -21,11 +21,22 @@ struct Identity {
     hash: String,
 }
 
+impl Identity {
+    // Replacement may safely discard a damaged trial, never an unrelated file.
+    fn same_file(&self, path: &Path) -> io::Result<bool> {
+        let meta = path.symlink_metadata()?;
+        Ok(meta.is_file()
+            && meta.uid() == rustix::process::geteuid().as_raw()
+            && meta.dev() == self.dev
+            && meta.ino() == self.ino)
+    }
+}
+
 fn identity(path: &Path) -> io::Result<Identity> {
     let meta = path.symlink_metadata()?;
     if !meta.is_file()
         || meta.mode() & 0o6022 != 0
-        || meta.mode() & 0o111 == 0
+        || meta.mode() & 0o500 != 0o500
         || meta.uid() != rustix::process::geteuid().as_raw()
     {
         return Err(io::Error::other("Untrusted update executable"));
@@ -90,8 +101,7 @@ impl Trial {
         }
         let trial: Self = serde_json::from_reader(File::open(path)?)?;
         let prev = sibling(target, ".previous");
-        let current = identity(target)?;
-        if current == trial.old {
+        if trial.old.same_file(target)? && identity(target)? == trial.old {
             // Power loss before replacement, or during rollback cleanup.
             if prev.try_exists()? {
                 if identity(&prev)? != trial.old {
@@ -102,10 +112,7 @@ impl Trial {
             trial.clear(target)?;
             return Ok(None);
         }
-        if current.dev != trial.new.dev
-            || current.ino != trial.new.ino
-            || identity(&prev)? != trial.old
-        {
+        if !trial.new.same_file(target)? || identity(&prev)? != trial.old {
             return Err(io::Error::other("Update files changed during trial"));
         }
         Ok(Some(trial))
@@ -114,9 +121,12 @@ impl Trial {
     /// Validate the digest again under the guard lock before executing a trial.
     ///
     /// # Errors
-    /// Returns an error if the executable cannot be read or trusted.
+    /// Returns an error for a replaced trial. In-place damage returns false.
     pub fn intact(&self, target: &Path) -> io::Result<bool> {
-        Ok(identity(target)? == self.new)
+        if !self.new.same_file(target)? {
+            return Err(io::Error::other("Trial executable was replaced"));
+        }
+        Ok(identity(target).is_ok_and(|current| current == self.new))
     }
 
     fn clear(&self, target: &Path) -> io::Result<()> {
@@ -130,10 +140,8 @@ impl Trial {
     /// Rejects changed file identities or a damaged backup and propagates filesystem errors.
     pub fn finish(&self, target: &Path, healthy: bool) -> io::Result<()> {
         let prev = sibling(target, ".previous");
-        let current = identity(target)?;
-        if current.dev != self.new.dev
-            || current.ino != self.new.ino
-            || (healthy && current != self.new)
+        if !self.new.same_file(target)?
+            || (healthy && identity(target)? != self.new)
             || identity(&prev)? != self.old
         {
             return Err(io::Error::other("Update identity mismatch"));

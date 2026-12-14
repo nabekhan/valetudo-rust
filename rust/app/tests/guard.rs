@@ -102,3 +102,33 @@ fn corrupt_trial_never_executes_and_restores_verified_previous() {
     assert!(!sibling(&target, ".pending").exists());
     assert_eq!(guard(&target).status().unwrap().code(), Some(17));
 }
+
+#[test]
+fn unlaunchable_trial_restores_only_an_executable_backup() {
+    for damaged_backup in [false, true] {
+        let dir = tempfile::tempdir().unwrap();
+        let target = prepare(dir.path(), b"#!/bin/sh\nexit 9\n");
+        fs::set_permissions(&target, fs::Permissions::from_mode(0o600)).unwrap();
+        let prev = sibling(&target, ".previous");
+        if damaged_backup {
+            fs::set_permissions(&prev, fs::Permissions::from_mode(0o600)).unwrap();
+            assert!(!guard(&target).status().unwrap().success());
+            assert!(sibling(&target, ".pending").exists());
+        } else {
+            assert_eq!(guard(&target).status().unwrap().code(), Some(17));
+            assert!(!sibling(&target, ".pending").exists());
+        }
+    }
+}
+
+#[test]
+fn unrelated_replacement_is_neither_executed_nor_overwritten() {
+    let dir = tempfile::tempdir().unwrap();
+    let target = prepare(dir.path(), b"#!/bin/sh\nexit 9\n");
+    let unrelated = dir.path().join("unrelated");
+    file(&unrelated, b"#!/bin/sh\nexit 13\n");
+    fs::rename(unrelated, &target).unwrap();
+    assert_eq!(guard(&target).status().unwrap().code(), Some(1));
+    assert!(sibling(&target, ".pending").exists());
+    assert_eq!(fs::read(&target).unwrap(), b"#!/bin/sh\nexit 13\n");
+}
