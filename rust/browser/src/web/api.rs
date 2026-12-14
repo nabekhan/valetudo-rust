@@ -107,8 +107,17 @@ async fn request(path: &str, request: Request<'_>) -> Reply {
         .map_err(failure)?
         .dyn_into()
         .map_err(failure)?;
-    // Express returns 416 for an empty log or a suffix longer than the file.
-    if log && res.status() == 416 {
+    // Valetudo maps Express range errors to 500 but preserves Content-Range.
+    // Retry only an unsatisfiable suffix, never unrelated server failures.
+    if log
+        && (res.status() == 416
+            || (res.status() == 500
+                && res
+                    .headers()
+                    .get("Content-Range")
+                    .map_err(failure)?
+                    .is_some_and(|value| value.starts_with("bytes */"))))
+    {
         headers.delete("Range").map_err(failure)?;
         res = fetch()
             .await

@@ -97,7 +97,7 @@ const server=createServer(async(req,res)=>{
             assert.equal(req.headers.range,undefined);
         }else{
             assert.equal(req.headers.range,"bytes=-262145");
-            if(bytes.length<262145){res.writeHead(416);return res.end()}
+            if(bytes.length<262145){res.writeHead(500,{"Content-Range":"bytes */"+bytes.length});return res.end()}
             res.writeHead(206,{"Content-Type":"text/plain"});
             return res.end(bytes.subarray(-262145));
         }
