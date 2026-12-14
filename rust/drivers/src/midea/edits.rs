@@ -117,7 +117,7 @@ impl Midea {
         for n in self.parser.to_grid(coord(&p["x"])?, coord(&p["y"])?) {
             data.extend(
                 u16::try_from(n)
-                    .map_err(|_| Error::Invalid("Point outside Midea grid"))?
+                    .map_err(|_| Error::Rejected(format!(r#"The value of "value" is out of range. It must be >= 0 and <= 65535. Received {n}"#)))?
                     .to_le_bytes(),
             )
         }

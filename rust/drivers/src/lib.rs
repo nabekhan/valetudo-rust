@@ -48,3 +48,12 @@ fn default_map() -> serde_json::Value {
     });
     DEFAULT.clone()
 }
+
+#[cfg(all(
+    test,
+    feature = "roborock",
+    feature = "dreame",
+    feature = "viomi",
+    feature = "midea"
+))]
+mod model_tests;

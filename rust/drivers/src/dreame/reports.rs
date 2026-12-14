@@ -197,8 +197,10 @@ impl Dreame {
                 let mut out = json!({"__class":"ValetudoVoicePackOperationStatus","metaData":{},"type":"idle"});
                 if !self.first {
                     let raw = self.read_property(7, 3).await?;
-                    let parsed: Value =
-                        serde_json::from_str(&text(&raw).replace('\\', "")).unwrap_or_default();
+                    let parsed: Value = raw
+                        .as_str()
+                        .and_then(|s| serde_json::from_str(&s.replace('\\', "")).ok())
+                        .unwrap_or_default();
                     if !miio::truthy(&parsed) || parsed["state"] == "fail" {
                         out["type"] = json!("error")
                     }

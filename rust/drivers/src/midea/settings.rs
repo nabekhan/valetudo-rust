@@ -196,7 +196,7 @@ impl Midea {
                     "2h" => 5,
                     "3h" => 6,
                     "cold" => 7,
-                    _ => return Err(Error::Rejected(format!("Invalid value: {option}"))),
+                    _ => return Err(Error::Rejected(format!("Invalid value: {}", text(a)))),
                 };
                 self.set(0x9b, &[v]).await?
             }

@@ -3,7 +3,8 @@
 set -eu
 port=$(cd "$(dirname "$0")/.." && pwd)
 source_root=$(cd "${1:?Pass the path to the JavaScript Valetudo checkout}" && pwd)
-tmp=$(mktemp -d)
+export VALETUDO_ORIGINAL="$source_root"
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/references.XXXXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 # Stage only the reference programs. The JavaScript checkout stays read-only.
 original="$tmp/rust"
@@ -16,7 +17,7 @@ for crate in services drivers protocols browser; do
 done
 for file in services/tests/scheduler.cjs drivers/tests/miio_telemetry.cjs \
         drivers/tests/midea_telemetry.cjs drivers/tests/events.cjs drivers/tests/events.json \
-        protocols/tests/map_oracle.cjs browser/tests/eliza-reference.mjs browser/tests/xm-reference.mjs; do
+        protocols/tests/map_oracle.cjs browser/tests/eliza-reference.mjs browser/tests/xm-reference.mjs browser/tests/original.mjs; do
     cp "$port/$file" "$original/$file"
 done
 compare() {

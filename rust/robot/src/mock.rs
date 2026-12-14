@@ -48,6 +48,7 @@ enum Timer {
 
 #[derive(Debug)]
 pub struct MockValetudoRobot {
+    embedded: bool,
     map: Map,
     random: fn() -> f64,
     status: &'static str,
@@ -73,6 +74,7 @@ pub struct MockValetudoRobot {
 impl Default for MockValetudoRobot {
     fn default() -> Self {
         Self {
+            embedded: false,
             map: Map::default(),
             random: fastrand::f64,
             status: "docked",
@@ -180,6 +182,9 @@ impl ValetudoRobot for MockValetudoRobot {
             ("GET", "presets") if !profile.presets.is_empty() => {
                 Some((200, json!(profile.presets)))
             }
+            ("GET", "") if self.embedded && cap == "WifiConfigurationCapability" => {
+                Some((500, json!("not implemented")))
+            }
             ("GET", "") => self.read(cap).map(|v| (200, v)),
             ("PUT", _) => self.put(cap, resource, body, Instant::now()),
             _ => None,
@@ -241,6 +246,11 @@ impl MockValetudoRobot {
         } else {
             false
         }
+    }
+
+    /// The embedded simulator inherits the unimplemented Wi-Fi status provider.
+    pub fn set_embedded(&mut self, embedded: bool) {
+        self.embedded = embedded;
     }
 
     pub(super) fn with_random_source(random: fn() -> f64) -> Self {

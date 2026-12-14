@@ -253,6 +253,9 @@ impl Application {
             #[cfg(feature = "simulator")]
             {
                 let mut sim = Simulation::new();
+                sim.robot
+                    .0
+                    .set_embedded(services.config()["embedded"] == true);
                 if let Some(fixture) = fixture {
                     warnings = sandbox.restore(&cycle, fixture, &mut services, |map| {
                         sim.robot.0.restore_map(map)

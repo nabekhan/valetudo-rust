@@ -125,12 +125,18 @@ function describe(implementation, Robot) {
         embedded:capabilities(embedded)
     };
 }
-const models = Object.entries(robots).map(([name,Robot])=>describe(name,Robot));
-const payload = JSON.stringify({catalog:catalog.map(v=>JSON.parse(v)),models},null,2)+"\n";
-if (process.argv.includes("--check")) {
-    assert.equal(payload,originalRead(out,"utf8"),"Profile data changed. Regenerate and inspect the changes.");
+if (require.main !== module) {
+    files.set("/etc/ssl/valetudo/ca.key","");
+    files.set("/etc/ssl/valetudo/ca.pem","");
+    module.exports = {robots, backend, EventStore};
 } else {
-    fs.writeFileSync(out,payload);
+    const models = Object.entries(robots).map(([name,Robot])=>describe(name,Robot));
+    const payload = JSON.stringify({catalog:catalog.map(v=>JSON.parse(v)),models},null,2)+"\n";
+    if (process.argv.includes("--check")) {
+        assert.equal(payload,originalRead(out,"utf8"),"Profile data changed. Regenerate and inspect the changes.");
+    } else {
+        fs.writeFileSync(out,payload);
+    }
+    console.log(models.length,"models",catalog.length,"distinct capability profiles");
+    process.exit(0);
 }
-console.log(models.length,"models",catalog.length,"distinct capability profiles");
-process.exit(0);

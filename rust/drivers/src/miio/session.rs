@@ -696,6 +696,43 @@ impl Worker {
     }
 }
 
+#[cfg(all(
+    test,
+    feature = "roborock",
+    feature = "dreame",
+    feature = "viomi",
+    feature = "midea"
+))]
+impl Client {
+    pub(crate) fn replay(
+        model: Model,
+        replies: Vec<Value>,
+    ) -> (Self, tokio::task::JoinHandle<Vec<Value>>) {
+        let (tx, mut rx) = mpsc::channel(32);
+        let task = tokio::spawn(async move {
+            let mut trace = Vec::new();
+            while let Some(command) = rx.recv().await {
+                let Command::Request(request) = command else {
+                    panic!("unexpected reply")
+                };
+                let reply = replies.get(trace.len()).cloned().unwrap_or(Value::Null);
+                assert!(trace.len() < 64, "excessive commands in fixture");
+                trace.push(json!([request.message, reply]));
+                request.complete(Ok(reply));
+            }
+            trace
+        });
+        (
+            Self {
+                device_id: 123,
+                model,
+                tx,
+            },
+            task,
+        )
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

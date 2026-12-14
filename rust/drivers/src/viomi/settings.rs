@@ -120,8 +120,16 @@ impl Viomi {
                     .await?;
                 Ok(Value::Null)
             }
-            "getCurrentVoiceLanguage" | "getVoicePackOperationStatus" => {
+            "getCurrentVoiceLanguage"
+            | "getVoiceLanguageFields"
+            | "getVoicePackOperationStatus" => {
                 let response = self.send("get_downloadstatus", json!([])).await?;
+                if method == "getVoiceLanguageFields" {
+                    return Ok(match response.get("curVoice") {
+                        Some(language) => json!({"currentLanguage": language}),
+                        None => json!({}),
+                    });
+                }
                 if method == "getCurrentVoiceLanguage" {
                     return Ok(response["curVoice"].clone());
                 }

@@ -126,3 +126,41 @@ Audit emits per-domain counts and outstanding IDs. It fails on missing,
 altered, duplicate, stale, unequal or unknown cases. The integration test
 expects a failing final audit while behavior is unknown. The omission and
 interruption demonstrations use disposable journals.
+
+## Model behavior replay
+
+Build the five local packages from the same checkout before comparing vendor
+selection. Run the matrix and import the behavior observations into one fresh
+journal. The command exits nonzero on a missing reference, an unmatched
+request, an unexpected dispatch or an unintended write.
+
+```sh
+export VALETUDO_ORIGINAL="$HOME/Valetudo"
+sh rust/app/package.sh all
+state=$(mktemp -d)
+python3 -B rust/checks/parity.py matrix --state "$state/state.json"
+python3 -B rust/checks/models.py --output "$state/models.json"
+python3 -B rust/checks/parity.py observe --state "$state/state.json" --observations "$state/models.json"
+```
+
+The runner builds the cross product of original models, modes and registered
+capability names. Representative requests use the Express route vectors
+and model-specific presets. Each starts with a fresh robot. The original
+router and Rust driver dispatch use in-memory command peers. Rust receives
+the recorded synthetic replies in order. The comparison includes operations,
+command payloads, replies, host calls, HTTP results, ordered attributes and
+map update counts. Statistics timestamps must fall within the run and Dreame
+manual control nonces must be integers from 0 through 999. Only these
+generated values are replaced with stable tokens. The Viomi HTTP adapter
+reads language fields to preserve missing properties. Its operation maps to
+the original language getter. Simulator requests use the direct Rust router
+and a fixed random source. Camera cases check the installation probe.
+Streaming and wire transport tests run separately.
+
+The upstream release bundles all vendors. To compare a single-vendor
+package, the harness gives the upstream factory only that vendor's exports
+in a disposable process. It checks every excluded implementation against the
+native package and verifies the configuration and directory after rejection.
+The replay covers representative behavior per capability, including cold
+map failures and successful edits after map loading. It does not exhaust
+all settings, sequences, transport faults or hardware combinations.

@@ -31,7 +31,7 @@ use std::{
 use tokio::sync::{broadcast, mpsc, oneshot, watch};
 pub use updates::Update;
 use valetudo_robot::{
-    Robot, ValetudoRobot, dispatch,
+    Robot, ValetudoRobot,
     registry::{self, DeviceInfo, ModelProfile},
 };
 
@@ -331,6 +331,39 @@ impl LiveRobot {
         self.metadata.profile
     }
 }
+// Use the same registration and dispatch path for live and offline drivers.
+// Viomi can omit curVoice entirely. Keep that distinct from an explicit JSON
+// null without changing the scalar API used by direct driver callers.
+pub(crate) fn dispatch_capability(
+    profile: &'static ModelProfile,
+    embedded: bool,
+    method: &str,
+    capability: &str,
+    resource: &str,
+    body: &Value,
+    mut execute: impl FnMut(&str, Value) -> std::result::Result<Value, String>,
+) -> Option<(u16, Value)> {
+    profile.capability(embedded, capability)?;
+    let mut missing_language = false;
+    let (code, mut result) =
+        valetudo_robot::dispatch(method, capability, resource, body, |op, args| {
+            if op == "getCurrentVoiceLanguage" && profile.family() == registry::Family::Viomi {
+                let fields = execute("getVoiceLanguageFields", args)?;
+                missing_language = fields.get("currentLanguage").is_none();
+                Ok(fields["currentLanguage"].clone())
+            } else {
+                execute(op, args)
+            }
+        })?;
+    if code == 200
+        && missing_language
+        && let Some(fields) = result.as_object_mut()
+    {
+        fields.remove("currentLanguage");
+    }
+    Some((code, result))
+}
+
 impl ValetudoRobot for LiveRobot {
     fn capability_profile(&self, name: &str) -> Option<&'static registry::CapabilityProfile> {
         self.profile().capability(self.metadata.embedded, name)
@@ -360,13 +393,18 @@ impl ValetudoRobot for LiveRobot {
         resource: &str,
         body: &Value,
     ) -> Option<(u16, Value)> {
-        if !self.capabilities().contains(&capability) {
-            return None;
-        }
-        dispatch(method, capability, resource, body, |op, args| {
-            self.execute(capability, op, args)
-                .map_err(|e| e.to_string())
-        })
+        dispatch_capability(
+            self.profile(),
+            self.metadata.embedded,
+            method,
+            capability,
+            resource,
+            body,
+            |op, args| {
+                self.execute(capability, op, args)
+                    .map_err(|e| e.to_string())
+            },
+        )
     }
     fn poll(&mut self) {
         // The owner advances all timers independently. Acknowledge the

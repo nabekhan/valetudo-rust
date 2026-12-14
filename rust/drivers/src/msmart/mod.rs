@@ -299,6 +299,32 @@ impl Drop for Session {
     }
 }
 
+#[cfg(all(
+    test,
+    feature = "roborock",
+    feature = "dreame",
+    feature = "viomi",
+    feature = "midea"
+))]
+impl Client {
+    pub(crate) fn replay(replies: Vec<Value>) -> (Self, tokio::task::JoinHandle<Vec<Value>>) {
+        let (tx, mut rx) = mpsc::channel::<Command>(32);
+        let task = tokio::spawn(async move {
+            let mut trace = Vec::new();
+            while let Some(command) = rx.recv().await {
+                let reply = replies.get(trace.len()).cloned().unwrap_or(Value::Null);
+                assert!(trace.len() < 64, "excessive commands in fixture");
+                trace.push(json!([command.data, reply]));
+                if let Some(done) = command.completion {
+                    let _ = done.send(Ok(reply.as_str().map(|hex| hex::decode(hex).unwrap())));
+                }
+            }
+            trace
+        });
+        (Self(tx), task)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
