@@ -2,13 +2,14 @@
 // every render block, crossing the song's order jump.
 import {readFileSync} from "node:fs";
 import {gunzipSync} from "node:zlib";
-import ts from "typescript";
-const code=ts.transpileModule(readFileSync("../../frontend/src/util/XmPlayer.ts","utf8"),{
+import {src,originalRequire} from "./original.mjs";
+const ts=originalRequire("typescript");
+const code=ts.transpileModule(readFileSync(src+"/util/XmPlayer.ts","utf8"),{
     compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}
 }).outputText;
 const Player=new Function("exports",code+";return exports.XmPlayer;")({});
 const player=new Player();
-const bytes=gunzipSync(readFileSync("../../frontend/src/assets/raw/keygen.xm.gz"));
+const bytes=gunzipSync(readFileSync(src+"/assets/raw/keygen.xm.gz"));
 if(!await player.load(Uint8Array.from(bytes).buffer))throw Error("Invalid XM");
 process.stdout.write(bytes);
 const channels=[new Float32Array(4096),new Float32Array(4096)];

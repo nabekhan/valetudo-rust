@@ -1,6 +1,6 @@
 //! Updater state and action projection from API v2.
 use crate::markup::{esc, icon};
-use pulldown_cmark::{Event, Options, Parser, Tag, html};
+use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd, TextMergeStream, html};
 use serde_json::Value;
 
 #[derive(Clone, Copy, PartialEq)]
@@ -57,54 +57,119 @@ fn safe_url(url: &str) -> bool {
     }
 }
 
+// A single HTML block may contain both tags and ordinary text. Only
+// re-emit complete, attribute-free formatting tags.
+fn formatting(raw: &str) -> String {
+    let mut out = String::new();
+    for part in raw.split_inclusive('>') {
+        if let Some(index) = part.rfind('<') {
+            let tag = &part[index..];
+            if matches!(
+                tag,
+                "<br>"
+                    | "<br/>"
+                    | "<br />"
+                    | "<hr>"
+                    | "<hr/>"
+                    | "<hr />"
+                    | "<details>"
+                    | "</details>"
+                    | "<summary>"
+                    | "</summary>"
+                    | "<b>"
+                    | "</b>"
+                    | "<strong>"
+                    | "</strong>"
+                    | "<em>"
+                    | "</em>"
+                    | "<i>"
+                    | "</i>"
+                    | "<kbd>"
+                    | "</kbd>"
+                    | "<code>"
+                    | "</code>"
+                    | "<sup>"
+                    | "</sup>"
+                    | "<sub>"
+                    | "</sub>"
+                    | "<p>"
+                    | "</p>"
+            ) {
+                out.push_str(&esc(&part[..index]));
+                out.push_str(tag);
+                continue;
+            }
+        }
+        out.push_str(&esc(part));
+    }
+    out
+}
+
+fn autolinks(text: &str) -> String {
+    use std::{fmt::Write, sync::LazyLock};
+    static LINKS: LazyLock<regex_lite::Regex> = LazyLock::new(|| {
+        regex_lite::Regex::new(
+            r"(?i)(?:https?://|www\.)[a-z0-9][^\s<>]*|[a-z0-9._+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+",
+        )
+        .unwrap()
+    });
+    let mut out = String::new();
+    let mut last = 0;
+    for m in LINKS.find_iter(text) {
+        if text[..m.start()].ends_with(|c: char| c.is_alphanumeric() || c == '_') {
+            continue;
+        }
+        let mut label = m.as_str();
+        let mut extra = label
+            .matches(')')
+            .count()
+            .saturating_sub(label.matches('(').count());
+        loop {
+            label = label.trim_end_matches(['.', ',', ':', ';', '!', '?', '*', '_', '~']);
+            if extra == 0 || !label.ends_with(')') {
+                break;
+            }
+            extra -= 1;
+            label = &label[..label.len() - 1];
+        }
+        let prefix = if label
+            .get(..4)
+            .is_some_and(|p| p.eq_ignore_ascii_case("www."))
+        {
+            "http://"
+        } else if label.contains("://") {
+            ""
+        } else {
+            "mailto:"
+        };
+        out.push_str(&esc(&text[last..m.start()]));
+        let escaped = esc(label);
+        write!(out, r#"<a href="{prefix}{escaped}">{escaped}</a>"#).unwrap();
+        last = m.start() + label.len();
+    }
+    out.push_str(&esc(&text[last..]));
+    out
+}
+
 fn markdown(text: &str) -> String {
     let options = Options::ENABLE_TABLES
         | Options::ENABLE_STRIKETHROUGH
         | Options::ENABLE_TASKLISTS
         | Options::ENABLE_GFM;
-    let events = Parser::new_ext(text, options).map(|mut event| {
+    let mut literal = 0usize;
+    let events = TextMergeStream::new(Parser::new_ext(text, options)).map(|mut event| {
         match &mut event {
-            Event::Start(Tag::Link { dest_url, .. } | Tag::Image { dest_url, .. })
-                if !safe_url(dest_url) =>
-            {
-                *dest_url = "".into();
+            Event::Start(Tag::Link { dest_url, .. } | Tag::Image { dest_url, .. }) => {
+                literal += 1;
+                if !safe_url(dest_url) {
+                    *dest_url = "".into();
+                }
             }
-            // Release text comes from the server. Keep simple formatting but
-            // never insert arbitrary HTML attributes into the delegated UI.
-            Event::Html(raw) | Event::InlineHtml(raw)
-                if !matches!(
-                    raw.trim(),
-                    "<br>"
-                        | "<br/>"
-                        | "<br />"
-                        | "<hr>"
-                        | "<hr/>"
-                        | "<hr />"
-                        | "<details>"
-                        | "</details>"
-                        | "<summary>"
-                        | "</summary>"
-                        | "<b>"
-                        | "</b>"
-                        | "<strong>"
-                        | "</strong>"
-                        | "<em>"
-                        | "</em>"
-                        | "<i>"
-                        | "</i>"
-                        | "<kbd>"
-                        | "</kbd>"
-                        | "<code>"
-                        | "</code>"
-                        | "<sup>"
-                        | "</sup>"
-                        | "<sub>"
-                        | "</sub>"
-                        | "<p>"
-                        | "</p>"
-                ) =>
-            {
-                return Event::Text(raw.clone());
+            Event::Start(Tag::CodeBlock(_)) => literal += 1,
+            Event::End(TagEnd::Link | TagEnd::Image | TagEnd::CodeBlock) => literal -= 1,
+            Event::Text(t) if literal == 0 => return Event::InlineHtml(autolinks(t).into()),
+            Event::Html(raw) | Event::InlineHtml(raw) => {
+                return Event::InlineHtml(formatting(raw).into());
             }
             _ => {}
         }

@@ -94,13 +94,16 @@ pub(crate) fn runtime(data: &Value) -> String {
     html
 }
 
-fn table(keys: &str, values: &str, rows: &Value) -> String {
+fn table(keys: &str, values: &str, rows: &Value, sorted: bool) -> String {
     let mut html = format!(
         "<table class=runtime-table><thead><tr><th>{keys}</th><th>{values}</th></tr></thead><tbody>"
     );
-    // serde_json's default object map is ordered by key.
     if let Some(entries) = rows.as_object() {
-        for (key, value) in entries {
+        let mut rows: Vec<_> = entries.iter().collect();
+        if sorted {
+            rows.sort_unstable_by(|a, b| a.0.encode_utf16().cmp(b.0.encode_utf16()));
+        }
+        for (key, value) in rows {
             write!(
                 html,
                 "<tr><th scope=row>{}</th><td>{}</td></tr>",
@@ -119,11 +122,11 @@ pub(crate) fn node(data: &Value) -> String {
         ("execPath", &data["execPath"]),
         ("execArgv", &arguments(&data["execArgv"])),
     ]);
-    html.push_str(&table("Dependency", "Version", &data["versions"]));
+    html.push_str(&table("Dependency", "Version", &data["versions"], false));
     html
 }
 pub(crate) fn environment(data: &Value) -> String {
-    table("Key", "Value", &data["env"])
+    table("Key", "Value", &data["env"], true)
 }
 
 struct Partition {

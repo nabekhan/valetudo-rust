@@ -128,18 +128,16 @@ advertisement, scheduled execution or installation on hardware.
 
 ## Reproduction
 
-Use the original checkout with the frontend dependencies, built frontend
-comparison bundle, existing DOM test dependencies, Node 24, the Rust Wasm
-target, wasm-bindgen 0.2.130 and an already built Rust simulator. The
-commands assume the local tool and Cargo cache paths from this checkout.
-The lockfile includes regex-lite 0.1.9. A new cache needs `cargo fetch --locked`
-before offline mode.
+The comparison fixtures need a separate original checkout with its npm
+dependencies and frontend build, Node 24, the Rust Wasm target and
+wasm-bindgen 0.2.130. Set `VALETUDO_ORIGINAL` to that checkout's absolute
+path. The release application has no dependency on it.
 
 ```sh
+sh rust/app/package.sh
 cd rust/browser
-export PATH="$PWD/../.overnight/tools/bin:$PATH"
-export CARGO_HOME="$PWD/target/cargo"
-export CARGO_NET_OFFLINE=true
+export VALETUDO_TEST_APP="$PWD/../app/target/dist/valetudo"
+npm ci --prefix tests/dom
 cargo fmt --all -- --check
 cargo test --locked
 cargo clippy --locked --all-targets --all-features -- -D warnings
@@ -152,7 +150,12 @@ node tests/video-reference.mjs --check
 for profile in desktop mobile; do
   node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile"
 done
-tests/dom/run.sh
+node tests/simulator.mjs
+# Optional second browser engine
+npm install --prefix target/playwright --no-save playwright-core@1.65.2
+node target/playwright/node_modules/playwright-core/cli.js install webkit
+node tests/simulator.mjs --webkit
+sh tests/dom/run.sh
 node tests/dom/shell.mjs cache
 for scenario in directVideo consent polling; do
   node tests/dom/device.mjs "$scenario"
@@ -178,14 +181,16 @@ now embeds this UI. The original npm entry points remain unchanged.
 * Happy DOM supplies browser APIs and Skia draws test canvases. Native page
   layout, Material transitions, physical touch, GPU compositing, audible
   output, download dialogs and authentication prompts remain unverified.
-  The new Chrome comparison exercised desktop and mobile layout, hit testing,
-  SSE, navigation and commands with isolated profiles. WebKit remains unverified. Firmware-specific behavior used synthetic responses.
+  Chrome and Playwright WebKit exercised desktop and mobile layout, hit testing,
+  SSE, navigation and commands with isolated profiles. Firmware-specific behavior used synthetic responses.
 * Map expansion retains the 16-megapixel budget. Camera playback targets
   MPEG-1 I/P frames, with a 2 MiB PES limit and a 4,194,304-pixel frame
   limit. Noise, display timing and worker fallback can differ.
-* Release notes render Markdown with selected safe HTML. Complete remark-gfm
-  behavior and arbitrary raw HTML remain unconverted. Dependency lists
-  sort keys, and unstructured simulator logs have a plain text fallback.
+* Release notes recognize bare HTTP links, www addresses, email and selected
+  formatting tags. Unsafe HTML stays escaped. The comparison checks links,
+  code spans, emphasis and disclosure widgets against React Markdown.
+  Dependency versions retain API order. Environment names use JavaScript
+  string ordering. Unstructured logs have a plain text fallback.
   Timer labels preserve whole Unicode scalars, and excessively large
   iteration ranges are rejected.
 * Two previously implemented extensions go beyond the original route UI.
@@ -224,8 +229,12 @@ now embeds this UI. The original npm entry points remain unchanged.
   run also timed out waiting for the Go To selection to clear. The final
   isolated DOM run passed end to end, including the destination and path at
   [2560, 2681], the admin failure cases and simulated restart. Run the paired
-  comparisons and DOM suite sequentially. An early run was interrupted when
-  the runner was edited during execution. No expected results were relaxed.
+  comparisons and DOM suite sequentially. A later concurrent run also
+  observed a frame mismatch during recovery from missing status. On
+  another run, preparing the reference frame took long enough for the
+  one-second status cache to expire. The test now prepares that frame
+  before sending the recovery event and waits for the canvas to repaint.
+  Three consecutive runs passed both pixel and request-count checks.
 * Node emitted module-format and experimental-feature warnings. The original
   MUI timer dialog reported missing layout for its anchor in Happy DOM.
   The shell failure scenario intentionally returned HTTP 401.

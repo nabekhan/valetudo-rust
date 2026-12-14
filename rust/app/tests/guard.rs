@@ -68,7 +68,13 @@ fn real_http_startup_confirms_trial() {
         dir.path(),
         &fs::read(env!("CARGO_BIN_EXE_valetudo")).unwrap(),
     );
-    let mut child = guard(&target).spawn().unwrap();
+    let assets = dir.path().join("assets");
+    fs::create_dir(&assets).unwrap();
+    fs::write(assets.join("index.html"), "trial").unwrap();
+    let mut child = guard(&target)
+        .env("VALETUDO_ASSETS", assets)
+        .spawn()
+        .unwrap();
     let start = Instant::now();
     while sibling(&target, ".previous").exists() {
         assert!(child.try_wait().unwrap().is_none());

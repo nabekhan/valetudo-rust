@@ -54,31 +54,38 @@ To run extended comparisons, set `VALETUDO_ORIGINAL` to the JavaScript repositor
 ```sh
 sh rust/checks/references.sh "$VALETUDO_ORIGINAL"
 sh rust/checks/openapi.sh "$VALETUDO_ORIGINAL"
+sh rust/app/package.sh all
+python3 -B rust/checks/vendor_packages.py
+python3 -B rust/checks/browser_vendor.py --package
 VALETUDO_EXTENDED_DIFF=1 sh rust/checks/compare-upstream.sh "$VALETUDO_ORIGINAL"
 (cd rust/browser && VALETUDO_TEST_APP="$PWD/../app/target/dist/valetudo" node tests/simulator.mjs)
 ```
 
-The rejection replay uses a common commit identifier in the temporary copy of the original build metadata. It compares version, response headers, bodies and status codes. The Chrome test runs both interfaces against separate instances of the same Rust backend. HTTP comparisons exercise both backends independently.
+For WebKit, follow the [browser test instructions](browser/STATUS.md#reproduction).
+
+The rejection replay uses a common commit identifier in the temporary copy of the original build metadata. It compares version, response headers, bodies and status codes. The Chrome and WebKit comparisons run both interfaces against separate instances of the same Rust backend. HTTP comparisons exercise both backends independently.
 
 ## Remaining differences
 
 * Firmware import requires Linux device mode. Missing or malformed keys fail closed. No distribution image is included.
 * Production updates use an administrator-pinned Rust build. The original public Node release feed cannot safely select compatible native binaries. Automatic boot recovery requires the packaged guard. Direct launch retains manual recovery.
-* Browser engines beyond Chrome, multiple network interfaces, external service interoperability and every firmware revision are outside the current comparison. Log views request a 256 KiB tail plus one byte and retry without a range when a short or rotated file cannot satisfy the suffix range.
+* Browser engines beyond Chrome and Playwright WebKit, multiple network interfaces, external service interoperability and every firmware revision are outside the current comparison. Log views request a 256 KiB tail plus one byte and retry without a range when a short or rotated file cannot satisfy the suffix range.
 * The HTTP comparison uses the original checkout's fallback validation. The separate generated-schema comparison covers all 63 request bodies. Auth rejects malformed UTF-8. Timing, queue saturation, clock transitions and invalid inputs can still expose differences.
 
 ## Software comparison results
 
-The December 14, 2026 run used the JavaScript checkout at `8d38e5f5` and an Apple Silicon host. The standalone suite passed 390 tests across seven Cargo projects. The app suite accounts for 97 of those tests. Strict Clippy passed for all four single-vendor profiles and the universal profile.
+The December 14, 2026 run used the JavaScript checkout at `8d38e5f5` and an Apple Silicon host. The standalone suite passed 398 tests across seven Cargo projects. The application accounts for 105 of those tests, including the guard. Strict Clippy passed for all four single-vendor profiles and the universal profile.
 
 | Boundary | Evidence from this run |
 | --- | --- |
-| HTTP | 399 comparisons, 18 media and rate-limit checks and 46 additional request replays. The tests include static validators, combined ranges, authentication, compressed streams and restart. |
+| HTTP | 399 comparisons, 18 media and rate-limit checks and 46 additional request replays. The generated schema matched the JavaScript validator on 666 inputs across 63 operations and six live HTTP cases. The tests include static validators, combined ranges, authentication, compressed streams and restart. |
 | Timers | 46 API and state comparisons, eight imported job traces and seven diagnostic checks. |
 | Maps | Roborock S7, Dreame D9 and Viomi V8 upload, damage recovery, room and restriction comparisons. Midea coverage uses recorded frames and the synthetic J12 peer. |
 | MQTT | Local DNS and verified TLS, subscription changes, Home Assistant discovery payloads, commands, counters, reconnect and map publication. |
 | Camera | Four helper scenarios matched Node, including early exit and an unresponsive process. Four more Rust scenarios covered silence, shutdown, bind failure and spawn failure. A separate test verifies a persistent disable marker. |
-| Device and services | Embedded process launch with supplied observations, fake Linux command output and temporary model files, NTP packets, discovery response routing, supervisor checkpoint restoration and temporary non-runnable ELF replacement. No host clock, wireless settings or installed application changed. |
-| Browser and packaging | 83 packaged files, 33 simulator writes with readback, navigation, live logs and a failed refresh followed by reopening the view. The Chrome comparison matched desktop and mobile canvas sizes, navigation and commands. Skia matched 52 worker frames. |
+| Device and services | Embedded process launch with supplied observations, fake Linux command output and temporary model files, NTP packets, discovery response routing, supervisor checkpoint restoration and temporary ELF replacement. Five guard tests cover HTTP confirmation, failed launch, timeout, interrupted installation and backup tampering. No host clock, wireless settings or installed application changed. |
+| Vendor packages | Roborock contained 15 models, Dreame 31, Viomi 3 and Midea 6. The universal build included all 55 and the simulator. Each vendor package rejected out-of-family configurations. |
+| Vendor browser sessions | Loopback peers exercised Roborock S7 dashboard commands and S8 video playback, resize and stream shutdown through the packaged Wasm UI. |
+| Browser and packaging | 83 packaged files, 33 simulator writes with readback, navigation, live logs and a failed refresh followed by reopening the view. Chrome and WebKit matched desktop and mobile canvas sizes, navigation and commands. Skia matched 52 worker frames. |
 
 These checks overlap. No percentage of total production parity can be inferred from the counts.

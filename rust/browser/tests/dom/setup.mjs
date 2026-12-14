@@ -1,3 +1,4 @@
+import {src} from "../original.mjs";
 // Exercise the built Wasm under a subdirectory, including readbacks and
 // delayed requests. Compare writes with the original axios client offline.
 import {createServer} from "node:http";
@@ -11,7 +12,7 @@ import {installCanvas} from "./canvas.mjs";
 import {request} from "./controls-reference.mjs";
 
 const scenario=process.argv[2]??"settings";
-const source=path=>readFileSync("../../frontend/src/"+path,"utf8");
+const source=path=>readFileSync(src+"/"+path,"utf8");
 const mqttSource=source("options/connectivity/MQTTConnectivityPage.tsx");
 const helpers=mqttSource.slice(mqttSource.indexOf("const sanitizeStringForMQTT"),mqttSource.indexOf("const MQTTConnectivity ="));
 const utils=source("utils.ts");

@@ -1,14 +1,8 @@
 // Test-only oracle. Render the checkout's React controls against the same
 // query snapshots and record the original axios calls without network access.
-import {createRequire} from "node:module";
+import {src,originalRequire as require} from "../original.mjs";
 import {readFileSync} from "node:fs";
 import {dirname,resolve} from "node:path";
-import {fileURLToPath} from "node:url";
-
-const src=process.env.VALETUDO_ORIGINAL
-    ? resolve(process.env.VALETUDO_ORIGINAL,"frontend/src")
-    : fileURLToPath(new URL("../../../../frontend/src/",import.meta.url));
-const require=createRequire(resolve(src,"../package.json"));
 const React=require("react");
 const {renderToStaticMarkup}=require("react-dom/server");
 const ts=require("typescript");

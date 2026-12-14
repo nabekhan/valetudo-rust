@@ -12,7 +12,7 @@ const scenario=process.argv[2]??"diagnostics";
 const log="/valetudo/log/content",level="/valetudo/log/level",state="/updater/state";
 const runtime="/system/runtime/info",host="/system/host/info";
 const status=(name,extra={})=>({__class:"ValetudoUpdater"+name+"State",busy:false,...extra});
-const approval=status("ApprovalPending",{version:"2.0",changelog:"## News\n\n**Read me** before updating.\n\n- First\n- Second"});
+const approval=status("ApprovalPending",{version:"2.0",changelog:"## News\n\n**Read me** before updating.\n\n- First\n- Second\n\n(https://example.org/a(b)), www.example.org. news@example.org\n\n`https://example.org/code` [www.example.org](https://example.org)\n\n<details><summary>More</summary><kbd>Enter</kbd></details>"});
 const downloaded=status("ApplyPending",{version:"2.0"});
 const line=(n,type,text)=>"[2026-12-12T10:11:0"+n+".123Z] ["+type+"] "+text;
 const data={
@@ -31,7 +31,7 @@ const data={
         mem:{total:268435456,free:134217728,valetudo_current:10485760,valetudo_max:16777216},
         cpus:[{usage:{user:7,nice:2,sys:0.5,idle:89.5,irq:1}},{usage:{user:1,nice:0,sys:3,idle:96,irq:0}}]},
     [runtime]:{uptime:340,uid:11,gid:0,pid:987,argv:["start","--quiet"],execPath:"/synthetic/bin/node",
-        execArgv:["--a","--b"],versions:{node:"test",v8:"dev"},env:{Z_SAMPLE:"<img>",A_SAMPLE:"one"},
+        execArgv:["--a","--b"],versions:{v8:"dev",node:"test"},env:{Z_SAMPLE:"<img>",A_SAMPLE:"one"},
         phoenix:{canReincarnate:true,generation:7}},
     [log]:[line(1,"DEBUG","connect"),line(2,"ERROR","<b>broken</b>"),"  trace details",line(3,"INFO","ready")].join("\n"),
     [level]:{current:"info",presets:["trace","debug","info","warn","error"]},
@@ -108,7 +108,7 @@ async function diagnostics(){
     assert.equal(find("#info-runtime img"),null);
     assert.ok(!find("#info-runtime").textContent.includes("Z_SAMPLE"));
     await act("admin-node");
-    assert.match(find("#modal").textContent,/Node information.*execPath.*synthetic.*--a --b.*DependencyVersion.*nodetest.*v8dev/s);
+    assert.match(find("#modal").textContent,/Node information.*execPath.*synthetic.*--a --b.*DependencyVersion.*v8dev.*nodetest/s);
     await click("#modal footer button");
     await act("admin-env");
     assert.deepEqual(all(document,"#modal tbody tr").map(e=>e.textContent),["A_SAMPLEone","Z_SAMPLE<img>"]);
@@ -228,6 +228,11 @@ async function updater(){
     compare();
     assert.ok(find(".changelog").hasAttribute("open"));
     assert.equal(find(".changelog strong").textContent,"Read me");
+    const {originalMarkdown}=await import("./original-markdown.mjs");
+    const original=document.createElement("div");
+    original.innerHTML=originalMarkdown(approval.changelog);
+    const semantics=root=>Array.from(root.querySelectorAll("a,code,details summary,kbd,strong"),e=>[e.localName,e.textContent,e.getAttribute("href")]);
+    assert.deepEqual(semantics(find(".changelog div")),semantics(original));
     find(".changelog").removeAttribute("open");
     await click("#refresh-updater");
     assert.ok(!find(".changelog").hasAttribute("open"));

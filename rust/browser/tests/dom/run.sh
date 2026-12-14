@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/../.."
-for scenario in shell log-window assistant wifi failure reconnect fallback; do
+for scenario in shell log-range log-window assistant wifi failure reconnect fallback; do
     node tests/dom/shell.mjs "$scenario"
 done
 (

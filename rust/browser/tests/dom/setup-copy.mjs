@@ -1,12 +1,9 @@
+import {src} from "../original.mjs";
 // The production Wasm embeds HTML. Check it against the same Markdown
 // pipeline as HelpDialog without shipping a Markdown interpreter.
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import React from "react";
-import {renderToStaticMarkup} from "react-dom/server";
-import Markdown from "react-markdown";
-import gfm from "remark-gfm";
-import raw from "rehype-raw";
+import {originalMarkdown} from "./original-markdown.mjs";
 import {Window} from "happy-dom";
 
 const window=new Window();
@@ -28,8 +25,8 @@ const cases=[
     ...["MapManagement","MapUtilities"].map(name=>[name,"options/res/"+name+"Help"])
 ];
 for(const [file,path] of cases){
-    const source=read("../../frontend/src/"+path+".ts").split(String.fromCharCode(96))[1];
-    const original=parse(renderToStaticMarkup(React.createElement(Markdown,{remarkPlugins:[gfm],rehypePlugins:[raw]},source)));
+    const source=read(src+"/"+path+".ts").split(String.fromCharCode(96))[1];
+    const original=parse(originalMarkdown(source));
     const copy=parse(read("src/web/copy/"+file+".html"));
     // The <h2> lives in the Rust dialog header.
     assert.deepEqual(contents(copy),contents(original),path);

@@ -1,9 +1,10 @@
+import {src} from "./original.mjs";
 // Run with Node 24 from rust/browser. Only synthetic inputs are written.
 import {readFileSync, writeFileSync} from "node:fs";
 import {stripTypeScriptTypes} from "node:module";
 
 function read(file) {
-    return readFileSync(new URL("../../../frontend/src/" + file + ".ts", import.meta.url), "utf8");
+    return readFileSync(src+"/"+file+".ts", "utf8");
 }
 
 // Link the original pure functions without bundling the React or DOM entry points.
@@ -84,7 +85,7 @@ const lines = [[1,1,1,1],[3.2,5,3,4.9],[0,0,-5,13],[-0.5,1.7,10,9]].map(v=>snap(
 const ramps = [[1,1,6,3,3,9,-2,7],[1,2,4,2,4,9,1,9]].map(v=>snap(api.RampClientStructure,v));
 
 // Run the fit and wheel math from BaseMap with an axis-aligned recording context.
-const base = readFileSync(new URL("../../../frontend/src/map/BaseMap.tsx", import.meta.url), "utf8");
+const base = readFileSync(src+"/map/BaseMap.tsx", "utf8");
 const between = (start,end) => base.slice(base.indexOf(start),base.indexOf(end,base.indexOf(start)));
 const viewportCode = stripTypeScriptTypes([
     read("map/utils/helpers").replace(/^import .*$/gm,"").replace(/^export /gm,""),

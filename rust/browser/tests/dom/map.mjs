@@ -8,7 +8,7 @@ import {setTimeout as sleep} from "node:timers/promises";
 import assert from "node:assert/strict";
 import Worker from "./worker.mjs";
 import {checkEdits} from "./edit.mjs";
-import {compare,matches} from "./map-reference.mjs";
+import {compare,matches,reference} from "./map-reference.mjs";
 
 const limited=process.argv[2]==="limited";
 const statusFailure=process.argv[2]==="statusFailure";
@@ -261,9 +261,16 @@ async function run(){
         await waitFor(()=>find("#map-error").textContent==="No robot status",10000);
         assert.equal(statusAttempts,4);
         assert.equal(find("#map-panel").textContent,"");
+        // The first reference render loads TypeScript classes and images.
+        // Keep it outside the one-second attribute cache window under test.
+        const options={editor:"segments"};
+        const expected=await reference(raw,box,options);
         status("docked");
         await waitFor(()=>!find("#map-error").textContent && pixel(830,590)[2]===255);
-        await compare(raw,canvas(),{editor:"segments"});
+        await frames();
+        assert.equal(canvas().width,box.width);
+        assert.equal(canvas().height,box.height);
+        await compare(raw,canvas(),options,expected);
         await navigateMap("robot_coverage");
         await waitFor(()=>pixel(680,530)[0]>150);
         await compare(raw,canvas(),{coverage:true});

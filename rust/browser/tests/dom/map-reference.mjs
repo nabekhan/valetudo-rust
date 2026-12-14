@@ -43,7 +43,7 @@ const load=Function("window","navigator","DOMMatrix","DOMPoint","Image","documen
     "\nreturn {images,preprocessMap,PROCESS_LAYERS,PathDrawer,StructureManager,Canvas2DContextTrackingWrapper,"+
     clients.map(name=>name+"ClientStructure").join(",")+"}");
 let api;
-async function reference(raw,canvas,{scale=10,x=-60,y=-70,palette="light",selected=[],coverage=false,editor,drafts=[],active=[],taps=[]}={}){
+export async function reference(raw,canvas,{scale=10,x=-60,y=-70,palette="light",selected=[],coverage=false,editor,drafts=[],active=[],taps=[]}={}){
     api??=load(window,window.navigator,DOMMatrix,DOMPoint,Image,{
         createElement(tag){assert.equal(tag,"canvas");return createCanvas(1,1)}
     });
@@ -111,8 +111,8 @@ export function preprocess(raw){
 }
 
 export let matches=0;
-export async function compare(raw,canvas,options){
-    const expected=await reference(raw,canvas,options);
+export async function compare(raw,canvas,options,prepared){
+    const expected=prepared??await reference(raw,canvas,options);
     const actual=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;
     let differences=0,first=[],bins={};
     for(let i=0;i<actual.length;i+=4){

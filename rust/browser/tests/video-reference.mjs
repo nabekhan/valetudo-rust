@@ -1,7 +1,9 @@
 // Snapshot the installed frontend software decoder on a synthetic MPEG-TS.
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
-import {Canvas2DRenderer,MPEG1Video,TSDemuxer} from "jsmpeg";
+import {root} from "./original.mjs";
+import {pathToFileURL} from "node:url";
+const {Canvas2DRenderer,MPEG1Video,TSDemuxer}=await import(pathToFileURL(root+"/node_modules/jsmpeg/dist/index.js"));
 const decoder=new MPEG1Video({decodeFirstFrame:false});
 const ts=new TSDemuxer();
 const frames=[];

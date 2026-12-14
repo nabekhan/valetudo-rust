@@ -2,6 +2,7 @@
 import gzip
 import http.client
 import json
+import os
 from pathlib import Path
 import socket
 import subprocess
@@ -10,6 +11,8 @@ import uuid
 
 from smoke import ROOT, call, simulator
 from vendor_smoke import TOKEN, packet, read_request
+
+REFERENCE = Path(os.environ.get("VALETUDO_ORIGINAL", ROOT)).resolve()
 
 
 ORACLE = """
@@ -86,7 +89,7 @@ def compare(model, sample, peer, settings):
         hello, endpoint = peer.recvfrom(64)
         assert hello == bytes.fromhex("21310020" + "ff" * 28)
         peer.sendto(packet(), endpoint)
-        binary = (ROOT / "backend/test/lib/robots" / sample).read_bytes()
+        binary = (REFERENCE / "backend/test/lib/robots" / sample).read_bytes()
         roborock = model.startswith("Roborock")
         payload = gzip.compress(binary) if roborock else binary
 
@@ -106,7 +109,7 @@ def compare(model, sample, peer, settings):
             return call(port, "/api/v2/robot/state/map")
 
         reference = json.loads(subprocess.run(
-            ["node", "-e", UPLOAD_ORACLE, model], input=payload, cwd=ROOT,
+            ["node", "-e", UPLOAD_ORACLE, model], input=payload, cwd=REFERENCE,
             check=True, stdout=subprocess.PIPE, timeout=10,
         ).stdout)
         first = upload_map(payload, lookup=roborock)
@@ -123,7 +126,7 @@ def compare(model, sample, peer, settings):
                 assert actual_map[key] == original_map[key], (model, key)
         assert len(nonces) == 4
         expected = json.loads(subprocess.run(
-            ["node", "-e", ORACLE], input=data, cwd=ROOT, check=True,
+            ["node", "-e", ORACLE], input=data, cwd=REFERENCE, check=True,
             stdout=subprocess.PIPE, timeout=10,
         ).stdout)
         assert expected[0], "Expected a nonempty test map"

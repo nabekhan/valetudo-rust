@@ -2,8 +2,9 @@
 // MUI menu handling and validation. Only the query snapshots are supplied.
 import assert from "node:assert/strict";
 import {Window} from "happy-dom";
-import React from "react";
+
 import {setTimeout as sleep} from "node:timers/promises";
+import {originalRequire} from "../original.mjs";
 import {scheduleReference} from "./controls-reference.mjs";
 import {waitFor} from "./environment.mjs";
 
@@ -13,7 +14,8 @@ export async function originalDialog(data,template){
     for(const key of ["DocumentFragment","Element","Node","HTMLElement","MutationObserver","HTMLInputElement","Event","MouseEvent","getComputedStyle","requestAnimationFrame","cancelAnimationFrame"]){
         globalThis[key]=window[key];
     }
-    const {createRoot}=await import("react-dom/client");
+    const React=originalRequire("react");
+    const {createRoot}=originalRequire("react-dom/client");
     const oracle=scheduleReference(data);
     const host=document.body.appendChild(document.createElement("div"));
     const root=createRoot(host);

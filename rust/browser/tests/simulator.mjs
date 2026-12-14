@@ -1,7 +1,8 @@
 // Real browser comparison. Run from rust/browser with both release UIs built.
 import assert from "node:assert/strict";
 import {writeFile} from "node:fs/promises";
-import {browser} from "./chrome.mjs";
+const webkit=process.argv.includes("--webkit");
+const {browser}=await import(webkit?"./webkit.mjs":"./chrome.mjs");
 import {simulator} from "./loopback.mjs";
 
 async function exercise(url,rust,mobile){
@@ -10,7 +11,7 @@ async function exercise(url,rust,mobile){
         assert.equal(wasm.headers.get("content-type"),"application/wasm");
         assert.ok(WebAssembly.validate(await wasm.arrayBuffer()));
     }
-    const name=(rust?"rust":"original")+(mobile?"-mobile":"-desktop");
+    const name=(webkit?"webkit-":"")+(rust?"rust":"original")+(mobile?"-mobile":"-desktop");
     return browser(async({call,evaluate,until,click,errors,requests,events})=>{
         const width=mobile?390:1200,height=mobile?844:864;
         await call("Emulation.setDeviceMetricsOverride",{width,height,mobile,deviceScaleFactor:mobile?2:1});
