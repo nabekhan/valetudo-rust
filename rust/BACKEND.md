@@ -1,5 +1,7 @@
 # Backend audit
 
+> This review describes the initial loopback port. See [device integration and software parity](DEVICE.md) for the current runtime options and remaining gaps.
+
 This checkout runs a native Rust server and four vendor families against loopback peers. It can exercise the firmware protocols and embedded service lifecycle with supplied observations. It cannot replace a running vacuum service on hardware. The browser was outside this audit.
 
 ## Reproduce
@@ -70,14 +72,14 @@ Add a `device` object to the JSON in `VALETUDO_SERVICE_FIXTURE`. Without that ob
 | --- | --- |
 | `files` | Required dictionary of synthetic path keys to text. The registry reads model selectors and firmware versions here. MiIO configuration text must include a model, did and key for detection. Transport inputs are supplied separately. The [Viomi example](checks/vendor_smoke.py) boots without reading any firmware path on the host. |
 | `link`, `addresses`, `scan` | Optional synthetic wireless link output, IP strings and scan output. Commands still use the selected vendor transport. |
-| `provisioningPeer` | Explicit IPv4 loopback TCP endpoint for Midea Wi-Fi provisioning. Without one the app rejects the write locally. The Midea driver field `provisioning_address` is now an optional socket address. |
+| `provisioningPeer` | Explicit IPv4 loopback TCP endpoint for Midea Wi-Fi provisioning. Outside fixtures, `linuxWifi` uses the local service at 127.0.0.1 port 9999 by default. Without either setting the app rejects the write locally. The Midea driver field `provisioning_address` is now an optional socket address. |
 | `images` | Optional dictionary of driver-approved image keys to base64 data. The map, firmware setting and capability gate access. Image bytes live in temporary files. Large fixtures are subject to environment size limits. |
 | `camera` | Supply a nonzero UDP `port` with either an IPv4 loopback `peer` or `supervise: true`. Requires a camera-capable model and HTTP opt-in. See [process boundaries](app/PORTING.md#camera-supervision). |
 | `files["/oem/slam/room_cfg02.settings"]` | Optional Midea JSON text. A malformed document yields empty room metadata on read and an error on rename, matching [MideaMapHacksProvider](../backend/lib/robots/midea/MideaMapHacksProvider.js). Changes survive driver reattachment within the process. The J15 test also verifies publication of the missing AI model warning despite malformed room data. |
 
 For simulator-only startup use the self-contained `python3 -B rust/checks/smoke.py` example. It writes only temporary settings.
 
-## Remaining differences and operational limits
+## Initial audit findings before the device integration changes
 
 * **Host integration.** The executable does not read live device files, discover credentials, rotate a firmware token from disk, join Wi-Fi, invoke iw or mp3aplay, uninstall binaries or write room files on a device. Midea speaker testing still needs a host callback. The camera receiver accepts supplied packets and does no encoding. Its one-packet subscriber queues and blocked-write counters approximate Node backpressure. Hardware command effects, image capture and real-time stream quality remain unverified.
 * **Concurrency.** A session serializes vendor operations. Slow firmware can stall subsequent HTTP and MQTT commands and map polling. The configured camera now runs independently during firmware waits. [RetryWrapper.js](../backend/lib/miio/RetryWrapper.js) awaits a forced handshake until connected. A lost refresh reply likewise blocked a synthetic Rust command for over a minute during this audit. Shutdown cancels the session. Do not assume a bounded retry count bounds elapsed time. Immediate polls can coalesce and a lagging consumer can miss updates beyond the 64-entry broadcast queue. The app republishes current state after lag.

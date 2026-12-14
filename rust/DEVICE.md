@@ -1,0 +1,66 @@
+# Device integration and software parity
+
+The default executable starts the simulator on loopback. Device integrations are opt-in. The original implementation is the reference for API behavior, commands, state transitions and error handling. A matching software trace only establishes the behavior covered by that trace.
+
+## Running an embedded profile
+
+Supply a persistent settings file with `VALETUDO_CONFIG_PATH`, `embedded` set to true, and the [vendor transport settings](app/PORTING.md). Supply a separate JSON file through `VALETUDO_DEVICE_PATH`. Both files must be outside the browser asset tree. Use a private directory for settings and restrict access to credentials.
+
+For a disposable profile, use the [embedded startup check](checks/device_smoke.py). Its synthetic device files allow automatic model selection and firmware version lookup. It exercises the executable with a temporary configuration and a local MiIO responder. It does not need the original repository.
+
+Linux can use the following device file with a configured vendor transport.
+
+```json
+{"linuxDeviceInfo":true,"linuxWifi":true}
+```
+
+* `linuxDeviceInfo` reads the model and version from the [supported paths](app/src/device/linux_info.rs). Detection discards raw device configuration contents. Transport credentials and ports still come from explicit settings.
+* `linuxWifi` obtains status and scan data via `iw` and `ip`. It excludes synthetic link, scan and address fields. Network configuration uses the vendor transport. Midea defaults to its local provisioning service at 127.0.0.1 port 9999 in this mode. MiIO sends its router configuration command. A successful command response cannot establish that the new network became reachable.
+* `VALETUDO_SERVICE_FIXTURE` selects the isolated test runtime. It rejects both Linux flags. Omit that variable for device mode.
+
+## Optional services
+
+| Variable | Behavior when enabled |
+| --- | --- |
+| `VALETUDO_BIND_ADDRESS` | Binds an additional HTTP listener on a specific interface address, using the loopback service's port. Vendor callbacks stay on loopback. An embedded IPv4 listener uses multicast mDNS and SSDP when network advertising is enabled. Select a trusted LAN interface and configure authentication before binding. |
+| `VALETUDO_ALLOW_REMOTE_MQTT=1` | Allows the configured broker hostname or address. TLS uses normal trust roots or the supplied CA. Certificate exceptions remain limited to literal loopback IPs. |
+| `VALETUDO_NTP_MODE=network` | On an embedded profile with NTP enabled, resolves the configured server and applies replies to the scheduling clock. The default mode is off. |
+| `VALETUDO_NTP_MODE=system` | Also sets the Unix clock. Requires clock-setting privileges and a trusted time source. Avoid enabling it on a development host. |
+| `VALETUDO_GATEWAY_PING=1` | On embedded Linux, selects the lowest-metric active default route from /proc/net/route and issues a bounded ping every 15 minutes. |
+| `VALETUDO_RUST_UPDATE` | Selects a [pinned native release](app/UPDATING.md). The update workflow checks a local file or direct HTTPS source, verifies the digest, preserves a recovery link and exits after installation. |
+| `VALETUDO_RECOVERY_DIR` | Enables supervised memory recovery. Use a dedicated, existing private directory with mode 0700 outside the asset tree, unique to this device configuration. |
+
+For supervised recovery, configure a process manager that restarts on clean exit and rate-limits repeated failures. A memory threshold or approved installation triggers a checkpoint. The service saves map and event files, then publishes the cycle marker. On the next startup it consumes the marker and restores the saved state. Each input has an 8 MiB read limit. Abrupt termination does not create a fresh checkpoint. A supervisor and a separate recovery procedure are required for a failed update.
+
+## Verification
+
+```sh
+sh rust/checks/standalone.sh
+sh rust/app/package.sh
+python3 -B rust/checks/package.py
+python3 -B rust/checks/device_smoke.py
+```
+
+For an optional differential run, build the original application's frontend and install its npm dependencies in its own checkout. Run `sh rust/checks/compare-upstream.sh /path/to/Valetudo` from the Rust repository. The harness stages both programs in a temporary directory and compares them on loopback. It compares the bundled HTML bytes before synchronizing the temporary copy's file timestamp for HTTP validators. The standalone executable and normal Rust tests never need that checkout.
+
+## Remaining differences
+
+* The firmware interface still requires operator-supplied transport configuration. There is no distribution image or automatic firmware credential migration.
+* Production updates use an administrator-pinned Rust build. The original public Node release feed cannot safely select compatible native binaries. Boot failure rollback is manual.
+* Native browser rendering, device media and persistent room edits, multiple network interfaces, external service interoperability and every firmware revision are outside the current comparison. The UI bounds retained logs but still receives the full history response.
+* The HTTP comparison uses the original checkout's fallback validation. Optional generated OpenAPI validation remains absent. Auth rejects malformed UTF-8. Timing, queue saturation, clock transitions and invalid inputs can still expose differences.
+
+## Software comparison results
+
+The December 14, 2026 run used the JavaScript checkout at `8d38e5f5` and an Apple Silicon host. The standalone suite passed 384 tests across seven Cargo projects. The app suite accounts for 91 of those tests. Strict Clippy passed for all four single-vendor profiles and the universal profile.
+
+| Boundary | Evidence from this run |
+| --- | --- |
+| HTTP | 399 comparisons plus 18 media and rate-limit checks. The tests include static validators, combined ranges, authentication, compressed streams and restart. |
+| Timers | 46 API and state comparisons, eight imported job traces and seven diagnostic checks. |
+| Maps | Roborock S7, Dreame D9 and Viomi V8 upload, damage recovery, room and restriction comparisons. Midea coverage uses recorded frames and the synthetic J12 peer. |
+| MQTT | Local DNS and verified TLS, subscription changes, Home Assistant discovery payloads, commands, counters, reconnect and map publication. |
+| Device and services | Embedded process launch with supplied observations, fake Linux command output and temporary model files, NTP packets, discovery response routing, supervisor checkpoint restoration and temporary non-runnable ELF replacement. No host clock, wireless settings or installed application changed. |
+| Browser and packaging | 83 packaged files, 33 simulator writes with readback, navigation, live logs and a failed refresh followed by reopening the view. Native browser layout and GPU output were outside this run. |
+
+These checks overlap. No percentage of total production parity can be inferred from the counts.

@@ -11,7 +11,7 @@ const RELEASES: &str = "https://api.github.com/repos/Hypfer/Valetudo/releases";
 const BRANCH: &str = "https://api.github.com/repos/Hypfer/valetudo-nightly-builds/branches/master";
 const MANIFEST: &str = "valetudo_release_manifest.json";
 
-/// Release metadata transport. The executable supplies only a loopback peer.
+/// GitHub-shaped release metadata transport used for simulator fixtures.
 pub trait Provider {
     fn json(&self, url: &str) -> impl Future<Output = Option<Value>> + Send;
 }
@@ -23,6 +23,34 @@ pub struct Check {
 }
 
 impl Check {
+    /// Check a native release pinned by the local administrator. The host owns
+    /// the source and destination, which are never accepted from request JSON.
+    ///
+    /// # Errors
+    /// Rejects non-embedded or undocked robots.
+    pub fn pinned(
+        &self,
+        docked: bool,
+        version: &str,
+        sha256: &str,
+        force: bool,
+    ) -> Result<Value, Failure> {
+        self.check_robot(docked)?;
+        if !force && version == self.current {
+            let mut result = state("NoUpdateRequired");
+            result["currentVersion"] = json!(self.current);
+            return Ok(result);
+        }
+        let mut result = state("ApprovalPending");
+        result["version"] = json!(version);
+        result["releaseTimestamp"] = result["timestamp"].clone();
+        result["changelog"] = json!("Operator-pinned native Valetudo release");
+        result["downloadUrl"] = json!("valetudo://pinned");
+        result["expectedHash"] = json!(sha256);
+        result["downloadPath"] = json!(format!("/tmp/{}", Uuid::new_v4()));
+        Ok(result)
+    }
+
     pub(super) fn evaluate(&self, input: &CheckInput, force: bool) -> Result<Value, Failure> {
         self.resolve(input, self.validate(input)?, self.select(input, force)?)
     }
@@ -72,19 +100,24 @@ impl Check {
         self.resolve(&input, storage, selection)
     }
     fn validate(&self, input: &CheckInput) -> Result<(bool, &'static str), Failure> {
+        self.check_robot(input.docked)?;
+        input.storage.survey()
+    }
+
+    fn check_robot(&self, docked: bool) -> Result<(), Failure> {
         if !self.embedded {
             return Err(Failure(
                 "not_embedded",
                 "Updating is only possible in embedded mode".into(),
             ));
         }
-        if !input.docked {
+        if !docked {
             return Err(Failure(
                 "not_docked",
                 "Updating is only possible while the robot is docked".into(),
             ));
         }
-        input.storage.survey()
+        Ok(())
     }
     fn select(&self, input: &CheckInput, force: bool) -> Result<(Value, bool), Failure> {
         let releases = if self.nightly {
@@ -248,6 +281,20 @@ impl Staged {
         }
         Ok(Self { file, hash, length })
     }
+    /// Recheck an operator pin before preparing an executable.
+    ///
+    /// # Errors
+    /// Rejects a mismatched pin, changed staging file or failed write.
+    pub fn copy_pinned_to(self, output: &mut NamedTempFile, pin: &str) -> Result<(), Failure> {
+        if self.hash != pin {
+            return Err(Failure(
+                "invalid_checksum",
+                "Update does not match the configured release".into(),
+            ));
+        }
+        self.copy_to(output)
+    }
+
     /// Copy to a host-owned temporary destination, leaving publication to the host.
     ///
     /// # Errors

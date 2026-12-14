@@ -1,8 +1,12 @@
-//! Supplied device observations for embedded integration. Firmware paths are
-//! dictionary keys only. A missing entry never falls back to the host.
+//! Embedded device inputs. Linux observations require explicit opt-in.
+//! Service fixtures never access host network or model information.
+mod linux_info;
+mod linux_wifi;
 use crate::{Error, Value, duststreamer::Supervisor};
 #[cfg(any(feature = "dreame", feature = "midea"))]
 use base64::{Engine, engine::general_purpose::STANDARD};
+use linux_info::LinuxInfo;
+use linux_wifi::LinuxWifi;
 use serde::Deserialize;
 #[cfg(any(feature = "dreame", feature = "midea"))]
 use std::io::Write;
@@ -30,6 +34,11 @@ use valetudo_robot::registry::DeviceInfo;
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Input {
+    #[serde(default)]
+    linux_wifi: bool,
+    #[serde(default)]
+    linux_device_info: bool,
+    #[serde(default)]
     files: HashMap<String, String>,
     #[cfg(any(feature = "dreame", feature = "midea"))]
     #[serde(default)]
@@ -43,6 +52,9 @@ struct Input {
 }
 
 pub(super) struct Device {
+    linux_wifi: Option<LinuxWifi>,
+    linux_info: Option<LinuxInfo>,
+    info: DeviceInfo,
     files: HashMap<String, String>,
     #[cfg(any(feature = "dreame", feature = "midea"))]
     pub images: HashMap<String, NamedTempFile>,
@@ -60,7 +72,38 @@ pub(super) struct Device {
 
 impl Device {
     pub fn parse(value: Value) -> Result<Self, Error> {
-        let data: Input = serde_json::from_value(value).map_err(|_| "Invalid device fixture")?;
+        Self::parse_with_sources(value, LinuxWifi::system, LinuxInfo::system)
+    }
+    pub fn parse_fixture(value: Value) -> Result<Self, Error> {
+        Self::parse_with_sources(
+            value,
+            || Err("Fixture cannot enable linuxWifi".into()),
+            || Err("Fixture cannot enable linuxDeviceInfo".into()),
+        )
+    }
+    #[cfg(all(test, unix))]
+    fn parse_with_wifi(
+        value: Value,
+        host: impl FnOnce() -> Result<LinuxWifi, Error>,
+    ) -> Result<Self, Error> {
+        Self::parse_with_sources(value, host, || panic!("unexpected host file access"))
+    }
+    fn parse_with_sources(
+        value: Value,
+        host: impl FnOnce() -> Result<LinuxWifi, Error>,
+        system_info: impl FnOnce() -> Result<LinuxInfo, Error>,
+    ) -> Result<Self, Error> {
+        if value.get("files").is_none() && value["linuxDeviceInfo"] != true {
+            return Err("Invalid device fixture".into());
+        }
+        let mut data: Input =
+            serde_json::from_value(value).map_err(|_| "Invalid device fixture")?;
+        if data.linux_wifi
+            && (data.link.is_some() || data.scan.is_some() || !data.addresses.is_empty())
+        {
+            return Err("linuxWifi cannot be combined with Wi-Fi snapshots".into());
+        }
+        let linux_wifi = data.linux_wifi.then(host).transpose()?;
         if data
             .provisioning_peer
             .is_some_and(|p| !p.ip().is_loopback() || p.port() == 0)
@@ -86,8 +129,17 @@ impl Device {
                 );
             }
         };
-        #[cfg(feature = "midea")]
-        let mut data = data;
+        let linux_info = data.linux_device_info.then(system_info).transpose()?;
+        // Extract only registry selectors. Do not keep device.conf text, keys
+        // or device IDs in the long-lived file map, even for snapshots.
+        let info = DeviceInfo::from_files(|path| {
+            let supplied = data.files.remove(path);
+            match &linux_info {
+                Some(host) => host.selector(path),
+                None => supplied,
+            }
+        });
+        data.files.retain(|key, _| !linux_info::is_selector(key));
         // A corrupt document affects room metadata only, never startup.
         #[cfg(feature = "midea")]
         let rooms = data.files.remove("/oem/slam/room_cfg02.settings");
@@ -100,6 +152,9 @@ impl Device {
             images.insert(name, file);
         }
         Ok(Self {
+            linux_wifi,
+            linux_info,
+            info,
             files: data.files,
             #[cfg(any(feature = "dreame", feature = "midea"))]
             images,
@@ -109,7 +164,10 @@ impl Device {
             scan: data.scan,
             addresses: data.addresses,
             #[cfg(feature = "midea")]
-            provisioning_peer: data.provisioning_peer,
+            provisioning_peer: data.provisioning_peer.or_else(|| {
+                data.linux_wifi
+                    .then_some(SocketAddrV4::new(std::net::Ipv4Addr::LOCALHOST, 9999))
+            }),
             camera: data.camera,
             supervisor,
             removed: Arc::new(AtomicBool::new(false)),
@@ -124,10 +182,33 @@ impl Device {
     }
 
     pub fn read(&self, key: &str) -> Option<String> {
-        self.files.get(key).cloned()
+        match &self.linux_info {
+            Some(host) => host.version(key),
+            None => self.files.get(key).cloned(),
+        }
     }
-    pub fn info(&self) -> DeviceInfo {
-        DeviceInfo::from_files(|key| self.read(key))
+    pub fn info(&self) -> &DeviceInfo {
+        &self.info
+    }
+    fn wifi(self: &Arc<Self>) -> Wifi {
+        if let Some(linux) = &self.linux_wifi {
+            return linux.provider();
+        }
+        let link = self.clone();
+        let scan = self.clone();
+        Wifi::new(
+            move || Link {
+                stdout: link.link.clone().unwrap_or_default(),
+                addresses: link.addresses.clone(),
+            },
+            move || {
+                std::future::ready(
+                    scan.scan
+                        .clone()
+                        .ok_or_else(|| io::Error::from(io::ErrorKind::NotFound)),
+                )
+            },
+        )
     }
     pub fn attach(
         self: Arc<Self>,
@@ -157,21 +238,7 @@ impl Device {
                 }
             }
         }
-        let link = self.clone();
-        let scan = self.clone();
-        let wifi = Wifi::new(
-            move || Link {
-                stdout: link.link.clone().unwrap_or_default(),
-                addresses: link.addresses.clone(),
-            },
-            move || {
-                std::future::ready(
-                    scan.scan
-                        .clone()
-                        .ok_or_else(|| io::Error::from(io::ErrorKind::NotFound)),
-                )
-            },
-        );
+        let wifi = self.wifi();
         match driver {
             #[cfg(feature = "roborock")]
             Driver::Roborock(d) => d.wifi = Some(wifi),

@@ -1,5 +1,7 @@
 # Local Rust delivery · 2026-12-14
 
+> This review describes the initial loopback port. See [device integration and software parity](DEVICE.md) for the current runtime options and remaining gaps.
+
 **The loopback simulator is available. Whole-repository parity is blocked.**
 The host package runs a native Rust API and serves a Rust/Wasm browser.
 The original npm application and production entry points remain unchanged at

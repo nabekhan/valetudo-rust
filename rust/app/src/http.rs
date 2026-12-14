@@ -97,11 +97,30 @@ fn credentials(headers: &HeaderMap) -> Option<String> {
         return None;
     }
     let data = data.trim_start_matches(' ').trim_end_matches('=');
-    let bytes = STANDARD_NO_PAD
-        .decode(data)
-        .or_else(|_| base64::engine::general_purpose::URL_SAFE_NO_PAD.decode(data))
-        .ok()?;
-    String::from_utf8(bytes).ok()
+    // basic-auth validates token68 first. Node's Buffer decoder then
+    // accepts both alphabets, skips dots and tildes, and ignores spare bits.
+    use base64::engine::general_purpose::{GeneralPurpose, NO_PAD};
+    const DECODER: GeneralPurpose = GeneralPurpose::new(
+        &base64::alphabet::STANDARD,
+        NO_PAD.with_decode_allow_trailing_bits(true),
+    );
+    let mut token = Vec::with_capacity(data.len());
+    for byte in data.bytes() {
+        match byte {
+            b'+' | b'/' | b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' => token.push(byte),
+            b'-' => token.push(b'+'),
+            b'_' => token.push(b'/'),
+            b'.' | b'~' => continue,
+            _ => return None,
+        }
+    }
+    // A lone final sextet encodes no complete byte.
+    if token.len() % 4 == 1 {
+        token.pop();
+    }
+    // Keep invalid UTF-8 out of the credential comparison. A lossy decode
+    // can turn distinct passwords into the same replacement character.
+    String::from_utf8(DECODER.decode(token).ok()?).ok()
 }
 
 // Like express-basic-auth safeCompare, compare input-sized buffers even if
@@ -133,11 +152,25 @@ fn authorize(auth: &Value, headers: &HeaderMap) -> Result<(), &'static str> {
     Err("Invalid credentials")
 }
 
-fn local(ip: IpAddr) -> bool {
+fn same_prefix(ip: std::net::Ipv6Addr, address: std::net::Ipv6Addr, prefix: u8) -> bool {
+    if !(1..=128).contains(&prefix) {
+        return false;
+    }
+    let mask = u128::MAX << (128 - prefix);
+    u128::from(ip) & mask == u128::from(address) & mask
+}
+pub(super) fn local(ip: IpAddr) -> bool {
     match ip.to_canonical() {
         IpAddr::V4(addr) => addr.is_loopback() || addr.is_private(),
         IpAddr::V6(addr) => {
-            addr.is_loopback() || addr.is_unique_local() || addr.is_unicast_link_local()
+            addr.is_loopback()
+                || addr.is_unique_local()
+                || addr.is_unicast_link_local()
+                || if_addrs::get_if_addrs().is_ok_and(|interfaces| {
+                    interfaces.iter().any(|i|{
+                matches!(&i.addr,if_addrs::IfAddr::V6(v6) if same_prefix(addr,v6.ip,v6.prefixlen))
+            })
+                })
         }
     }
 }
@@ -580,6 +613,63 @@ async fn request(
 mod tests {
     use super::*;
     use serde_json::json;
+    #[test]
+    fn local_ipv6_uses_only_the_interface_prefix() {
+        let address = "2001:db8:1::5".parse().unwrap();
+        assert!(same_prefix("2001:db8:1::7".parse().unwrap(), address, 64));
+        assert!(!same_prefix("2001:db8:2::7".parse().unwrap(), address, 64));
+        assert!(!same_prefix(address, address, 0));
+        assert!(same_prefix(address, address, 128));
+        assert!(!same_prefix("2001:db8:1::6".parse().unwrap(), address, 128));
+    }
+    #[test]
+    fn basic_auth_token68_matches_node_decoding() {
+        // Synthetic vectors from basic-auth.parse and express-basic-auth.safeCompare.
+        let mut headers = HeaderMap::new();
+        for (header, name, password) in [
+            ("Basic bGFiOm9r", "lab", "ok"),
+            ("Basic bGFiOm9rA", "lab", "ok"),
+            ("Basic b.GFiOm~9r===", "lab", "ok"),
+            ("  BaSiC  bGFiOm9r==  ", "lab", "ok"),
+            ("Basic bGFiOmZ=", "lab", "f"),
+            ("Basic w7w68J-Riw", "ü", "👋"),
+            ("Basic w7_DvzrDv8O/", "ÿÿ", "ÿÿ"),
+            ("Basic eDp5Ono=", "x", "y:z"),
+        ] {
+            headers.insert(header::AUTHORIZATION, HeaderValue::from_static(header));
+            let mut cfg = json!({"enabled":true,"username":name,"password":password});
+            assert_eq!(authorize(&cfg, &headers), Ok(()), "{header}");
+            cfg["password"] = json!(format!("{password}x"));
+            assert_eq!(authorize(&cfg, &headers), Err("Invalid credentials"));
+        }
+    }
+
+    #[test]
+    fn basic_auth_rejects_invalid_tokens_and_incomplete_pairs() {
+        let cfg = json!({"enabled":true,"username":"lab","password":"ok"});
+        let mut headers = HeaderMap::new();
+        for value in [
+            "Basic bGFi Om9r",
+            "Basic\tbGFiOm9r",
+            "Basic bGFiOm9r=Z",
+            "Bearer bGFiOm9r",
+            "Basic bGFiOm9r!",
+            "Basic YWJj",
+            "Basic YTpiCg==",
+            "Basic YTrigKg=",
+            "Basic ===",
+        ] {
+            headers.insert(header::AUTHORIZATION, HeaderValue::from_static(value));
+            assert_eq!(authorize(&cfg, &headers), Err("No credentials provided"));
+        }
+        headers.insert(
+            header::AUTHORIZATION,
+            HeaderValue::from_static("Basic YTr/"),
+        );
+        let cfg = json!({"enabled":true,"username":"a","password":"\u{fffd}"});
+        assert!(authorize(&cfg, &headers).is_err());
+    }
+
     #[test]
     fn basic_credentials_require_a_valid_pair() {
         let cfg = json!({"enabled":true,"username":"local","password":"a:b"});

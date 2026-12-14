@@ -95,6 +95,60 @@ fn unsatisfied(len: u64) -> Response {
     result
 }
 
+// Express send uses range-parser with combine enabled. It drops invalid
+// members, coalesces overlaps and sends the full file for disjoint ranges.
+#[derive(Debug, PartialEq)]
+enum Selection {
+    Full,
+    Single(u64, u64),
+    Unsatisfied,
+}
+fn select(headers: &HeaderMap, len: u64, time: SystemTime) -> Selection {
+    let Some(series) = headers
+        .get(header::RANGE)
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.trim_start_matches(' ').strip_prefix("bytes="))
+    else {
+        return Selection::Full;
+    };
+    if !range_fresh(headers, len, time) {
+        return Selection::Full;
+    }
+    let Some(last) = len.checked_sub(1) else {
+        return Selection::Unsatisfied;
+    };
+    let mut ranges: Vec<_> = series
+        .split(',')
+        .filter_map(|part| {
+            let (start, end) = part.trim().split_once('-')?;
+            let (start, end) = if start.trim().is_empty() {
+                (len.checked_sub(end.trim().parse().ok()?)?, last)
+            } else {
+                let start = start.trim().parse::<u64>().ok()?;
+                let end = if end.trim().is_empty() {
+                    last
+                } else {
+                    end.trim().parse::<u64>().ok()?.min(last)
+                };
+                (start, end)
+            };
+            (start <= end).then_some((start, end))
+        })
+        .collect();
+    ranges.sort_unstable();
+    let mut iter = ranges.into_iter();
+    let Some((first, mut end)) = iter.next() else {
+        return Selection::Unsatisfied;
+    };
+    for (next, upper) in iter {
+        if next > end + 1 {
+            return Selection::Full;
+        }
+        end = end.max(upper);
+    }
+    Selection::Single(first, end)
+}
+
 pub(super) fn log(data: String, modified: Option<SystemTime>, headers: &HeaderMap) -> Response {
     let data = Bytes::from(data);
     let len = data.len() as u64;
@@ -102,15 +156,9 @@ pub(super) fn log(data: String, modified: Option<SystemTime>, headers: &HeaderMa
     if let Some(response) = conditional(headers, len, modified) {
         return response;
     }
-    let ranges = headers
-        .get(header::RANGE)
-        .filter(|_| range_fresh(headers, len, modified))
-        .and_then(|r| r.to_str().ok())
-        .and_then(|r| http_range_header::parse_range_header(r).ok());
-    let mut response = match ranges.map(|r| r.validate(len)) {
-        Some(Ok(ranges)) if ranges.len() == 1 => {
-            let start = *ranges[0].start() as usize;
-            let end = *ranges[0].end() as usize;
+    let mut response = match select(headers, len, modified) {
+        Selection::Single(start, end) => {
+            let (start, end) = (start as usize, end as usize);
             (
                 StatusCode::PARTIAL_CONTENT,
                 [(header::CONTENT_RANGE, format!("bytes {start}-{end}/{len}"))],
@@ -118,7 +166,7 @@ pub(super) fn log(data: String, modified: Option<SystemTime>, headers: &HeaderMa
             )
                 .into_response()
         }
-        Some(Err(_)) => unsatisfied(len),
+        Selection::Unsatisfied => unsatisfied(len),
         _ => data.into_response(),
     };
     response.headers_mut().insert(
@@ -173,8 +221,20 @@ pub(super) async fn static_headers(
         // ServeDir would independently check dates without the tag precedence.
         req.headers_mut().remove(header::IF_MODIFIED_SINCE);
         req.headers_mut().remove(header::IF_UNMODIFIED_SINCE);
-        if !range_fresh(req.headers(), len, time) {
-            req.headers_mut().remove(header::RANGE);
+        match select(req.headers(), len, time) {
+            Selection::Unsatisfied => {
+                let mut response = unsatisfied(len);
+                metadata(&mut response, len, time);
+                return response;
+            }
+            Selection::Full => {
+                req.headers_mut().remove(header::RANGE);
+            }
+            Selection::Single(start, end) => {
+                if let Ok(value) = HeaderValue::from_str(&format!("bytes={start}-{end}")) {
+                    req.headers_mut().insert(header::RANGE, value);
+                }
+            }
         }
     }
     let mut response = next.run(req).await;
@@ -245,6 +305,26 @@ mod tests {
     use super::*;
     use std::time::Duration;
 
+    #[test]
+    fn combined_byte_ranges_match_express_send() {
+        use Selection::{Full, Single, Unsatisfied};
+        for (value, expected) in [
+            ("bytes=0-1,2-3", Single(0, 3)),
+            ("bytes=3-6,0-4", Single(0, 6)),
+            ("bytes=-3", Single(5, 7)),
+            ("bytes=6-100", Single(6, 7)),
+            ("bytes=0-1,4-5", Full),
+            ("bytes=10-,2-3", Single(2, 3)),
+            ("bytes=8-9,10-", Unsatisfied),
+            ("bytes=-10", Unsatisfied),
+            ("bytes=5-2", Unsatisfied),
+            ("units=0-7", Full),
+        ] {
+            let mut headers = HeaderMap::new();
+            headers.insert(header::RANGE, HeaderValue::from_static(value));
+            assert_eq!(select(&headers, 8, UNIX_EPOCH), expected, "{value}");
+        }
+    }
     #[test]
     fn log_preconditions_precede_cache_and_range_checks() {
         let time = UNIX_EPOCH + Duration::from_secs(5);

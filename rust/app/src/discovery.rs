@@ -1,5 +1,4 @@
-//! SSDP and DNS-SD over injected loopback unicast endpoints. No multicast
-//! group joins or public interface binds in the simulator.
+//! SSDP and DNS-SD for a selected LAN address or isolated test endpoints.
 use crate::{Error, Server, Shared, host::Fixture};
 use serde_json::Value;
 use simple_dns::{
@@ -141,26 +140,80 @@ async fn announce(
     Ok(())
 }
 
-async fn listen(port: u16, protocol: &str, server: &Server) -> Option<UdpSocket> {
-    match UdpSocket::bind((Ipv4Addr::LOCALHOST, port)).await {
-        Ok(socket) => {
-            if let Ok(addr) = socket.local_addr() {
+const BONJOUR: SocketAddrV4 = SocketAddrV4::new(Ipv4Addr::new(224, 0, 0, 251), 5353);
+const SSDP: SocketAddrV4 = SocketAddrV4::new(Ipv4Addr::new(239, 255, 255, 250), 1900);
+
+#[derive(Clone, Copy)]
+enum Network {
+    Fixture(Fixture),
+    Interface(Ipv4Addr),
+}
+
+impl Network {
+    async fn listen(self, group: SocketAddrV4, server: &Server) -> Option<UdpSocket> {
+        let protocol = if group == BONJOUR { "mDNS" } else { "SSDP" };
+        let result = match self {
+            Self::Fixture(f) => {
+                UdpSocket::bind((
+                    Ipv4Addr::LOCALHOST,
+                    if group == BONJOUR {
+                        f.mdns_port
+                    } else {
+                        f.ssdp_port
+                    },
+                ))
+                .await
+            }
+            Self::Interface(interface) => multicast_socket(interface, group),
+        };
+        match result {
+            Ok(socket) => {
+                if let Ok(addr) = socket.local_addr() {
+                    let mode = match self {
+                        Self::Fixture(_) => "fixture",
+                        Self::Interface(_) => "multicast",
+                    };
+                    server
+                        .streams
+                        .log(&format!("{protocol} {mode} listening at {addr}"));
+                }
+                Some(socket)
+            }
+            Err(error) => {
                 server
                     .streams
-                    .log(&format!("{protocol} fixture listening at {addr}"));
+                    .warn(&format!("Unable to start {protocol}: {error}"));
+                None
             }
-            Some(socket)
         }
-        Err(_) => {
-            server
-                .streams
-                .warn(&format!("Unable to start {protocol} fixture"));
-            None
+    }
+
+    fn destination(self, peer: SocketAddr, query: &[u8]) -> SocketAddr {
+        if matches!(self, Self::Interface(_))
+            && peer.port() == BONJOUR.port()
+            && Packet::parse(query).is_ok_and(|p| p.questions.iter().any(|q| !q.unicast_response))
+        {
+            BONJOUR.into()
+        } else {
+            peer
         }
     }
 }
 
+fn multicast_socket(interface: Ipv4Addr, group: SocketAddrV4) -> std::io::Result<UdpSocket> {
+    use socket2::{Domain, Protocol, Socket, Type};
+    let socket = Socket::new(Domain::IPV4, Type::DGRAM, Some(Protocol::UDP))?;
+    socket.set_reuse_address(true)?;
+    socket.bind(&SocketAddr::from((Ipv4Addr::UNSPECIFIED, group.port())).into())?;
+    socket.set_multicast_if_v4(&interface)?;
+    socket.set_multicast_ttl_v4(if group == BONJOUR { 255 } else { 2 })?;
+    socket.join_multicast_v4(group.ip(), &interface)?;
+    socket.set_nonblocking(true)?;
+    UdpSocket::from_std(socket.into())
+}
+
 async fn receive<'a>(
+    network: Network,
     socket: &'a Option<UdpSocket>,
     buf: &mut [u8],
 ) -> std::io::Result<(&'a UdpSocket, usize, SocketAddr)> {
@@ -169,7 +222,9 @@ async fn receive<'a>(
     };
     loop {
         let (len, peer) = socket.recv_from(buf).await?;
-        if peer.ip().is_loopback() {
+        if peer.ip().is_loopback()
+            || matches!(network, Network::Interface(_)) && crate::http::local(peer.ip())
+        {
             return Ok((socket, len, peer));
         }
     }
@@ -188,9 +243,20 @@ enum End {
 }
 
 impl Server {
+    pub async fn run_multicast(self: Shared, ip: Ipv4Addr) -> Result<(), Error> {
+        self.discover(Network::Interface(ip), move || vec![ip.into()])
+            .await
+    }
     pub async fn run_discovery(
         self: Shared,
         fixture: Fixture,
+        interfaces: impl Fn() -> Vec<IpAddr> + Send,
+    ) -> Result<(), Error> {
+        self.discover(Network::Fixture(fixture), interfaces).await
+    }
+    async fn discover(
+        self: Shared,
+        network: Network,
         interfaces: impl Fn() -> Vec<IpAddr> + Send,
     ) -> Result<(), Error> {
         let mut closed = self.closed.clone();
@@ -214,7 +280,7 @@ impl Server {
                 })
                 .unwrap_or(Ipv4Addr::LOCALHOST);
             let sorted = network_state(addresses);
-            let ssdp = listen(fixture.ssdp_port, "SSDP", &self).await;
+            let ssdp = network.listen(SSDP, &self).await;
             let records = records(&services, &sorted).unwrap_or_else(|_| {
                 self.streams.warn("Unable to encode Bonjour records");
                 Vec::new()
@@ -222,9 +288,12 @@ impl Server {
             let mdns = if records.is_empty() {
                 None
             } else {
-                listen(fixture.mdns_port, "mDNS", &self).await
+                network.listen(BONJOUR, &self).await
             };
-            let publisher = mdns.as_ref().zip(fixture.bonjour_peer);
+            let publisher = mdns.as_ref().zip(match network {
+                Network::Fixture(f) => f.bonjour_peer,
+                Network::Interface(_) => Some(BONJOUR),
+            });
             let mut delay = Duration::from_secs(1);
             let mut next = Instant::now();
             let mut check = Instant::now() + Duration::from_secs(30);
@@ -249,17 +318,17 @@ impl Server {
                         delay *= 3;
                         next = Instant::now() + delay;
                     }
-                    packet = receive(&ssdp, &mut search) => {
+                    packet = receive(network,&ssdp, &mut search) => {
                         let Ok((socket, n, peer)) = packet else { break End::SocketError };
                         let reply = self.services.lock().await.ssdp_reply(&search[..n], ip);
                         if let Some(reply) = reply {
                             let _ = socket.send_to(reply.as_bytes(), peer).await;
                         }
                     }
-                    packet = receive(&mdns, &mut query) => {
+                    packet = receive(network,&mdns, &mut query) => {
                         let Ok((socket, n, peer)) = packet else { break End::SocketError };
                         if let Some(reply) = answer(&query[..n], &records)
-                            && socket.send_to(&reply, peer).await.is_err() {
+                            && socket.send_to(&reply, network.destination(peer,&query[..n])).await.is_err() {
                             break End::SocketError;
                         }
                     }
@@ -281,6 +350,38 @@ impl Server {
                     }
                 }
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use simple_dns::{Question, TYPE};
+
+    #[test]
+    fn mdns_obeys_unicast_requests_and_legacy_source_ports() {
+        let interface = Network::Interface(Ipv4Addr::LOCALHOST);
+        let addr = SocketAddr::from((Ipv4Addr::LOCALHOST, 5353));
+        let legacy = SocketAddr::from((Ipv4Addr::LOCALHOST, 23001));
+        for unicast in [true, false] {
+            let mut request = Packet::new_query(0);
+            request.questions.push(Question::new(
+                Name::new("_valetudo._tcp.local").unwrap(),
+                TYPE::PTR.into(),
+                CLASS::IN.into(),
+                unicast,
+            ));
+            let bytes = request.build_bytes_vec().unwrap();
+            assert_eq!(
+                interface.destination(addr, &bytes),
+                if unicast { addr } else { BONJOUR.into() }
+            );
+            assert_eq!(interface.destination(legacy, &bytes), legacy);
+            assert_eq!(
+                Network::Fixture(Fixture::default()).destination(addr, &bytes),
+                addr
+            );
         }
     }
 }

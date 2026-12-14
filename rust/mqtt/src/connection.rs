@@ -16,6 +16,37 @@ use tokio::{
     time::{Instant, timeout_at},
 };
 
+/// Check an application broker destination without performing DNS or network I/O.
+/// DNS names need explicit permission even when they currently resolve to loopback.
+pub fn broker_allowed(config: &Value, allow_remote: bool) -> bool {
+    if config["enabled"] != true {
+        return true;
+    }
+    let connection = &config["connection"];
+    let Some(host) = connection["host"].as_str() else {
+        return false;
+    };
+    if !matches!(connection["port"].as_u64(), Some(1..=65535)) {
+        return false;
+    }
+    let local = match host.parse::<std::net::IpAddr>() {
+        Ok(ip) => ip.is_loopback(),
+        Err(_) if allow_remote && rustls::pki_types::DnsName::try_from(host).is_ok() => false,
+        Err(_) => return false,
+    };
+    if !local && !allow_remote {
+        return false;
+    }
+    let tls = &connection["tls"];
+    if tls["enabled"] != true {
+        return true;
+    }
+    if tls["ignoreCertificateErrors"] == true {
+        return local;
+    }
+    allow_remote || tls["ca"].as_str().is_some_and(|ca| !ca.trim().is_empty())
+}
+
 fn options(config: &Value, system_id: &str, topics: &Topics) -> Option<MqttOptions> {
     let connection = &config["connection"];
     let host = connection["host"].as_str().filter(|s| !s.is_empty())?;

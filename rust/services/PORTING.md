@@ -1,5 +1,7 @@
 # Valetudo local services
 
+> This review describes the initial loopback port. See [device integration and software parity](../DEVICE.md) for the current runtime options and remaining gaps.
+
 This crate handles local service requests for the simulator, standalone vendor sessions and embedded vendor fixtures. It compiles the repository's default configuration and OpenAPI configuration schemas into the library. Build metadata is optional. A clean source checkout uses the package version and an unknown commit.
 
 | JavaScript component | Rust module or method |

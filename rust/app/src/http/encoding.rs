@@ -91,10 +91,6 @@ pub(super) fn events(mut response: Response, accept: &str) -> Response {
     parts
         .headers
         .insert(header::CONTENT_ENCODING, HeaderValue::from_static(encoding));
-    parts.headers.insert(
-        header::CONTENT_TYPE,
-        HeaderValue::from_static("text/event-stream; charset=utf-8"),
-    );
     Response::from_parts(parts, body)
 }
 

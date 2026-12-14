@@ -406,7 +406,8 @@ impl Dreame {
                 .wifi
                 .as_ref()
                 .ok_or_else(|| Error::Host(name.into()))?
-                .status()),
+                .status()
+                .await),
             ("WifiScanCapability", "scan") => Ok(self
                 .wifi
                 .as_mut()

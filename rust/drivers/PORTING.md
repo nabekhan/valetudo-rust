@@ -297,7 +297,10 @@ controller. No current model registers it.
 
 - For embedded Wi-Fi, set `driver.wifi` to `Some(wifi::Wifi::new(link, scan))`.
   Provide a link snapshot with addresses and a cancellable scan future.
-  They correspond to `iw dev wlan0 link` and `iw dev wlan0 scan`.
+  Use `Wifi::asynchronous(link, scan)` when obtaining the link also requires
+  I/O. Call `wifi.status().await` with either provider. The application’s
+  opt-in `linuxWifi` provider runs `iw dev wlan0 link`, `ip addr show` and
+  `iw dev wlan0 scan`.
   No host command is launched by this crate. The parser limits its input
   to 128 KiB minus one byte. The provider should bound the data collected
   before returning it. JavaScript discards whole chunks that exceed the limit.

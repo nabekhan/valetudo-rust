@@ -425,11 +425,22 @@ async fn cloud_defaults_and_delayed_map_poll() {
         let (mut session, local, mut cloud) = setup(name).await;
         local.packet(25, None).await;
         assert_eq!(event(&mut session).await, Event::LocalReady);
-        cloud.packet(43, None).await;
-        cloud.receive().await;
-        assert_eq!(event(&mut session).await, Event::CloudConnected);
+        // The driver schedules its poll when it receives the first cloud
+        // packet. Freeze time before sending it, and keep a runnable task
+        // during UDP I/O so Tokio cannot jump to the next timer.
         tokio::time::pause();
         let started = tokio::time::Instant::now();
+        let deadline = std::time::Instant::now() + Duration::from_secs(2);
+        tokio::select! {
+            ()=async {
+                cloud.packet(43,None).await;
+                cloud.receive().await;
+                assert_eq!(event(&mut session).await,Event::CloudConnected);
+            }=>{},
+            ()=async {
+                while std::time::Instant::now()<deadline {tokio::task::yield_now().await;}
+            }=>panic!("missing cloud connection"),
+        }
         let response = session
             .client
             .command("lost", json!([]), Options::default())

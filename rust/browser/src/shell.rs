@@ -111,6 +111,18 @@ mod tests {
         assert_eq!(Stream::Attributes.decode(Some(&old), "[]"), Some(json!([])));
     }
     #[test]
+    fn log_rollover_keeps_newest_lines_and_bounds_single_utf8_events() {
+        let mut value = json!("a".repeat(LOG_BYTES - 6));
+        assert!(!append_log(&mut value, "12345"));
+        assert!(append_log(&mut value, "newest"));
+        assert_eq!(value, "12345\nnewest");
+        assert!(append_log(&mut value, &("🧹".repeat(LOG_BYTES) + "end")));
+        let history = value.as_str().unwrap();
+        assert!(history.len() <= LOG_BYTES);
+        assert!(history.starts_with("🧹") && history.ends_with("end"));
+    }
+
+    #[test]
     fn appending_logs_reuses_capacity_and_preserves_cached_readers() {
         use std::rc::Rc;
         let mut value = Rc::new(json!("\u{2002}initial \n"));
@@ -469,16 +481,42 @@ impl Stream {
     }
 }
 
+pub(crate) const LOG_BYTES: usize = 256 * 1024;
+
+/// Drop a batch of old records so the next append can reuse the DOM.
+/// For a single oversized line keep a UTF-8 suffix, even without a newline.
+pub(crate) fn limit_log(history: &mut String) -> bool {
+    if history.len() <= LOG_BYTES {
+        return false;
+    }
+    let mut start = history.len() - LOG_BYTES * 3 / 4;
+    while !history.is_char_boundary(start) {
+        start += 1;
+    }
+    let tail = &history[start..];
+    let suffix = tail
+        .split_once('\n')
+        .map(|(_, rest)| rest)
+        .filter(|rest| !rest.trim().is_empty())
+        .unwrap_or(tail);
+    *history = suffix.to_owned();
+    true
+}
+
 // Mirror useSSECacheAppender's trim and newline semantics without copying
 // the full history for each message when the cache owns the only reference.
-pub(crate) fn append_log(value: &mut Value, data: &str) {
+pub(crate) fn append_log(value: &mut Value, data: &str) -> bool {
     if let Value::String(history) = value {
         let leading = history.len() - history.trim_start().len();
         history.drain(..leading);
         history.truncate(history.trim_end().len());
         history.push('\n');
         history.push_str(data);
+        limit_log(history)
     } else {
-        *value = Value::String(data.to_owned());
+        let mut line = data.to_owned();
+        let truncated = limit_log(&mut line);
+        *value = Value::String(line);
+        truncated
     }
 }

@@ -1,5 +1,7 @@
 # Valetudo Rust port
 
+> This review describes the initial loopback port. See [device integration and software parity](DEVICE.md) for the current runtime options and remaining gaps.
+
 **Local simulator integration only.** The original checkout at
 `8f8ec1e383ffd2d7c6b9073f7799b26e353b3632` still owns the production entry
 points. Seven independent Cargo workspaces retain their own lockfiles. The

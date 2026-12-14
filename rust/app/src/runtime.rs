@@ -1,6 +1,6 @@
 //! Shared dispatch for HTTP, timers and MQTT. Never hold the service lock
 //! while waiting for firmware. Only explicit state GETs request a refresh.
-use crate::{Error, ROBOT, Shared, selection, stream};
+use crate::{Error, ROBOT, Shared, stream};
 use serde_json::Value;
 use std::{sync::atomic::AtomicUsize, time::Duration};
 use tokio::{
@@ -24,6 +24,7 @@ pub(super) struct Server {
     pub closed: watch::Receiver<()>,
     pub backend: Backend,
     pub device: Option<std::sync::Arc<crate::device::Device>>,
+    pub allow_remote_mqtt: bool,
     pub mqtt_status: Mutex<Value>,
     pub streams: stream::Streams,
     pub requests: AtomicUsize,
@@ -83,7 +84,7 @@ impl Server {
         }
         if method == "PUT"
             && path == "/api/v2/valetudo/config/interfaces/mqtt"
-            && !selection::local_mqtt(input)
+            && !valetudo_mqtt::broker_allowed(input, self.allow_remote_mqtt)
         {
             return Some((400, Value::Null));
         }
@@ -360,7 +361,9 @@ impl Server {
             }
             let input = {
                 let services = self.services.lock().await;
-                let enabled = services.config()["mqtt"]["enabled"] == true;
+                let config = &services.config()["mqtt"];
+                let enabled = config["enabled"] == true
+                    && valetudo_mqtt::broker_allowed(config, self.allow_remote_mqtt);
                 if !active && !enabled {
                     continue;
                 }

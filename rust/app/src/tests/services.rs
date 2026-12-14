@@ -362,7 +362,11 @@ async fn ntp_reconfiguration_cancels_pending_io_and_resets_retry() {
     )
     .await;
     let server = app.server.clone();
-    let task = tokio::spawn(server.clone().run_ntp(Some(addr)));
+    let task = tokio::spawn(
+        server
+            .clone()
+            .run_ntp(host::TimeSource::Fixture(Some(addr))),
+    );
     step(0).await;
     step(11_000).await;
     assert!(peer.try_recv(&mut [0; 48]).is_err());
@@ -648,7 +652,11 @@ async fn early_clock_write_polls_immediately_and_boot_reconfiguration_still_runs
     )
     .await;
     let server = app.server.clone();
-    let task = tokio::spawn(server.clone().run_ntp(Some(endpoint)));
+    let task = tokio::spawn(
+        server
+            .clone()
+            .run_ntp(host::TimeSource::Fixture(Some(endpoint))),
+    );
     step(0).await;
     step(500).await;
     let mut settings = get(&server, NTP).await;
@@ -713,6 +721,34 @@ async fn imported_timer_diagnostics_are_ordered_and_do_not_dispatch_partial_pres
     step(5_000).await;
     let attrs = get(&server, ATTRS).await.to_string();
     assert!(!attrs.contains("\"high\"") && !attrs.contains("\"cleaning\""));
+    app.closing.send_replace(());
+    task.await.unwrap().unwrap();
+}
+
+#[tokio::test]
+async fn network_time_uses_configured_endpoint_and_updates_scheduler_without_os_changes() {
+    let (peer, addr) = udp().await;
+    let (_dir, app) = fixture(config(), Fixture::default()).await;
+    let server = app.server.clone();
+    let task = tokio::spawn(server.clone().run_ntp(host::TimeSource::Network));
+    let mut settings = get(&server, NTP).await;
+    settings["enabled"] = true.into();
+    settings["port"] = addr.port().into();
+    settings["server"] = "localhost".into();
+    assert_eq!(server.request("PUT", NTP, &settings).await.unwrap().0, 200);
+    let (packet, source) = datagram(&peer).await;
+    assert_eq!(packet.len(), 48);
+    let mut reply = [0u8; 48];
+    reply[32..36].copy_from_slice(&2_208_988_810u32.to_be_bytes());
+    peer.send_to(&reply, source).await.unwrap();
+    timeout(Duration::from_secs(3), async {
+        while get(&server, STATUS).await["state"]["__class"] != "ValetudoNTPClientSyncedState" {
+            tokio::task::yield_now().await;
+        }
+    })
+    .await
+    .unwrap();
+    assert!((10_000..14_000).contains(&server.services.lock().await.time_ms()));
     app.closing.send_replace(());
     task.await.unwrap().unwrap();
 }

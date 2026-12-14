@@ -141,6 +141,9 @@ def cases(js):
         yield "GET", path, None, {"Range": "bytes=99999999-"}
     # Use the original server's actual validators on both sides. A stale
     # validator suppresses even a range past EOF.
+    for offsets in ("0-1,2-3", "3-6,0-4", "-3", "0-1,4-5", "99999999-,2-3",
+                    "99999998-,99999999-", "5-2", "4-99999999", "-99999999"):
+        yield "GET", "/robots.txt", None, {"Range": "bytes=" + offsets}
     _, validators, _ = request(js, "GET", "/robots.txt")
     modified, tag = validators["Last-Modified"], validators["ETag"]
     old = "Mon, 01 Jan 1990 00:00:00 GMT"

@@ -207,7 +207,7 @@ impl Hub {
         };
         (
             [
-                (header::CONTENT_TYPE, "text/event-stream"),
+                (header::CONTENT_TYPE, "text/event-stream; charset=utf-8"),
                 (header::CACHE_CONTROL, "no-cache"),
                 (header::HeaderName::from_static("x-accel-buffering"), "no"),
             ],

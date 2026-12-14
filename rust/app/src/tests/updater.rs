@@ -549,3 +549,58 @@ async fn shutdown_cleans_verified_file_even_if_a_client_still_holds_server() {
     let result = server.request("GET", STATE, &Value::Null).await.unwrap();
     assert_eq!(result.1["__class"], "ValetudoUpdaterDisabledState");
 }
+
+#[cfg(unix)]
+#[tokio::test]
+async fn pinned_update_checks_downloads_and_atomically_installs_then_exits() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    let target = root.join("valetudo");
+    let source = root.join("candidate");
+    let policy = root.join("release.json");
+    let config = root.join("config.json");
+    // Non-runnable ELF header samples. Neither file is executed.
+    let sample = |version: &str| {
+        let mut bytes = b"\x7fELF\x02\x01".to_vec();
+        bytes.extend([0; 10]);
+        bytes.extend([3, 0, 183, 0]);
+        bytes.extend(format!("Valetudo-Rust-Release:{version}\0").bytes());
+        bytes
+    };
+    let original = sample(env!("CARGO_PKG_VERSION"));
+    let candidate = sample("next");
+    fs::write(&target, &original).unwrap();
+    fs::set_permissions(&target, fs::Permissions::from_mode(0o755)).unwrap();
+    fs::write(&source, &candidate).unwrap();
+    fs::write(&policy,json!({"target":target,"source":source,"version":"next","sha256":"a80a9d211f3deb07becfd2f7ae609b5649b920e2c6a214b4e2cb9e90b58e6ff1"}).to_string()).unwrap();
+    fs::set_permissions(&policy, fs::Permissions::from_mode(0o600)).unwrap();
+    fs::write(&config,json!({"embedded":true,"robot":{"implementation":"MockValetudoRobot"},"networkAdvertisement":{"enabled":false}}).to_string()).unwrap();
+    let mut sandbox = Sandbox::new(&config).unwrap();
+    sandbox.install = Some(crate::update::Install::load(&policy, &target).unwrap());
+    let app = Application::bind_services(
+        sandbox.services().unwrap(),
+        Some(0),
+        Some(host::Fixture::default()),
+        Arc::new(sandbox),
+        Cycle::default(),
+    )
+    .await
+    .unwrap();
+    let addr = app.listener.local_addr().unwrap();
+    let task = tokio::spawn(app.serve(root.join("assets"), std::future::pending()));
+    action(addr, "check", 200).await;
+    let pending = state(addr, "ApprovalPending").await;
+    assert_eq!(pending["downloadUrl"], "valetudo://pinned");
+    action(addr, "download", 200).await;
+    state(addr, "ApplyPending").await;
+    assert_eq!(fs::read(&target).unwrap(), original);
+    action(addr, "apply", 200).await;
+    timeout(WAIT, task).await.unwrap().unwrap().unwrap();
+    assert_eq!(fs::read(&target).unwrap(), candidate);
+    assert_eq!(fs::read(root.join("valetudo.previous")).unwrap(), original);
+    assert_eq!(
+        fs::metadata(&target).unwrap().permissions().mode() & 0o777,
+        0o755
+    );
+}

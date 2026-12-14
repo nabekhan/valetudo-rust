@@ -6,6 +6,7 @@ mod state;
 mod tls;
 mod topics;
 
+pub use connection::broker_allowed;
 use connection::{Closing, Connection, Notice};
 use rumqttc::{Publish, QoS};
 use serde_json::{Value, json};

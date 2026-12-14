@@ -245,7 +245,12 @@ impl Viomi {
                 return Ok(self.client.standalone_wifi_status().await?);
             }
             ("WifiConfigurationCapability", "getWifiStatus") => {
-                return Ok(self.wifi.as_ref().ok_or(Error::WifiUnavailable)?.status());
+                return Ok(self
+                    .wifi
+                    .as_ref()
+                    .ok_or(Error::WifiUnavailable)?
+                    .status()
+                    .await);
             }
             ("WifiScanCapability", "scan") => {
                 return Ok(self

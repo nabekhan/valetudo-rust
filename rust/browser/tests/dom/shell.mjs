@@ -50,7 +50,7 @@ if(scenario==="fallback"){
     data["/valetudo"].embedded=true;
 }
 const calls=[],writes=[],streams=new Map(),unknown=[];
-let commit="one",documentLoads=0;
+let commit="one",documentLoads=0,releaseLog;
 const count=key=>calls.filter(c=>c===key).length;
 const stream=(key,event,payload)=>streams.get(key)?.write("event: "+event+"\ndata: "+payload+"\n\n");
 const server=createServer(async(req,res)=>{
@@ -91,6 +91,10 @@ const server=createServer(async(req,res)=>{
         return res.end();
     }
     if(path===attrs)await sleep(300);
+    if(scenario==="log-window"&&path===log&&count(log)>1){
+        await new Promise(resolve=>{releaseLog=resolve});
+        releaseLog=undefined;
+    }
     if(path==="/robot/capabilities"&&scenario==="failure"){res.writeHead(401);return res.end()}
     if(!(path in data)){unknown.push(path);res.writeHead(404);return res.end()}
     res.setHeader("Content-Type",path===log?"text/plain":"application/json");
@@ -230,7 +234,47 @@ async function shellTest(){
 }
 try{
     await mount(base,"dark");
-    if(scenario==="cache"){
+    if(scenario==="log-window"){
+        const view=()=>find("#log")?.textContent??"";
+        const open=()=>route("/valetudo/log");
+        const line=text=>"[2026-12-12T10:11:01.123Z] [INFO] "+text;
+        await waitFor(()=>find("#welcome")?.open);
+        await act("hide");
+        data[log]=line("old")+"\n"+line("x".repeat(190000))+"\n"+line("retained");
+        await open();
+        await waitFor(()=>view().includes("retained")&&streams.has(log));
+        stream(log,"LogMessage",line("y".repeat(80000)+"latest"));
+        await waitFor(()=>view().endsWith("latest"));
+        assert.equal(find("#log").childElementCount,2);
+        assert.ok(view().includes("retained"));
+        fill("log-filter","old");
+        assert.equal(view(),"");
+        fill("log-filter","");
+        data[log]=line("fresh history");
+        await act("refresh-log");
+        await waitFor(()=>releaseLog);
+        await route("/valetudo/about");
+        stream(log,"LogMessage",line("between routes"));
+        await open();
+        await waitFor(()=>view().includes("between routes"));
+        releaseLog();
+        await waitFor(()=>view().includes("fresh history"));
+        assert.equal(view().split("between routes").length,2);
+        assert.equal(count(log),2);
+        assert.equal(count(log+"/sse"),1);
+        await act("refresh-log");
+        await waitFor(()=>releaseLog);
+        stream(log,"LogMessage","🧹".repeat(70000)+"tail");
+        await waitFor(()=>view().endsWith("tail"));
+        releaseLog();
+        await waitFor(()=>!releaseLog);
+        await route("/valetudo/about");
+        await waitFor(()=>!streams.has(log));
+        await open();
+        await waitFor(()=>view().endsWith("tail"));
+        assert.ok(view().startsWith("🧹")&&Buffer.byteLength(view())<=256*1024);
+        assert.equal(count(log),3);
+    }else if(scenario==="cache"){
         // Real TanStack browser retention interval, without replacing clocks.
         await waitFor(()=>find("#welcome")?.open);
         await act("hide");

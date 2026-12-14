@@ -201,22 +201,3 @@ impl Selection {
         Ok((session, uploads))
     }
 }
-
-/// The app accepts literal loopback brokers only. Recheck writes as well as startup.
-pub(super) fn local_mqtt(config: &Value) -> bool {
-    if config["enabled"] != true {
-        return true;
-    }
-    let connection = &config["connection"];
-    let local = connection["host"]
-        .as_str()
-        .and_then(|s| s.parse::<std::net::IpAddr>().ok())
-        .is_some_and(|ip| ip.is_loopback());
-    let port = connection["port"]
-        .as_u64()
-        .is_some_and(|n| (1..=65535).contains(&n));
-    let tls = &connection["tls"];
-    let explicit_tls = tls["ignoreCertificateErrors"] == true
-        || tls["ca"].as_str().is_some_and(|s| !s.trim().is_empty());
-    local && port && (tls["enabled"] != true || explicit_tls)
-}

@@ -151,12 +151,16 @@ fn png_and_zlib_contain_the_same_map() {
     );
 }
 
+const HA_COMMAND: &str = "valetudo/local/hass/local_vacuum/command";
+const CONTROL_COMMAND: &str = "valetudo/local/BasicControlCapability/operation/set";
+
 // A single-client loopback MQTT 3.1.1 broker. Exercise the network client,
 // retained commands, discovery, status updates, and orderly disconnect.
 async fn broker(
     mut socket: impl tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin,
     done: tokio::sync::oneshot::Sender<()>,
     authenticated: bool,
+    command_topic: &str,
 ) -> (usize, usize) {
     use bytes::BytesMut;
     use rumqttc::{Packet, Publish, SubAck, SubscribeReasonCode};
@@ -167,6 +171,7 @@ async fn broker(
     let mut command = false;
     let mut disconnected = false;
     let mut state_changed = false;
+    let mut ha_cleaning = false;
     let mut states = Vec::new();
     let mut subscribed = HashSet::new();
     let mut removed = HashSet::new();
@@ -250,21 +255,22 @@ async fn broker(
                 match p.topic.as_str() {
                     "homeassistant/vacuum/local/local_vacuum/config" => {
                         let data: Value = serde_json::from_slice(&p.payload).unwrap();
+                        assert_eq!(data["command_topic"], HA_COMMAND);
                         assert_eq!(
-                            data["command_topic"],
-                            "valetudo/local/hass/local_vacuum/command"
+                            data["state_topic"],
+                            "valetudo/local/hass/local_vacuum/state"
                         );
+                        assert_eq!(data["availability_topic"], "valetudo/local/$state");
+                        assert_eq!(data["payload_start"], "START");
+                        assert_eq!(data["payload_available"], "ready");
                         assert!(p.retain);
                         discovery = true;
                     }
                     "valetudo/local/$state" if p.payload.as_ref() == b"ready" => {
                         assert!(discovery);
+                        assert!(subscribed.contains(command_topic));
                         for (value, retain) in [("STOP", true), ("START", false)] {
-                            let mut msg = Publish::new(
-                                "valetudo/local/BasicControlCapability/operation/set",
-                                QoS::AtMostOnce,
-                                value,
-                            );
+                            let mut msg = Publish::new(command_topic, QoS::AtMostOnce, value);
                             msg.retain = retain;
                             msg.write(&mut output).unwrap();
                         }
@@ -277,6 +283,10 @@ async fn broker(
                         if p.payload.as_ref() == b"cleaning" =>
                     {
                         state_changed = true
+                    }
+                    "valetudo/local/hass/local_vacuum/state" => {
+                        let vacuum: Value = serde_json::from_slice(&p.payload).unwrap();
+                        ha_cleaning = vacuum["state"] == "cleaning";
                     }
                     "valetudo/local/MapData/map-data" => {
                         assert!(p.retain && p.payload.starts_with(&[0x78]));
@@ -299,6 +309,7 @@ async fn broker(
                     _ => {}
                 }
                 if state_changed
+                    && ha_cleaning
                     && command
                     && raw_map.is_some()
                     && png_map
@@ -327,7 +338,11 @@ async fn broker(
                         "disconnected"
                     ]
                 );
-                assert_eq!(echoes, vec![bytes::Bytes::from_static(b"START")]);
+                if command_topic == HA_COMMAND {
+                    assert!(echoes.is_empty());
+                } else {
+                    assert_eq!(echoes, vec![bytes::Bytes::from_static(b"START")]);
+                }
                 assert_eq!(subscribed, removed);
                 return (count, bytes);
             }
@@ -343,7 +358,7 @@ async fn loopback_round_trip() {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn tls_loopback_round_trip() {
+async fn dns_tls_home_assistant_round_trip() {
     round_trip(true, false).await;
 }
 
@@ -356,9 +371,12 @@ async fn round_trip(tls: bool, mutual: bool) {
     let listener = tokio::net::TcpListener::bind(("127.0.0.1", 0))
         .await
         .unwrap();
-    let mut config = json!({"enabled":true,"connection":{"host":"127.0.0.1","port":listener.local_addr().unwrap().port()}});
+    let dns = tls && !mutual;
+    let host = if dns { "localhost" } else { "127.0.0.1" };
+    let command_topic = if dns { HA_COMMAND } else { CONTROL_COMMAND };
+    let mut config = json!({"enabled":true,"connection":{"host":host,"port":listener.local_addr().unwrap().port()}});
     let acceptor = if tls {
-        let keys = rcgen::generate_simple_self_signed(vec!["127.0.0.1".into()]).unwrap();
+        let keys = rcgen::generate_simple_self_signed(vec![host.into()]).unwrap();
         let cert = keys.cert.der().clone();
         config["connection"]["tls"] = json!({"enabled":true,"ca":keys.cert.pem()});
         let key = rustls::pki_types::PrivatePkcs8KeyDer::from(keys.key_pair.serialize_der());
@@ -387,14 +405,19 @@ async fn round_trip(tls: bool, mutual: bool) {
     } else {
         None
     };
+    assert!(broker_allowed(&config, dns));
     let (tx, mut rx) = tokio::sync::oneshot::channel();
     let broker = tokio::spawn(async move {
         let (socket, peer) = listener.accept().await.unwrap();
         assert!(peer.ip().is_loopback());
         if let Some(acceptor) = acceptor {
-            broker(acceptor.accept(socket).await.unwrap(), tx, mutual).await
+            let stream = acceptor.accept(socket).await.unwrap();
+            if dns {
+                assert_eq!(stream.get_ref().1.server_name(), Some("localhost"));
+            }
+            broker(stream, tx, mutual, command_topic).await
         } else {
-            broker(socket, tx, mutual).await
+            broker(socket, tx, mutual, command_topic).await
         }
     });
     let mut controller = Controller::default();
@@ -450,7 +473,7 @@ async fn round_trip(tls: bool, mutual: bool) {
         assert_eq!(stats["messages"]["bytes"]["sent"], bytes);
         assert_eq!(
             stats["messages"]["bytes"]["received"],
-            2 * (2 + "valetudo/local/BasicControlCapability/operation/set".len()) + 9
+            2 * (2 + command_topic.len()) + 9
         );
         assert_eq!(
             stats["connection"],
@@ -848,4 +871,52 @@ fn numeric_homie_and_segment_ids_match_javascript_conversions() {
         goto.body,
         json!({"action":"goto","coordinates":{"x":1,"y":2}})
     );
+}
+
+#[test]
+fn broker_policy_checks_permissions_before_resolution() {
+    let mut config = json!({"enabled":true,"connection":{"port":1883}});
+    for host in [
+        "localhost",
+        "broker.example.org",
+        "192.0.2.1",
+        "2001:db8::1",
+    ] {
+        config["connection"]["host"] = json!(host);
+        config["connection"]["tls"] = Value::Null;
+        assert!(!broker_allowed(&config, false));
+        assert!(broker_allowed(&config, true));
+        config["connection"]["tls"] = json!({"enabled":true});
+        assert!(broker_allowed(&config, true));
+        config["connection"]["tls"]["ignoreCertificateErrors"] = json!(true);
+        assert!(!broker_allowed(&config, true));
+    }
+    for host in ["127.0.0.1", "::1"] {
+        config["connection"]["host"] = json!(host);
+        assert!(broker_allowed(&config, false));
+        config["connection"]["tls"] = json!({"enabled":true});
+        assert!(!broker_allowed(&config, false));
+        assert!(broker_allowed(&config, true));
+        config["connection"]["tls"]["ca"] = json!("explicit");
+        assert!(broker_allowed(&config, false));
+    }
+    for host in [
+        "",
+        " ",
+        "broker:1883",
+        "mqtt://broker",
+        "user@host",
+        "a..b",
+        "broker/path",
+    ] {
+        config["connection"]["host"] = json!(host);
+        assert!(!broker_allowed(&config, true));
+    }
+    config["connection"]["host"] = json!("localhost");
+    for port in [0, 65536] {
+        config["connection"]["port"] = json!(port);
+        assert!(!broker_allowed(&config, true));
+    }
+    config["enabled"] = json!(false);
+    assert!(broker_allowed(&config, false));
 }

@@ -1,5 +1,4 @@
-//! Disposable simulator boundary. The only update destination and recovery
-//! files belong to this run. Neither exec, reboot nor process tuning is exposed.
+//! Per-run files, with opt-in persistent checkpoints for supervised devices.
 use crate::{Application, Backend, Error, Server, host::Fixture};
 use serde_json::Value;
 use std::{
@@ -15,17 +14,26 @@ use valetudo_services::{
     system::{Control, ProcessControls, configure, memory_excess},
 };
 
+const GENERATION: &str = "valetudo_phnx_cycle.json";
 const MAP: &str = "valetudo_phnx_map.json";
 const EVENTS: &str = "valetudo_phnx_events.json";
 
 pub(super) struct Sandbox {
     pub settings: PathBuf,
+    pub install: Option<crate::update::Install>,
     pub device: Option<std::sync::Arc<crate::device::Device>>,
+    recovery: Option<(PathBuf, File)>,
     folder: TempDir,
     pub log: File,
 }
 
 impl Sandbox {
+    pub fn production(settings: &Path) -> Result<Self, Error> {
+        let mut sandbox = Self::new(settings)?;
+        sandbox.install = crate::update::Install::from_env()?;
+        Ok(sandbox)
+    }
+
     pub fn new(settings: &Path) -> io::Result<Self> {
         let mut builder = tempfile::Builder::new();
         builder.prefix("valetudo-");
@@ -68,14 +76,16 @@ impl Sandbox {
         };
         Ok(Self {
             settings: settings.to_owned(),
+            install: None,
             device: None,
+            recovery: None,
             folder,
             log,
         })
     }
     pub fn services(&self) -> Result<Services, Error> {
         match &self.device {
-            Some(device) => Services::open_vendor_fixture(&self.settings, &device.info()),
+            Some(device) => Services::open_vendor_fixture(&self.settings, device.info()),
             #[cfg(feature = "simulator")]
             None => Services::open_embedded_mock(&self.settings),
             #[cfg(not(feature = "simulator"))]
@@ -86,21 +96,75 @@ impl Sandbox {
     pub fn path(&self) -> &Path {
         self.folder.path()
     }
+    fn state_dir(&self) -> &Path {
+        self.recovery
+            .as_ref()
+            .map_or_else(|| self.path(), |(path, _)| path.as_path())
+    }
+    pub fn supervised(&self) -> bool {
+        self.recovery.is_some()
+    }
+    pub fn resume(&mut self, dir: &Path) -> Result<Cycle, Error> {
+        let meta = dir.symlink_metadata()?;
+        if !meta.is_dir() {
+            return Err("Recovery requires a dedicated directory".into());
+        }
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+            if meta.mode() & 0o077 != 0 {
+                return Err("Recovery directory must be private (0700)".into());
+            }
+        }
+        let lock = File::open(dir)?;
+        lock.try_lock()?;
+        self.recovery = Some((dir.canonicalize()?, lock));
+        let Some(payload) = self.read_checkpoint(GENERATION)? else {
+            return Ok(Cycle::default());
+        };
+        if payload["settings"].as_str() != self.settings.canonicalize()?.to_str() {
+            return Err("Recovery directory belongs to another configuration".into());
+        }
+        let cycle = Cycle::resume(payload["cycle"].as_str().ok_or("Invalid checkpoint")?)?;
+        fs::remove_file(self.state_dir().join(GENERATION))?;
+        Ok(cycle)
+    }
+    fn commit_cycle(&self, payload: &str) -> Result<(), Error> {
+        if let Some((_, lock)) = &self.recovery {
+            self.save(
+                GENERATION,
+                &serde_json::json!({"settings":self.settings.canonicalize()?,"cycle":payload}),
+            )?;
+            lock.sync_all()?;
+        }
+        Ok(())
+    }
     fn save(&self, name: &str, value: &Value) -> Result<(), Error> {
-        let mut tmp = NamedTempFile::new_in(self.path())?;
+        let mut tmp = NamedTempFile::new_in(self.state_dir())?;
         serde_json::to_writer(&mut tmp, value)?;
         tmp.flush()?;
         tmp.as_file().sync_all()?;
-        tmp.persist(self.path().join(name))?;
+        tmp.persist(self.state_dir().join(name))?;
         Ok(())
     }
     fn consume(&self, name: &str) -> io::Result<Option<Value>> {
-        let path = self.path().join(name);
+        let data = self.read_checkpoint(name);
+        if !matches!(data, Ok(None)) {
+            fs::remove_file(self.state_dir().join(name))?;
+        }
+        data
+    }
+    fn read_checkpoint(&self, name: &str) -> io::Result<Option<Value>> {
+        let path = self.state_dir().join(name);
+        if let Ok(metadata) = path.symlink_metadata()
+            && !metadata.is_file()
+        {
+            return Err(io::ErrorKind::InvalidData.into());
+        }
         let file = match File::open(&path) {
             Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
             other => other?,
         };
-        fs::remove_file(path)?;
         let mut buf = Vec::new();
         file.take((8 << 20) + 1).read_to_end(&mut buf)?;
         if buf.len() > 8 << 20 {
@@ -179,6 +243,13 @@ impl Server {
             }
             Backend::Live(robot) => root.save(MAP, &robot.snapshot().map),
         };
+        if root.supervised() {
+            saved?;
+            root.save(EVENTS, &events)?;
+            // Publish the marker last so partial checkpoints cannot be resumed.
+            root.commit_cycle(&payload)?;
+            return Ok(Cycle::resume(&payload)?);
+        }
         if saved.is_err() {
             self.streams.warn("Failed to persist ValetudoMap.")
         }
@@ -271,6 +342,42 @@ impl Application {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(unix)]
+    #[test]
+    fn supervised_recovery_survives_reopen_and_consumes_only_once() {
+        use std::os::unix::fs::PermissionsExt;
+        let folder = tempfile::tempdir().unwrap();
+        let dir = folder.path();
+        fs::set_permissions(dir, fs::Permissions::from_mode(0o700)).unwrap();
+        let settings = dir.join("config.json");
+        fs::write(&settings, b"{}").unwrap();
+        let mut first = Sandbox::new(&settings).unwrap();
+        assert_eq!(first.resume(dir).unwrap().generation(), 0);
+        let mut second = Sandbox::new(&settings).unwrap();
+        assert!(second.resume(dir).is_err());
+        let payload = Cycle::default()
+            .prepare(
+                Rebirth::Memory {
+                    description: "test".into(),
+                },
+                100,
+            )
+            .unwrap();
+        first.save(MAP, &serde_json::json!({"id":7})).unwrap();
+        first.save(EVENTS, &serde_json::json!([])).unwrap();
+        first.commit_cycle(&payload).unwrap();
+        drop(first);
+        let other = dir.join("other.json");
+        fs::write(&other, b"{}").unwrap();
+        assert!(Sandbox::new(&other).unwrap().resume(dir).is_err());
+        assert!(dir.join(GENERATION).is_file());
+        assert_eq!(second.resume(dir).unwrap().generation(), 1);
+        assert_eq!(second.consume(MAP).unwrap().unwrap()["id"], 7);
+        assert!(second.consume(MAP).unwrap().is_none());
+        drop(second);
+        let mut third = Sandbox::new(&settings).unwrap();
+        assert_eq!(third.resume(dir).unwrap().generation(), 0);
+    }
     #[test]
     fn control_adapter_keeps_higher_oom_score_and_tunes_priority_independently() {
         let dir = tempfile::tempdir().unwrap();

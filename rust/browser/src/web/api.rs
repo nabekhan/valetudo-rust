@@ -38,6 +38,7 @@ struct Query {
     pending: Option<Pending>,
     generation: u64,
     log_events: Vec<String>,
+    log_bytes: usize,
     expiry: Option<Timeout>,
 }
 impl Query {
@@ -122,12 +123,13 @@ async fn request(path: &str, request: Request<'_>) -> Reply {
             *known = Some(id);
         });
     }
-    let text = JsFuture::from(res.text().map_err(failure)?)
+    let mut text = JsFuture::from(res.text().map_err(failure)?)
         .await
         .map_err(failure)?
         .as_string()
         .unwrap_or_default();
     if path == Stream::Log.path() {
+        crate::shell::limit_log(&mut text);
         return Ok(Rc::new(Value::String(text)));
     }
     if method != "GET" {
@@ -207,6 +209,15 @@ pub fn leave_page() {
 pub fn cached(path: &str) -> Option<Rc<Value>> {
     CACHE.with_borrow(|c| c.get(path)?.data.clone())
 }
+/// A returning observer can render its last snapshot while a manual
+/// refresh from the previous mount is still in flight.
+pub fn refreshing(path: &str) -> Option<Rc<Value>> {
+    CACHE.with_borrow(|cache| {
+        let query = cache.get(path)?;
+        query.pending.as_ref()?;
+        query.data.clone()
+    })
+}
 pub async fn get(path: &str) -> Reply {
     let ttl = match path {
         "/robot/capabilities/VoicePackManagementCapability" => 500.,
@@ -235,7 +246,8 @@ async fn query(path: &str, ttl: f64, retries: &'static [u32]) -> Reply {
     let task = CACHE.with_borrow_mut(|c| {
         let q = c.entry(path.to_owned()).or_default();
         q.expiry = None;
-        if let Some(value) = &q.data
+        if q.pending.is_none()
+            && let Some(value) = &q.data
             && js_sys::Date::now() - q.updated < ttl
         {
             return Lookup::Hit(value.clone());
@@ -282,6 +294,7 @@ async fn query(path: &str, ttl: f64, retries: &'static [u32]) -> Reply {
                                     )));
                                 }
                                 q.log_events.clear();
+                                q.log_bytes = 0;
                             }
                             if let Ok(value) = &reply {
                                 q.store(value.clone())
@@ -475,20 +488,27 @@ fn connect(kind: Stream, sub: &mut Subscription) {
             }
         });
         if kind == Stream::Log {
-            let value = CACHE.with_borrow_mut(|c| {
+            let (value, truncated) = CACHE.with_borrow_mut(|c| {
                 let q = c.entry(kind.path().to_owned()).or_default();
                 let mut value = q.data.take().unwrap_or_default();
-                crate::shell::append_log(Rc::make_mut(&mut value), &text);
-                if q.pending.is_some() {
-                    // Show events immediately but leave the in-flight history GET alive.
+                let truncated = crate::shell::append_log(Rc::make_mut(&mut value), &text);
+                if q.pending.is_some()
+                    && q.log_events.len() < 2048
+                    && q.log_bytes + text.len() <= crate::shell::LOG_BYTES
+                {
+                    q.log_bytes += text.len();
                     q.log_events.push(text.clone());
                     q.data = Some(value.clone());
                 } else {
+                    // Supersede a slow GET once its replay queue fills. The live
+                    // snapshot already includes every event still in the viewer.
+                    q.log_events.clear();
+                    q.log_bytes = 0;
                     q.store(value.clone());
                 }
-                value
+                (value, truncated)
             });
-            super::live::log_view(&value, Some(&text));
+            super::live::log_view(&value, (!truncated).then_some(text.as_str()));
         } else if let Some(value) = kind.decode(None, &text) {
             let value = Rc::new(value);
             CACHE.with_borrow_mut(|c| {

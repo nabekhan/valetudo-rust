@@ -1,5 +1,7 @@
 # Integrated architecture review
 
+> This review describes the initial loopback port. See [device integration and software parity](DEVICE.md) for the current runtime options and remaining gaps.
+
 The [snapshot](research/archme.json) describes 43 sequences in seven groups.
 The [source index](research/architecture.md) points to the original files for each
 component at checkout `8f8ec1e`. This review follows the Rust runtime on loopback.

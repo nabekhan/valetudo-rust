@@ -170,7 +170,12 @@ impl Midea {
                 }
             }
             ("WifiConfigurationCapability", "getWifiStatus") => {
-                return Ok(self.wifi.as_ref().ok_or(Error::Host("wlan0"))?.status());
+                return Ok(self
+                    .wifi
+                    .as_ref()
+                    .ok_or(Error::Host("wlan0"))?
+                    .status()
+                    .await);
             }
             ("WifiScanCapability", "scan") => {
                 return Ok(self.wifi.as_mut().ok_or(Error::Host("wlan0"))?.scan().await);

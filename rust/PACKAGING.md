@@ -1,5 +1,7 @@
 # Local Rust distribution
 
+> This review describes the initial loopback port. See [device integration and software parity](DEVICE.md) for the current runtime options and remaining gaps.
+
 The host executable serves the Rust browser and HTTP API on one loopback
 origin. The universal build starts a disposable MockValetudoRobot unless explicitly configured.
 The original npm build, production entry points and device images are unchanged.

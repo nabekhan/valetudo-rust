@@ -21,7 +21,7 @@ Use one Controller per runtime. Call sync from a Tokio runtime at startup, when 
 
 Dispatch each returned Command as a PUT using its path and body, then call complete(command, success) in order. Only successful robot commands produce a nonretained echo. The original event setter catches interaction failures, so its echo indicates receipt. Event store notifications call publish_events directly to avoid polling consumables recursively. The app exposes status through GET /api/v2/mqtt/status. Await shutdown before replacing the runtime.
 
-For a disposable broker, GET /api/v2/valetudo/config/interfaces/mqtt, set enabled, connection.host and connection.port, and PUT the full object back. The app accepts literal loopback addresses only. Verified TLS uses a PEM CA in connection.tls.ca. The library can also use native roots. Client certificates and keys are PEM strings. Only an explicit ignoreCertificateErrors setting on loopback skips broker identity checks. The TLS handshake signature is still checked. The tests generate fresh certificates and use synthetic logins.
+For a disposable broker, GET /api/v2/valetudo/config/interfaces/mqtt, set enabled, connection.host and connection.port, and PUT the full object back. By default the app accepts only literal loopback addresses and requires an explicit PEM CA for verified TLS. Start with VALETUDO_ALLOW_REMOTE_MQTT=1 to permit IP addresses and DNS names, including localhost. Test fixtures always remain loopback-only. Outside fixtures this enables outbound connections to the broker selected by configuration or the HTTP API. Use connection.tls.enabled for verified TLS with native roots or a PEM CA in connection.tls.ca. Client certificates and keys are PEM strings. Only an explicit ignoreCertificateErrors setting on loopback skips broker identity checks. The TLS handshake signature is still checked. The tests generate fresh certificates and use synthetic logins.
 
 ## Behavior and limits
 
@@ -54,4 +54,4 @@ python3 -B rust/checks/mqtt_smoke.py
 python3 -B rust/checks/mqtt_lifecycle.py --original
 ```
 
-The MQTT suite passed 22 tests and the application suite passed 50. Both original checks, both MQTT process checks, the general simulator, live, service and updater smoke checks, and the HTTP differential suite passed.
+The local MQTT suite passed 26 tests, including broker permission checks and a Home Assistant vacuum command over TLS with localhost DNS and SNI.

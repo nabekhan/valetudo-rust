@@ -1,4 +1,4 @@
-//! One standalone Valetudo instance. All listeners use loopback.
+//! One standalone Valetudo instance. Listeners default to loopback.
 #![forbid(unsafe_code)]
 #[cfg(not(any(
     feature = "roborock",
@@ -58,6 +58,7 @@ struct Application {
     session: Option<live::Session>,
     listener: TcpListener,
     uploads: Option<TcpListener>,
+    lan: Option<TcpListener>,
 }
 
 impl Application {
@@ -120,8 +121,10 @@ impl Application {
             .as_u64()
             .and_then(|n| u16::try_from(n).ok())
             .ok_or("Invalid webserver.port")?;
-        if !selection::local_mqtt(&services.config()["mqtt"]) {
-            return Err("MQTT requires a loopback broker and explicit TLS trust settings".into());
+        let allow_remote_mqtt =
+            fixture.is_none() && env::var("VALETUDO_ALLOW_REMOTE_MQTT").as_deref() == Ok("1");
+        if !valetudo_mqtt::broker_allowed(&services.config()["mqtt"], allow_remote_mqtt) {
+            return Err("MQTT requires a loopback broker and explicit TLS trust settings unless remote access is configured".into());
         }
         let logger = services.logger();
         logger.attach(sandbox.log.try_clone()?);
@@ -138,6 +141,26 @@ impl Application {
         let selection =
             selection::Selection::parse(&services).inspect_err(|_| initialization_failed())?;
         let listener = TcpListener::bind(("127.0.0.1", port.unwrap_or(configured))).await?;
+        // Keep vendor callbacks and firmware uploads on their own loopback sockets.
+        let lan = match (fixture, env::var_os("VALETUDO_BIND_ADDRESS")) {
+            (None, Some(address)) => {
+                let address = address
+                    .to_str()
+                    .ok_or("Invalid VALETUDO_BIND_ADDRESS")?
+                    .parse::<std::net::IpAddr>()?;
+                if address.is_unspecified() || address.is_multicast() || address.is_loopback() {
+                    return Err("Choose one interface address for VALETUDO_BIND_ADDRESS".into());
+                }
+                let bound = listener.local_addr()?.port();
+                let lan = TcpListener::bind((address, bound)).await?;
+                services.set_bound_port(bound);
+                Some(lan)
+            }
+            _ => None,
+        };
+        if sandbox.device.is_some() {
+            services.set_bound_port(listener.local_addr()?.port());
+        }
         if let Some(options) = fixture {
             services.fixture_resources(options.total_memory, options.rss, options.arch());
             services.set_bound_port(listener.local_addr()?.port());
@@ -166,6 +189,20 @@ impl Application {
                 warnings = sandbox.restore(&cycle, fixture, &mut services, |map| {
                     config.restore_map(map)
                 });
+            }
+            if fixture.is_none() && sandbox.device.is_some() {
+                config.low_memory = services.diagnostics().memory().1 < 300 * 1024 * 1024;
+            }
+            if sandbox.supervised() {
+                warnings = sandbox.restore(
+                    &cycle,
+                    host::Fixture {
+                        phoenix: true,
+                        ..Default::default()
+                    },
+                    &mut services,
+                    |map| config.restore_map(map),
+                );
             }
             let services = Arc::new(Mutex::new(services));
             let (driver, listener) = selection
@@ -206,6 +243,7 @@ impl Application {
             services,
             backend,
             device: sandbox.device.clone(),
+            allow_remote_mqtt,
             mqtt_status: Mutex::new(valetudo_mqtt::Controller::default().status()),
             requests: AtomicUsize::new(0),
             streams: stream::Streams::with_logger(logger),
@@ -220,6 +258,7 @@ impl Application {
             session,
             listener,
             uploads,
+            lan,
         })
     }
 
@@ -290,6 +329,12 @@ impl Application {
             .as_mut()
             .map(|s| std::mem::take(&mut s.routes))
             .unwrap_or_default();
+        let public = self.lan.map(|listener| {
+            (
+                listener,
+                http::router(server.clone(), assets.clone(), Default::default()),
+            )
+        });
         let router = http::router(server.clone(), assets, routes);
         let closed = server.closed.clone();
         let mut tasks = JoinSet::<Result<(), Error>>::new();
@@ -301,6 +346,16 @@ impl Application {
             tasks.spawn(serve_http(listener, router, closed.clone()));
         }
         tasks.spawn(serve_http(self.listener, router, closed.clone()));
+        if let Some((listener, ui)) = public {
+            let addr = listener.local_addr()?;
+            server
+                .streams
+                .log(&format!("HTTP interface listening at {addr}"));
+            if let std::net::IpAddr::V4(interface) = addr.ip() {
+                tasks.spawn(server.clone().run_multicast(interface));
+            }
+            tasks.spawn(serve_http(listener, ui, closed.clone()));
+        }
         if let Some(fixture) = self.fixture {
             tasks.spawn(
                 server
@@ -311,18 +366,36 @@ impl Application {
                 tasks.spawn(host::stabilize(peer, closed.clone()));
             }
         }
-        tasks.spawn(
-            server
-                .clone()
-                .run_ntp(self.fixture.and_then(|f| f.ntp_peer)),
-        );
+        let source = if self.fixture.is_none() && self.sandbox.device.is_some() {
+            if env::var("VALETUDO_GATEWAY_PING").as_deref() == Ok("1") {
+                tasks.spawn(host::probe_gateway(closed.clone()));
+            }
+            match env::var("VALETUDO_NTP_MODE").as_deref() {
+                Ok("system") => host::TimeSource::System,
+                Ok("network") => host::TimeSource::Network,
+                Ok("off") | Err(env::VarError::NotPresent) => host::TimeSource::Fixture(None),
+                _ => return Err("Invalid VALETUDO_NTP_MODE".into()),
+            }
+        } else {
+            host::TimeSource::Fixture(self.fixture.and_then(|f| f.ntp_peer))
+        };
+        tasks.spawn(server.clone().run_ntp(source));
         tasks.spawn(server.clone().run_clock(closed.clone()));
         tasks.spawn(server.clone().run_mqtt(closed));
         let phoenix = self.fixture.is_some_and(|f| f.phoenix);
         let result = tokio::select! {
             () = stop => Ok(None),
             new = server.run_updates(self.fixture.unwrap_or_default(), &self.sandbox) => {
-                if phoenix {
+                if self.sandbox.install.is_some() {
+                    if self.sandbox.supervised() {
+                        let reason=Rebirth::Updated{previous:release.into(),new};
+                        if server.checkpoint(&self.sandbox,&self.cycle,reason).await.is_err(){
+                            server.streams.warn("Update installed but checkpoint failed");
+                        }
+                    }
+                    server.streams.log("Updater: Installed native update. Exiting for supervisor restart");
+                    Ok(None)
+                } else if phoenix {
                     let reason = Rebirth::Updated { previous: release.into(), new };
                     server.checkpoint(&self.sandbox, &self.cycle, reason).await.map(Some)
                 } else {
@@ -330,8 +403,11 @@ impl Application {
                     Ok(Some(Cycle::default()))
                 }
             },
-            description = server.memory_guard(self.fixture.is_some()) => {
-                if phoenix {
+            description = server.memory_guard(self.fixture.is_some() || self.sandbox.supervised()) => {
+                if self.sandbox.supervised(){
+                    let reason=Rebirth::Memory{description};
+                    server.checkpoint(&self.sandbox,&self.cycle,reason).await.map(|_|None)
+                }else if phoenix {
                     let reason = Rebirth::Memory { description };
                     server.checkpoint(&self.sandbox, &self.cycle, reason).await.map(Some)
                 } else {
@@ -503,14 +579,38 @@ async fn main() -> Result<(), Error> {
                         &config,
                         port,
                         fixture,
-                        Some(device::Device::parse(data)?),
+                        Some(device::Device::parse_fixture(data)?),
                     )
                     .await?
                 }
                 None => Application::bind_fixture(&config, port, fixture).await?,
             }
         }
-        Err(env::VarError::NotPresent) => Application::bind(&config, port).await?,
+        Err(env::VarError::NotPresent) => {
+            if let Some(file) = env::var_os("VALETUDO_DEVICE_PATH") {
+                if env::var_os("VALETUDO_CONFIG_PATH").is_none() {
+                    return Err(
+                        "VALETUDO_DEVICE_PATH requires a persistent VALETUDO_CONFIG_PATH".into(),
+                    );
+                }
+                let file = PathBuf::from(file);
+                browser::separate_settings(&assets, &file)?;
+                let data = serde_json::from_slice(&fs::read(file)?)?;
+                let mut sandbox = Sandbox::production(&config)?;
+                sandbox.device = Some(Arc::new(device::Device::parse(data)?));
+                let services = sandbox.services()?;
+                let cycle = if let Some(dir) = env::var_os("VALETUDO_RECOVERY_DIR") {
+                    let dir = PathBuf::from(dir);
+                    browser::separate_settings(&assets, &dir)?;
+                    sandbox.resume(&dir)?
+                } else {
+                    Cycle::default()
+                };
+                Application::bind_services(services, port, None, Arc::new(sandbox), cycle).await?
+            } else {
+                Application::bind(&config, port).await?
+            }
+        }
         Err(error) => return Err(error.into()),
     };
     application.serve(assets, shutdown()).await

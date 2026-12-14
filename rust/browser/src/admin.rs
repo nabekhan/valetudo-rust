@@ -117,5 +117,6 @@ pub(crate) fn merge_log(snapshot: &str, events: &[String]) -> String {
         }
         merged.push_str(event);
     }
+    crate::shell::limit_log(&mut merged);
     merged
 }

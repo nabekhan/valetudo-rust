@@ -31,6 +31,11 @@ pub fn refetch() {
 
 fn refetch_stream(kind: Stream) {
     spawn_local(async move {
+        if kind == Stream::Log
+            && let Some(data) = api::refreshing(kind.path())
+        {
+            update(kind, &data);
+        }
         let data = api::get(kind.path()).await;
         if streams(current().path).contains(&kind) {
             match data {

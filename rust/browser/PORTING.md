@@ -61,11 +61,18 @@ is pending. Test the stored value after the control becomes enabled. The
 state and rollback on a failed write. The document's shared cancel listener
 covers the welcome dialog across configuration resets.
 
-Live log appends use `Rc::make_mut` to reuse the cached string when no
-reader holds the old snapshot. Pending history reads still retain incoming
-lines until the response merges. As in the original client, an open viewer
-can retain a long history. Server file rotation does not truncate a
-browser's active log cache. Refresh the viewer for a new server snapshot.
+Live log appends reuse the cached string and existing rows. The viewer
+keeps up to 256 KiB of UTF-8 text, including fetched history. On overflow
+it rebuilds the visible rows from the newest 192 KiB, dropping incomplete
+leading lines when possible. A single oversized line retains a valid UTF-8
+suffix. This bounds retained history even if the server rotates files.
+The browser still reads the full HTTP response before trimming it.
+
+While history loads, the cache queues at most 2,048 events or 256 KiB
+for overlap detection. If either limit is exceeded, the live snapshot
+supersedes the pending history. Returning during a refresh displays the
+cached log and joins the in-flight request. The log-window scenario
+covers both navigation and rollover with a loopback SSE server.
 
 ## Shell checks
 
@@ -78,6 +85,16 @@ node tests/reference.mjs --check
 tests/bundle.sh
 npm ci --prefix tests/dom --ignore-scripts --no-fund --no-audit --cache "$PWD/target/npm"
 tests/dom/run.sh
+```
+
+For standalone checkouts, point the controls and admin comparisons at an
+original checkout with its frontend dependencies installed. The log-window
+test only requires the DOM test dependencies and built assets.
+
+```sh
+node tests/dom/shell.mjs log-window
+VALETUDO_ORIGINAL="$HOME/Valetudo" node tests/dom/admin.mjs logs
+VALETUDO_ORIGINAL="$HOME/Valetudo" node tests/dom/admin.mjs race
 ```
 
 Use Node 24 with source-phase imports. After building the assets, the DOM

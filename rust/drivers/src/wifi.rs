@@ -13,10 +13,11 @@ pub struct Link {
     pub stdout: String,
     pub addresses: Vec<String>,
 }
+type Observation = Pin<Box<dyn Future<Output = Link> + Send>>;
 type Scan = Pin<Box<dyn Future<Output = io::Result<String>> + Send>>;
 
 pub struct Wifi {
-    link: Box<dyn Fn() -> Link + Send + Sync>,
+    link: Box<dyn Fn() -> Observation + Send + Sync>,
     scan: Box<dyn Fn() -> Scan + Send + Sync>,
     cache: Value,
     pending: Option<JoinHandle<Option<Value>>>,
@@ -38,22 +39,36 @@ impl Wifi {
     where
         F: Future<Output = io::Result<String>> + Send + 'static,
     {
+        Self::asynchronous(move || std::future::ready(link()), scan)
+    }
+
+    /// Hosts with subprocess-backed observations must not block the session's
+    /// reactor. Both futures are dropped if the session shuts down.
+    pub fn asynchronous<L, S>(
+        link: impl Fn() -> L + Send + Sync + 'static,
+        scan: impl Fn() -> S + Send + Sync + 'static,
+    ) -> Self
+    where
+        L: Future<Output = Link> + Send + 'static,
+        S: Future<Output = io::Result<String>> + Send + 'static,
+    {
         Self {
-            link: Box::new(link),
+            link: Box::new(move || Box::pin(link())),
             scan: Box::new(move || Box::pin(scan())),
             cache: json!([]),
             pending: None,
         }
     }
-    pub fn status(&self) -> Value {
+    pub async fn status(&self) -> Value {
         let Link {
             stdout,
             mut addresses,
-        } = (self.link)();
+        } = (self.link)().await;
         let mut status = parse_link(&stdout);
         if status["state"] == "connected" {
             addresses.retain(|ip| ip != "127.0.0.1" && ip != "::1");
-            addresses.sort();
+            addresses.sort_unstable();
+            addresses.dedup();
             status["details"]["ips"] = json!(addresses);
         }
         status

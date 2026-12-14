@@ -1,13 +1,12 @@
 //! A fixture can supply GitHub-shaped responses at a single loopback address.
 //! Neither the authority in a response nor a redirect controls the connection.
+mod install;
 use crate::{Sandbox, Server, host::Fixture};
 use axum::http::{Request, Uri};
 use http_body_util::{BodyExt, Empty, Limited};
-use hyper::{
-    body::{Bytes, Incoming},
-    client::conn::http1,
-};
+use hyper::{body::Bytes, client::conn::http1};
 use hyper_util::rt::TokioIo;
+pub(super) use install::Install;
 use serde_json::Value;
 use std::{net::SocketAddrV4, path::Path, time::Duration};
 use tempfile::{NamedTempFile, TempPath};
@@ -22,7 +21,7 @@ use valetudo_services::updater::{CheckInput, Failure, Job, Operation, Provider, 
 
 struct Mirror(Option<SocketAddrV4>);
 struct Reply {
-    body: Incoming,
+    body: axum::body::Body,
     length: Option<u64>,
     // Dropping the response or cancelling a job also stops its connection.
     _connection: JoinSet<Result<(), hyper::Error>>,
@@ -40,29 +39,36 @@ impl Mirror {
         {
             return None;
         }
-        let request = Request::get(uri.path_and_query()?.as_str())
-            .header("host", uri.host()?)
-            .header("connection", "close")
-            .body(Empty::<Bytes>::new())
-            .ok()?;
         let socket = TcpStream::connect(peer).await.ok()?;
-        let (mut sender, connection) = http1::handshake(TokioIo::new(socket)).await.ok()?;
-        let mut tasks = JoinSet::new();
-        tasks.spawn(connection);
-        let response = sender.send_request(request).await.ok()?;
-        if !response.status().is_success() {
-            return None;
-        }
-        let length = response
-            .headers()
-            .get("content-length")
-            .and_then(|v| v.to_str().ok()?.parse().ok());
-        Some(Reply {
-            body: response.into_body(),
-            length,
-            _connection: tasks,
-        })
+        get_stream(&uri, socket).await
     }
+}
+
+async fn get_stream(
+    uri: &Uri,
+    socket: impl tokio::io::AsyncRead + tokio::io::AsyncWrite + Send + Unpin + 'static,
+) -> Option<Reply> {
+    let request = Request::get(uri.path_and_query()?.as_str())
+        .header("host", uri.authority()?.as_str())
+        .header("connection", "close")
+        .body(Empty::<Bytes>::new())
+        .ok()?;
+    let (mut sender, connection) = http1::handshake(TokioIo::new(socket)).await.ok()?;
+    let mut tasks = JoinSet::new();
+    tasks.spawn(connection);
+    let response = sender.send_request(request).await.ok()?;
+    if response.status() != axum::http::StatusCode::OK {
+        return None;
+    }
+    let length = response
+        .headers()
+        .get("content-length")
+        .and_then(|v| v.to_str().ok()?.parse().ok());
+    Some(Reply {
+        body: axum::body::Body::new(response.into_body()),
+        length,
+        _connection: tasks,
+    })
 }
 
 impl Provider for Mirror {
@@ -158,32 +164,37 @@ impl Server {
             .map_err(|_| Failure::download())?
     }
 
+    async fn update_docked(&self) -> Result<bool, Failure> {
+        let Some((200, attrs)) = self
+            .request("GET", "/api/v2/robot/state/attributes", &Value::Null)
+            .await
+        else {
+            return Err(Failure::poll());
+        };
+        Ok(attrs
+            .as_array()
+            .and_then(|items| {
+                items
+                    .iter()
+                    .find(|item| item["__class"] == "StatusStateAttribute")
+            })
+            .is_some_and(|status| status["value"] == "docked"))
+    }
+
     async fn execute_update(
         &self,
         job: Job,
         fixture: Fixture,
-        root: &Path,
+        sandbox: &Sandbox,
     ) -> Result<Outcome, Failure> {
+        let root = sandbox.path();
         let id = job.id;
         let mirror = Mirror(fixture.update_peer);
         match job.operation {
             Operation::Check { context, force } => {
                 let mut docked = false;
                 if context.embedded {
-                    let Some((200, attrs)) = self
-                        .request("GET", "/api/v2/robot/state/attributes", &Value::Null)
-                        .await
-                    else {
-                        return Err(Failure::poll());
-                    };
-                    docked = attrs
-                        .as_array()
-                        .and_then(|items| {
-                            items
-                                .iter()
-                                .find(|item| item["__class"] == "StatusStateAttribute")
-                        })
-                        .is_some_and(|status| status["value"] == "docked");
+                    docked = self.update_docked().await?;
                 }
                 let total = match fixture.total_memory {
                     Some(bytes) => bytes,
@@ -199,7 +210,11 @@ impl Server {
                     manifest: Value::Null,
                     assets: Value::Null,
                 };
-                let mut next = context.fetch(input, force, &mirror).await?;
+                let mut next = if let Some(policy) = &sandbox.install {
+                    context.pinned(docked, &policy.version, &policy.sha256, force)?
+                } else {
+                    context.fetch(input, force, &mirror).await?
+                };
                 if let Some(location) = next["downloadPath"].as_str() {
                     let folder = if location.starts_with("/dev/shm/") {
                         "shm"
@@ -233,15 +248,19 @@ impl Server {
                     storage.temporary
                 };
                 let staged = timeout(Duration::from_secs(120), async {
-                    let reply = mirror.get(&url).await.ok_or_else(Failure::download)?;
-                    self.download(
-                        id,
-                        reply,
-                        &path,
-                        expected,
-                        space.min(storage.available).min(40 << 20),
-                    )
-                    .await
+                    let (reply, limit) = if let Some(policy) = &sandbox.install {
+                        if expected != policy.sha256 || url != "valetudo://pinned" {
+                            return Err(Failure::download());
+                        }
+                        (policy.fetch().await, install::LIMIT)
+                    } else {
+                        (
+                            mirror.get(&url).await,
+                            space.min(storage.available).min(40 << 20),
+                        )
+                    };
+                    let reply = reply.ok_or_else(Failure::download)?;
+                    self.download(id, reply, &path, expected, limit).await
                 })
                 .await
                 .map_err(|_| Failure::download())??;
@@ -249,6 +268,21 @@ impl Server {
                 Ok(Outcome::Downloaded)
             }
             Operation::Apply { file, version } => {
+                if let Some(policy) = &sandbox.install {
+                    if version != policy.version || !self.update_docked().await? {
+                        return Err(Failure::apply());
+                    }
+                    let prepare = policy.clone();
+                    let replacement = tokio::task::spawn_blocking(move || prepare.prepare(file))
+                        .await
+                        .map_err(|_| Failure::apply())??;
+                    let services = self.services.lock().await;
+                    if !services.update_active(id) {
+                        return Err(Failure::apply());
+                    }
+                    policy.publish(replacement).map_err(|_| Failure::apply())?;
+                    return Ok(Outcome::Applied(version));
+                }
                 let mut destination = NamedTempFile::new_in(root).map_err(|_| Failure::apply())?;
                 let replacement = tokio::task::spawn_blocking(move || {
                     file.copy_to(&mut destination)?;
@@ -282,7 +316,6 @@ impl Server {
     /// Completion requests a lifecycle transition. Dropping this future cancels
     /// the active transfer. Only the worker owns the monotonic confirmation timer.
     pub async fn run_updates(&self, fixture: Fixture, sandbox: &Sandbox) -> String {
-        let root = sandbox.path();
         let mut expiry = None;
         loop {
             let notified = self.signals.updater.notified();
@@ -301,7 +334,7 @@ impl Server {
                     break;
                 };
                 let id = job.id;
-                let operation = self.execute_update(job, fixture, root);
+                let operation = self.execute_update(job, fixture, sandbox);
                 tokio::pin!(operation);
                 let result = loop {
                     tokio::select! {

@@ -113,7 +113,7 @@ def run(folder, *, binary=BINARY):
         stream = http.client.HTTPConnection('127.0.0.1', port, timeout=5)
         stream.request('GET','/api/v2/robot/state/attributes/sse', headers=CREDS)
         response = stream.getresponse()
-        assert response.status == 200 and response.getheader('Content-Type') == 'text/event-stream'
+        assert response.status == 200 and response.getheader('Content-Type') == 'text/event-stream; charset=utf-8'
         call(port, '/api/v2/robot/capabilities/BasicControlCapability',
              body={'action':'start'}, headers=CREDS)
         assert response.readline().strip() == b'event: StateAttributesUpdated'

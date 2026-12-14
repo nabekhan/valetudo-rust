@@ -40,7 +40,7 @@ in one scenario. Source comparisons run only in tests.
 | `/options/valetudo` | ValetudoOptions, friendly name, provider, restore defaults, camera consent, seasonal activation | settings.rs, activation.rs | setup, admin settings, device consent |
 | `/options/valetudo/analytics` | Analytics content and illustrations | pages.rs, copy/analytics.html | setup settings |
 | `/valetudo/timers` | Timers, create, edit, delete, local time, presets, rooms and immediate execution | timers.rs, timers/editor.rs, ../schedule.rs | schedule, schedule-simulator |
-| `/valetudo/log` | Log, history, stream, filtering and level | live.rs, api.rs | admin logs, race, admin-simulator |
+| `/valetudo/log` | Log, history, stream, filtering and level | live.rs, api.rs | admin logs, race, shell log-window, admin-simulator |
 | `/valetudo/updater` | Updater, check, release notes, download and apply | admin.rs, ../admin/updater.rs | admin updater, admin-simulator |
 | `/valetudo/system_information` | SystemInformation, robot, service, runtime and host details | admin.rs, ../admin/diagnostics.rs | admin diagnostics, admin-simulator |
 | `/valetudo/ai` | ValetudoAI, local dialogue, reset, MovieNight, Woodcock and AprilFools | chat.rs, chat, ../eliza.rs | shell assistant, setup activation, eliza-reference |
@@ -103,7 +103,9 @@ advertisement, scheduled execution or installation on hardware.
   The new statusFailure scenario reproduced premature rendering before the fix.
 * `src/web/api.rs` starts a five-minute expiration timer when a route releases
   its queries. A query mounted again cancels expiration, including fresh
-  cache hits. Global observers remain active. This approximates the original
+  cache hits. Returning while a refresh is pending joins that request.
+  The log keeps a 256 KiB rolling window and renders its latest cached
+  lines during the refresh. Global observers remain active. This approximates the original
   QueryClient at route granularity. Closing an individual widget on a page
   does not start its own expiry timer.
 * `src/eliza.rs` compiles the bundled rules with Rust regex-lite, applies

@@ -1,5 +1,4 @@
-//! Explicit loopback adapters for the embedded simulator. No DNS resolution,
-//! host time changes, interface enumeration or subprocesses.
+//! Clock and gateway adapters for isolated fixtures and explicitly enabled device services.
 use crate::{Error, Server, Shared};
 use serde::Deserialize;
 use std::{
@@ -158,28 +157,67 @@ fn socket_error(error: std::io::Error) -> TimeError {
     }
 }
 
+#[derive(Clone, Copy)]
+pub(super) enum TimeSource {
+    Fixture(Option<SocketAddrV4>),
+    Network,
+    System,
+}
+
+impl TimeSource {
+    fn apply(self, clock: &RobotClock, time: i64) -> Result<(), String> {
+        if matches!(self, Self::System) {
+            #[cfg(unix)]
+            {
+                use rustix::time::{ClockId, Timespec, clock_settime};
+                let stamp = Timespec {
+                    tv_sec: time.div_euclid(1000),
+                    tv_nsec: (time.rem_euclid(1000) * 1_000_000) as _,
+                };
+                clock_settime(ClockId::Realtime, stamp).map_err(|e| e.to_string())?;
+            }
+            #[cfg(not(unix))]
+            return Err("System clock changes require Unix".into());
+        }
+        clock.set(time);
+        Ok(())
+    }
+}
+
 async fn exchange(
     query: &Query,
-    peer: Option<SocketAddrV4>,
+    source: TimeSource,
     clock: &RobotClock,
 ) -> Result<(Vec<u8>, i64), TimeError> {
-    let Some(peer) = peer.filter(|p| {
-        p.ip().is_loopback()
-            && Some(p.port()) == query.port
-            && Some(*p.ip()) == query.server.parse().ok()
-    }) else {
+    let Some(port) = query.port.filter(|p| *p != 0) else {
         return Err(TimeError {
-            code: Some("ENOTFOUND".into()),
-            message: "NTP server is outside the supplied loopback fixture".into(),
+            code: None,
+            message: "Invalid NTP port".into(),
         });
+    };
+    let interface = match source {
+        TimeSource::Fixture(Some(p))
+            if p.ip().is_loopback()
+                && p.port() == port
+                && Some(*p.ip()) == query.server.parse().ok() =>
+        {
+            Ipv4Addr::LOCALHOST
+        }
+        TimeSource::Fixture(_) => {
+            return Err(TimeError {
+                code: Some("ENOTFOUND".into()),
+                message: "NTP server is outside the supplied loopback fixture".into(),
+            });
+        }
+        TimeSource::Network | TimeSource::System => Ipv4Addr::UNSPECIFIED,
     };
     let wait = match query.timeout_ms {
         ms @ 1..=2_147_483_647 => ms,
         _ => 1,
     };
     timeout(Duration::from_millis(wait), async {
-        let socket = UdpSocket::bind((Ipv4Addr::LOCALHOST, 0)).await?;
-        socket.connect(peer).await?;
+        let socket = UdpSocket::bind((interface, 0)).await?;
+        socket.connect((query.server.as_str(), port)).await?;
         socket.send(&query.packet()).await?;
         let mut reply = vec![0; 65535];
         let n = socket.recv(&mut reply).await?;
@@ -189,13 +227,16 @@ async fn exchange(
     .await
     .map_err(|_| TimeError {
         code: None,
-        message: format!("Timeout waiting for NTP response from {peer}"),
+        message: format!(
+            "Timeout waiting for NTP response from {}:{port}",
+            query.server
+        ),
     })?
     .map_err(socket_error)
 }
 
 impl Server {
-    pub async fn run_ntp(self: Shared, peer: Option<SocketAddrV4>) -> Result<(), Error> {
+    pub async fn run_ntp(self: Shared, source: TimeSource) -> Result<(), Error> {
         let mut closed = self.closed.clone();
         let boot = Instant::now() + Duration::from_secs(10);
         let clock = {
@@ -238,16 +279,13 @@ impl Server {
                     delay = Some(Duration::ZERO);
                     continue;
                 }
-                result = exchange(&query,peer,&clock) => result,
+                result = exchange(&query,source,&clock) => result,
             };
             delay = self
                 .services
                 .lock()
                 .await
-                .complete_ntp(query, reply, |time| {
-                    clock.set(time);
-                    Ok(())
-                });
+                .complete_ntp(query, reply, |time| source.apply(&clock, time));
         }
     }
 }
@@ -272,5 +310,71 @@ pub(super) async fn stabilize(
                 }).await;
             } => {}
         }
+    }
+}
+
+fn default_gateway(routes: &str) -> Option<Ipv4Addr> {
+    routes
+        .lines()
+        .filter_map(|line| {
+            let mut fields = line.split_whitespace();
+            let _interface = fields.next()?;
+            if fields.next()? != "00000000" {
+                return None;
+            }
+            let gateway =
+                Ipv4Addr::from(u32::from_str_radix(fields.next()?, 16).ok()?.to_le_bytes());
+            let flags = u32::from_str_radix(fields.next()?, 16).ok()?;
+            let metric = fields.nth(2)?.parse::<u32>().ok()?;
+            (fields.next()? == "00000000"
+                && flags & 3 == 3
+                && !gateway.is_unspecified()
+                && !gateway.is_multicast())
+            .then_some((metric, gateway))
+        })
+        .min()
+        .map(|(_, ip)| ip)
+}
+
+pub(super) async fn probe_gateway(mut closed: watch::Receiver<()>) -> Result<(), Error> {
+    loop {
+        tokio::select! {
+            _=closed.changed()=>return Ok(()),
+            _=sleep(Duration::from_secs(900))=>{}
+        }
+        let Ok(routes) = tokio::fs::read_to_string("/proc/net/route").await else {
+            continue;
+        };
+        let Some(gateway) = default_gateway(&routes) else {
+            continue;
+        };
+        let probe = tokio::process::Command::new("ping")
+            .env_clear()
+            .env("PATH", "/usr/sbin:/usr/bin:/sbin:/bin")
+            .args(["-c", "1", &gateway.to_string()])
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .kill_on_drop(true)
+            .spawn();
+        if let Ok(mut child) = probe {
+            tokio::select! {
+                _=closed.changed()=>return Ok(()),
+                _=timeout(Duration::from_secs(5),child.wait())=>{}
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn gateway_uses_lowest_metric_active_default_route() {
+        let routes = "eth0 00000000 0100000A 0000 0 0 0 00000000\nwlan0 00000000 0101A8C0 0003 0 0 20 00000000\neth1 00000000 0102A8C0 0003 0 0 5 00000000";
+        assert_eq!(default_gateway(routes), Some(Ipv4Addr::new(192, 168, 2, 1)));
+        assert_eq!(
+            default_gateway("eth0 00000000 0100000A 0003 0 0 1 00FFFFFF"),
+            None
+        );
     }
 }

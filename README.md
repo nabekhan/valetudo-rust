@@ -2,7 +2,7 @@
 
 An experimental Rust port of [Valetudo](https://github.com/Hypfer/Valetudo) with a WebAssembly browser interface. The host executable serves the UI and HTTP API on loopback. The default build runs a simulator with temporary settings.
 
-**Use this for local testing only.** Hardware support is incomplete. Vendor builds have been exercised with synthetic peers. Do not install them on a vacuum.
+**Experimental software.** [Device integration and parity](rust/DEVICE.md) describes opt-in Linux detection, networking, time, recovery and native updates. Testing uses isolated peers. The release has no verified device image.
 
 ## Build and run
 
@@ -25,11 +25,12 @@ For a smaller package, pass `roborock`, `dreame`, `viomi`, or `midea` to the pac
 sh rust/checks/standalone.sh
 # After packaging the universal executable
 python3 rust/checks/package.py
+python3 rust/checks/device_smoke.py
 ```
 
 The standalone tests replay recorded JavaScript outputs for telemetry, maps, timers, dialogue, and audio. To check those fixtures against the original implementation, run `sh rust/checks/references.sh /path/to/Valetudo` with the combined checkout at `7154fbd1` and its npm dependencies installed.
 
-[The code map](rust/MAP.md) covers the seven Cargo projects. The migration reports and ArchMe snapshot describe the [original combined checkout](https://github.com/nabekhan/Valetudo/tree/7154fbd19d7491f578798b8510a5780915006a7a). Use that checkout for differential tests that run the JavaScript application. This repository keeps the assets, schemas, and test fixtures needed by Rust under their original paths in `backend/` and `frontend/`.
+[The code map](rust/MAP.md) covers the seven Cargo projects. The migration reports and ArchMe snapshot describe the [original combined checkout](https://github.com/nabekhan/Valetudo/tree/7154fbd19d7491f578798b8510a5780915006a7a). For live HTTP, timer, MQTT and map comparisons, run `sh rust/checks/compare-upstream.sh /path/to/Valetudo` against a built JavaScript checkout. This repository keeps the assets, schemas, and test fixtures needed by Rust under their original paths in `backend/` and `frontend/`.
 
 ## Attribution
 
