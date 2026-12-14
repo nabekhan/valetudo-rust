@@ -1,5 +1,6 @@
 //! Parse the selected implementation's standalone inputs before opening sockets.
 //! A private transport document can replace inline settings on embedded devices.
+mod firmware;
 use crate::{Error, Value};
 use serde::Deserialize;
 use std::net::Ipv4Addr;
@@ -167,6 +168,7 @@ impl Selection {
     pub(super) fn parse(
         services: &Services,
         path: Option<&std::path::Path>,
+        root: Option<&std::path::Path>,
     ) -> Result<Option<Self>, Error> {
         let settings = &services.config()["robot"]["implementationSpecificConfig"];
         let private;
@@ -181,8 +183,15 @@ impl Selection {
         } else {
             settings
         };
+        if let Some(root) = root.filter(|_| path.is_none() && services.config()["embedded"] == true)
+        {
+            return firmware::load(root, services.profile(), settings.clone()).map(Some);
+        }
+        Self::configured(services.profile().family(), settings)
+    }
+    fn configured(family: Family, settings: &Value) -> Result<Option<Self>, Error> {
         // Do not forward serde errors that can contain private input values.
-        match services.profile().family() {
+        match family {
             #[cfg(feature = "simulator")]
             Family::Mock if settings.as_object().is_some_and(|m| m.is_empty()) => Ok(None),
             #[cfg(feature = "simulator")]

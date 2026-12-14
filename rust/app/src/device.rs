@@ -226,6 +226,9 @@ impl Device {
             None => self.files.get(key).cloned(),
         }
     }
+    pub fn firmware_root(&self) -> Option<&std::path::Path> {
+        self.linux_info.as_ref().map(LinuxInfo::root)
+    }
     pub fn info(&self) -> &DeviceInfo {
         &self.info
     }

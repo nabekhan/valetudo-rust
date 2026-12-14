@@ -22,6 +22,9 @@ pub(super) struct LinuxInfo {
 }
 
 impl LinuxInfo {
+    pub(super) fn root(&self) -> &std::path::Path {
+        &self.root
+    }
     pub(super) fn system() -> Result<Self, crate::Error> {
         if !cfg!(target_os = "linux") {
             return Err("linuxDeviceInfo requires a Linux host".into());

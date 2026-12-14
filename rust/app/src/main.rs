@@ -138,8 +138,15 @@ impl Application {
                 eprintln!("{line}");
             }
         };
-        let selection = selection::Selection::parse(&services, sandbox.transport_file.as_deref())
-            .inspect_err(|_| initialization_failed())?;
+        let selection = selection::Selection::parse(
+            &services,
+            sandbox.transport_file.as_deref(),
+            sandbox
+                .device
+                .as_deref()
+                .and_then(device::Device::firmware_root),
+        )
+        .inspect_err(|_| initialization_failed())?;
         let listener = TcpListener::bind(("127.0.0.1", port.unwrap_or(configured))).await?;
         // Keep vendor callbacks and firmware uploads on their own loopback sockets.
         let lan = match (fixture, env::var_os("VALETUDO_BIND_ADDRESS")) {
