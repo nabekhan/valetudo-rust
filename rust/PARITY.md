@@ -180,5 +180,7 @@ clock changes and damaged maps from three vendors. The replay compares
 decoded maps and subsequent reads. The upstream parser rejects damaged
 input internally while the native upload handler acknowledges receipt.
 Both preserve the last valid map. The MQTT comparison checks command
-effects, counters, subscriptions and saved settings. Differences in
+effects, actual simulator dispatch order through reconnect, counters,
+subscriptions and saved settings. Only the replay build emits fixed action
+labels when VALETUDO_TRACE_OUTPUT is set. Scheduler shutdown is unverified. Differences in
 simulator status publications remain open as described in mqtt/PORTING.md.

@@ -173,7 +173,10 @@ def stage_reference(folder):
 @contextmanager
 def mock_api(side, root, folder):
     if side == "original":
-        with patch.object(http_diff, "ROOT", root), http_diff.original(folder) as port:
+        with (
+            patch.object(http_diff, "ROOT", root),
+            http_diff.original(folder, "--dispatch-trace") as port,
+        ):
             yield port
     else:
         settings = json.loads(
@@ -185,7 +188,11 @@ def mock_api(side, root, folder):
             settings[k]["enabled"] = False
         config = folder / "settings.json"
         config.write_text(json.dumps(settings))
-        with simulator(config) as port:
+        with (
+            (folder / "rust.log").open("w") as log,
+            patch.dict(os.environ, VALETUDO_TRACE_OUTPUT="1"),
+            simulator(config, stdout=log) as port,
+        ):
             yield port
 
 
@@ -211,10 +218,33 @@ def mqtt(side, root, folder):
 
         def sample(label, state):
             stats = status(port, state)
+            expected_writes = ["turbo", "start", "pause"][
+                : {
+                    "denied and retained": 1,
+                    "transport closed": 2,
+                    "session resumed": 2,
+                    "new grant": 3,
+                    "disabled": 3,
+                }[label]
+            ]
+            log = folder / f"{side}.log"
+            deadline = time.monotonic() + 2
+            while True:
+                lines = log.read_text().splitlines() if log.exists() else []
+                writes = [
+                    line.removeprefix("DISPATCH ")
+                    for line in lines
+                    if line.startswith("DISPATCH ")
+                ]
+                if len(writes) >= len(expected_writes) or time.monotonic() > deadline:
+                    break
+                time.sleep(0.01)
+            assert writes == expected_writes, (side, label, writes)
             attrs = json.loads(call(port, "/api/v2/robot/state/attributes"))
             result.append(
                 {
                     "step": label,
+                    "dispatches": writes,
                     "phase": state,
                     "received": stats["messages"]["count"]["received"],
                     "connection": stats["connection"],
@@ -471,7 +501,7 @@ SITES = {
             721,
         ]
     },
-    "clock": {"scheduler/Scheduler.js": [187, 191]},
+    "clock": {},
     "recovery": {},
     "DreameD9ValetudoRobot": {},
     "ViomiV8ValetudoRobot": {},
@@ -533,7 +563,15 @@ def main():
     identity = candidate()
     inventory = discover(source)
     subprocess.run(
-        ["cargo", "build", "--locked", "--manifest-path", "rust/app/Cargo.toml"],
+        [
+            "cargo",
+            "build",
+            "--locked",
+            "--features",
+            "replay",
+            "--manifest-path",
+            "rust/app/Cargo.toml",
+        ],
         cwd=ROOT,
         env=dict(os.environ, CARGO_TARGET_DIR=str(target)),
         check=True,

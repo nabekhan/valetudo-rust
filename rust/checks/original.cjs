@@ -39,6 +39,22 @@ express.response.sendFile = function (file, ...args) {
 };
 // Supply the same deterministic input to the simulator's random Wi-Fi readings.
 Math.random = () => 0.5;
+if (process.argv.includes("--dispatch-trace")) {
+  const record = (name, methods) => {
+    const proto = require("../../backend/lib/robots/mock/capabilities/" + name).prototype;
+    for (const method of methods) {
+      const invoke = proto[method];
+      proto[method] = function (...args) {
+        const result = invoke.apply(this, args);
+        const label = method === "selectPreset" ? args[0] : method;
+        fs.appendFileSync(path.join(tmp, "..", "original.log"), "DISPATCH " + label + "\n");
+        return result;
+      };
+    }
+  };
+  record("MockBasicControlCapability", ["start", "stop", "home", "pause"]);
+  record("MockFanSpeedControlCapability", ["selectPreset"]);
+}
 if (process.argv.includes("--media")) {
   // Only substitute host effects. The original webserver, capability checks,
   // rate limiters and config store still handle every request.

@@ -169,6 +169,27 @@ impl Server {
             #[cfg(feature = "simulator")]
             Backend::Simulator(simulation) => {
                 let out = simulation.lock().await.robot.request(method, path, input);
+                // The replay harness counts actual simulator writes. Emit only
+                // fixed labels, never user-supplied paths or payloads.
+                #[cfg(feature = "replay")]
+                if method == "PUT" && std::env::var_os("VALETUDO_TRACE_OUTPUT").is_some() {
+                    let label = match path {
+                        "/api/v2/robot/capabilities/BasicControlCapability" => {
+                            match input["action"].as_str() {
+                                Some("start") => "start",
+                                Some("pause") => "pause",
+                                _ => "other",
+                            }
+                        }
+                        "/api/v2/robot/capabilities/FanSpeedControlCapability/preset"
+                            if input["name"] == "turbo" =>
+                        {
+                            "turbo"
+                        }
+                        _ => "other",
+                    };
+                    println!("DISPATCH {label}");
+                }
                 // Live drivers raise and retire their own events.
                 const SUPPLIES: &str = "/api/v2/robot/capabilities/ConsumableMonitoringCapability";
                 if let Some((200..=299, v)) = &out {

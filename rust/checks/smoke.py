@@ -17,9 +17,9 @@ CREDS = {'Authorization': 'Basic ' + base64.b64encode(b'operator:only-a-test').d
 
 
 @contextmanager
-def simulator(config, *, binary=BINARY, guard=None):
+def simulator(config, *, binary=BINARY, guard=None, stdout=None):
     command = [guard, binary] if guard else [binary]
-    with subprocess.Popen(command, stderr=subprocess.PIPE, text=True, env={
+    with subprocess.Popen(command, stdout=stdout, stderr=subprocess.PIPE, text=True, env={
         **os.environ, 'VALETUDO_CONFIG_PATH': str(config), 'PORT': '0',
     }) as proc:
         try:
