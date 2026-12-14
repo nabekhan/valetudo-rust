@@ -241,14 +241,27 @@ impl Install {
                 .ok_or_else(|| io::Error::other("Missing binary directory"))?,
         )?;
         let previous = self.backup();
-        // Never discard a recovery copy from an earlier install. An administrator
-        // must retire it after confirming the new service is healthy.
-        fs::hard_link(&self.target, &previous)?;
+        // Persist both file identities before linking. A separate guard can
+        // recover even if the replacement cannot execute.
+        let guarded =
+            std::env::var_os("VALETUDO_GUARDED_TARGET").as_deref() == Some(self.target.as_os_str());
+        if guarded {
+            valetudo::Trial::stage(&self.target, tmp.path(), &self.sha256)?;
+        }
+        if let Err(err) = fs::hard_link(&self.target, &previous) {
+            if guarded {
+                let _ = valetudo::Trial::pending(&self.target);
+            }
+            return Err(err);
+        }
         if let Err(err) = parent
             .sync_all()
             .and_then(|()| tmp.persist(&self.target).map(|_| ()).map_err(|e| e.error))
         {
             let _ = fs::remove_file(previous);
+            if guarded {
+                let _ = valetudo::Trial::pending(&self.target);
+            }
             return Err(err);
         }
         if let Err(err) = parent.sync_all() {

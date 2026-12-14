@@ -12,6 +12,9 @@ sh ../browser/build.sh
 mkdir -p target/dist
 stage=$(mktemp -d "$CARGO_TARGET_DIR/package.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
+cargo build --locked --release --bin valetudo-guard --no-default-features --features "$1"
+cp target/release/valetudo-guard "$stage/valetudo-guard"
+mv "$stage/valetudo-guard" target/dist/valetudo-guard
 export VALETUDO_EMBED_UI=1
 for vendor do
     name=valetudo

@@ -36,7 +36,7 @@ Linux can use the following device file with a configured vendor transport.
 | `VALETUDO_RUST_UPDATE` | Selects a [pinned native release](app/UPDATING.md). The update workflow checks a local file or direct HTTPS source, verifies the digest, preserves a recovery link and exits after installation. |
 | `VALETUDO_RECOVERY_DIR` | Enables supervised memory recovery. Use a dedicated, existing private directory with mode 0700 outside the asset tree, unique to this device configuration. |
 
-For supervised recovery, configure a process manager that restarts on clean exit and rate-limits repeated failures. A memory threshold or approved installation triggers a checkpoint. The service saves map and event files, then publishes the cycle marker. On the next startup it consumes the marker and restores the saved state. Each input has an 8 MiB read limit. Abrupt termination does not create a fresh checkpoint. A supervisor and a separate recovery procedure are required for a failed update.
+For supervised recovery, configure a process manager that restarts on clean exit and rate-limits repeated failures. A memory threshold or approved installation triggers a checkpoint. The service saves map and event files, then publishes the cycle marker. On the next startup it consumes the marker and restores the saved state. Each input has an 8 MiB read limit. Abrupt termination does not create a fresh checkpoint. Use the packaged guard under the supervisor to recover a failed update automatically.
 
 ## Verification
 
@@ -63,7 +63,7 @@ The rejection replay uses a common commit identifier in the temporary copy of th
 ## Remaining differences
 
 * Firmware import requires Linux device mode. Missing or malformed keys fail closed. No distribution image is included.
-* Production updates use an administrator-pinned Rust build. The original public Node release feed cannot safely select compatible native binaries. Boot failure rollback is manual.
+* Production updates use an administrator-pinned Rust build. The original public Node release feed cannot safely select compatible native binaries. Automatic boot recovery requires the packaged guard. Direct launch retains manual recovery.
 * Browser engines beyond Chrome, multiple network interfaces, external service interoperability and every firmware revision are outside the current comparison. Log views request a 256 KiB tail plus one byte and retry without a range when a short or rotated file cannot satisfy the suffix range.
 * The HTTP comparison uses the original checkout's fallback validation. The separate generated-schema comparison covers all 63 request bodies. Auth rejects malformed UTF-8. Timing, queue saturation, clock transitions and invalid inputs can still expose differences.
 

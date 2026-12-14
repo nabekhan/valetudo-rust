@@ -352,6 +352,7 @@ impl Application {
             eprintln!("FDS uploads at http://{}", listener.local_addr()?);
             tasks.spawn(serve_http(listener, router, closed.clone()));
         }
+        let ready_addr = self.listener.local_addr()?;
         tasks.spawn(serve_http(self.listener, router, closed.clone()));
         if let Some((listener, ui)) = public {
             let addr = listener.local_addr()?;
@@ -389,6 +390,10 @@ impl Application {
         tasks.spawn(server.clone().run_ntp(source));
         tasks.spawn(server.clone().run_clock(closed.clone()));
         tasks.spawn(server.clone().run_mqtt(closed));
+        if let Some(socket) = env::var_os("VALETUDO_READY_SOCKET") {
+            tokio::time::timeout(Duration::from_secs(15), notify_ready(ready_addr, socket))
+                .await??;
+        }
         let phoenix = self.fixture.is_some_and(|f| f.phoenix);
         let result = tokio::select! {
             () = stop => Ok(None),
@@ -465,6 +470,23 @@ impl Application {
         logger.close();
         finished?
     }
+}
+
+async fn notify_ready(addr: SocketAddr, socket: std::ffi::OsString) -> Result<(), Error> {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let mut client = tokio::net::TcpStream::connect(addr).await?;
+    client
+        .write_all(b"GET /api/v2/robot HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n")
+        .await?;
+    let mut status = [0; 12];
+    client.read_exact(&mut status).await?;
+    if !matches!(&status, b"HTTP/1.1 200" | b"HTTP/1.1 401") {
+        return Err("Service readiness probe failed".into());
+    }
+    tokio::net::UnixDatagram::unbound()?
+        .send_to(b"ready", socket)
+        .await?;
+    Ok(())
 }
 
 // Own the connection tasks. Dropping an outer axum::serve future alone

@@ -1,5 +1,6 @@
 [package]
 name = "valetudo"
+default-run = "valetudo"
 version = "2026.10.0"
 edition = "2024"
 publish = false
@@ -36,6 +37,7 @@ base64 = "0.22"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 sha1 = "0.10"
+sha2 = "0.10"
 simple-dns = "0.11"
 subtle = "2"
 tempfile = "3"
