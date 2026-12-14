@@ -201,6 +201,10 @@ impl Application {
         let changes = signals.clone();
         services.on_change(move |change| changes.wake(change));
         let mut warnings = vec![];
+        if sandbox.rejected_index {
+            services.stop_updater();
+            warnings.push("Native update index rejected. Installation disabled.");
+        }
         let block_external = services.config()["webserver"]["blockExternalAccess"] == true;
         let (backend, session, uploads, services) = if let Some(selection) = selection {
             let mut config = live::Config::select(
@@ -669,6 +673,7 @@ async fn run() -> Result<(), Error> {
                 let mut sandbox = Sandbox::production(&config)?;
                 sandbox.transport_file = transport_file;
                 let device = device::Device::from_file(&file)?;
+                browser::prepare_settings(&assets, &config)?;
                 let services = Services::open_device(&config, device.info())?;
                 sandbox.device = Some(Arc::new(device));
                 let cycle = if let Some(dir) = env::var_os("VALETUDO_RECOVERY_DIR") {

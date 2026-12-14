@@ -31,10 +31,40 @@ pub(super) fn separate_settings(assets: &Path, settings: &Path) -> Result<(), Er
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
         .unwrap_or(Path::new("."));
-    if parent.canonicalize()?.starts_with(&root)
+    let mut existing = parent;
+    while !existing.try_exists()? {
+        existing = existing
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or(Path::new("."));
+    }
+    if existing.canonicalize()?.starts_with(&root)
         || (settings.try_exists()? && settings.canonicalize()?.starts_with(&root))
     {
         return Err("Configuration must be outside the browser asset directory".into());
+    }
+    Ok(())
+}
+
+/// Only the device entry point may create new private configuration directories.
+pub(super) fn prepare_settings(assets: &Path, settings: &Path) -> Result<(), Error> {
+    use std::os::unix::fs::DirBuilderExt;
+    separate_settings(assets, settings)?;
+    if let Some(parent) = settings.parent()
+        && !parent.as_os_str().is_empty()
+        && !parent.try_exists()?
+    {
+        if parent
+            .components()
+            .any(|part| part == std::path::Component::ParentDir)
+        {
+            return Err("Use a normalized path for new configuration directories".into());
+        }
+        fs::DirBuilder::new()
+            .recursive(true)
+            .mode(0o700)
+            .create(parent)?;
+        separate_settings(assets, settings)?;
     }
     Ok(())
 }
@@ -68,6 +98,26 @@ fn unpack(temporary: &Path, files: Assets) -> Result<PathBuf, Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn missing_settings_directories_cannot_be_created_under_assets() {
+        let tmp = tempfile::tempdir().unwrap();
+        let root = tmp.path().join("assets");
+        fs::create_dir(&root).unwrap();
+        let link = tmp.path().join("alias");
+        std::os::unix::fs::symlink(&root, &link).unwrap();
+        for path in [
+            root.join("a/b/settings"),
+            link.join("a/b/settings"),
+            tmp.path().join("missing/../assets/a/settings"),
+        ] {
+            assert!(prepare_settings(&root, &path).is_err());
+        }
+        assert!(!root.join("a").exists());
+        let private = tmp.path().join("private/new/settings");
+        prepare_settings(&root, &private).unwrap();
+        assert!(private.parent().unwrap().is_dir());
+    }
 
     #[test]
     fn override_requires_an_index_file() {

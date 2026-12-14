@@ -13,10 +13,10 @@ from smoke import ROOT, call, simulator
 from vendor_smoke import packet
 
 
-def compare(binary, original, label, seed, *, invalid=False):
+def compare(binary, original, label, seed, *, invalid=False, index=None):
     with tempfile.TemporaryDirectory() as tmp, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as peer:
         home = Path(tmp).resolve()
-        config = home/'config.json'
+        config = home/'private'/'nested'/'config.json' if seed is None else home/'config.json'
         expected = home/'reference.json'
         if seed is not None:
             for file in (config, expected):
@@ -46,12 +46,22 @@ def compare(binary, original, label, seed, *, invalid=False):
                 assert config.read_bytes() == before and Path(str(expected)+'.backup').exists()
                 print('invalid input: reference backed up and reset, device refused without modifying settings')
                 return
-            with simulator(config, binary=binary) as port:
+            guard = None
+            if index is not None:
+                manifest = home/'valetudo-release.json'
+                manifest.write_text(index)
+                manifest.chmod(0o600)
+                os.environ['VALETUDO_RUST_UPDATE'] = str(manifest)
+                guard = binary.with_name('valetudo-guard')
+            with simulator(config, binary=binary, guard=guard) as port:
                 data, addr = peer.recvfrom(64)
                 assert data == bytes.fromhex('21310020'+'ff'*28)
                 peer.sendto(packet(), addr)
                 assert json.loads(call(port, '/api/v2/robot'))['implementation'] == 'ViomiV8ValetudoRobot'
                 assert json.loads(call(port, '/api/v2/valetudo'))['embedded'] is True
+                if guard:
+                    assert b'ValetudoUpdaterDisabledState' in call(port, '/api/v2/updater/state')
+                    assert b'Native update index rejected' in call(port, '/api/v2/valetudo/log/content')
                 actual, reference = [json.loads(file.read_text()) for file in (config, expected)]
                 differences = sorted(k for k in actual.keys() | reference.keys() if actual.get(k) != reference.get(k))
                 assert actual == reference, (label, differences)
@@ -78,3 +88,7 @@ if __name__ == '__main__':
     settings['valetudo'] = legacy['valetudo']
     settings['unknown'] = True
     compare(binary, root, 'upgrade', settings)
+
+    compare(binary, root, 'malformed release index', settings, index='{')
+    compare(binary, root, 'missing native variant', settings,
+            index=json.dumps(dict(version='next', sha256sums={})))

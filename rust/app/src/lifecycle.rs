@@ -21,6 +21,7 @@ const EVENTS: &str = "valetudo_phnx_events.json";
 pub(super) struct Sandbox {
     pub settings: PathBuf,
     pub transport_file: Option<PathBuf>,
+    pub rejected_index: bool,
     pub install: Option<crate::update::Install>,
     pub device: Option<std::sync::Arc<crate::device::Device>>,
     recovery: Option<(PathBuf, File)>,
@@ -41,7 +42,19 @@ impl Drop for Sandbox {
 impl Sandbox {
     pub fn production(settings: &Path) -> Result<Self, Error> {
         let mut sandbox = Self::new(settings)?;
-        sandbox.install = crate::update::Install::from_env()?;
+        match crate::update::Install::from_env() {
+            Ok(policy) => sandbox.install = policy,
+            Err(_)
+                if std::env::var_os("VALETUDO_RUST_UPDATE").is_some_and(|path| {
+                    Path::new(&path)
+                        .file_name()
+                        .is_some_and(|name| name == "valetudo-release.json")
+                }) =>
+            {
+                sandbox.rejected_index = true
+            }
+            Err(error) => return Err(error),
+        }
         Ok(sandbox)
     }
 
@@ -87,6 +100,7 @@ impl Sandbox {
         };
         Ok(Self {
             settings: settings.to_owned(),
+            rejected_index: false,
             install: None,
             device: None,
             transport_file: None,
