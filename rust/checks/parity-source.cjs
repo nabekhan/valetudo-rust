@@ -3,6 +3,19 @@ const fs = require("node:fs");
 const path = require("node:path");
 const ts = require(path.resolve("node_modules/typescript"));
 const sites = [];
+const lifecycle = new Set([
+    "on", "once", "off", "emit", "addListener", "removeListener", "removeAllListeners",
+    "startup", "shutdown", "doShutdown", "init", "preInit", "start", "stop", "restart",
+    "listen", "connect", "disconnect", "reconnect", "close", "end", "destroy", "dropAllSubscribers",
+    "spawn", "kill", "exit", "terminate", "pause", "resume", "reset", "refresh", "reconfigure",
+    "setTimeout", "setInterval", "clearInterval", "clearTimeout", "updateState", "setState",
+    "setStatus", "transitionTo", "parseAndUpdateState", "updateInternalState", "registerSubscriber",
+    "unregisterSubscriber", "notifySubscribers", "handleUncleanDisconnect", "handleConfigUpdated",
+    "subscribe", "unsubscribe", "retryHandshakeHelper", "checkNetworkStateAndReschedule"
+]);
+function isLifecycle(name) {
+    return lifecycle.has(name) || /^(on|emit|schedule|start|stop|unsubscribe|init)[A-Z]/.test(name);
+}
 for (const file of JSON.parse(fs.readFileSync(0, "utf8"))) {
     const source = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
     if (source.parseDiagnostics.length) throw Error("Cannot parse " + file);
@@ -33,7 +46,7 @@ for (const file of JSON.parse(fs.readFileSync(0, "utf8"))) {
             if (ui && /^(navigate|mutate|mutateAsync|addEventListener|dispatchEvent|pushState|replaceState)$/.test(fn)) {
                 add("ui", expr, node.arguments.map(a => a.getText()).join(", "));
             }
-            if (!ui && /^(on|on[A-Z]\w*|reconfigure|once|emit|addListener|removeListener|off|startup|shutdown|start|stop|connect|disconnect|reconnect|close|destroy|reset|exit|restart|setTimeout|setInterval|clearInterval|clearTimeout|updateState|setState|setStatus|transitionTo)$/.test(fn)) {
+            if (!ui && (isLifecycle(fn) || (fn === "bind" && arg?.getText() !== "this"))) {
                 add("lifecycle", expr, arg && !ts.isFunctionLike(arg) ? arg.getText() : "");
             }
         }
@@ -41,7 +54,7 @@ for (const file of JSON.parse(fs.readFileSync(0, "utf8"))) {
             && /\.(state|status|[a-zA-Z]+State|[a-zA-Z]+Status|busy|connected|running|initialized|active|enabled)$/i.test(node.left.getText())) {
             add("lifecycle", node.left.getText(), node.right.getText());
         }
-        if (!ui && ts.isMethodDeclaration(node) && /^(startup|shutdown|start|stop|init|connect|disconnect|reset|restart|destroy|close)$/.test(node.name.getText())) {
+        if (!ui && ts.isMethodDeclaration(node) && isLifecycle(node.name.getText())) {
             add("lifecycle", "method." + node.name.getText());
         }
         ts.forEachChild(node, visit);

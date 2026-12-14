@@ -58,7 +58,11 @@ def test(folder):
 
     sites = {c['reference'] for cid, c in saved['cases'].items() if cid.startswith(('ui/', 'lifecycle/'))}
     for site in ('frontend/src/options/MapManagement.tsx:48',
-                 'frontend/src/options/MapManagement.tsx:68', 'backend/lib/NTPClient.js:20'):
+                 'frontend/src/options/MapManagement.tsx:68', 'backend/lib/NTPClient.js:20',
+                 'backend/lib/webserver/WebServer.js:175', 'backend/lib/robots/MiioValetudoRobot.js:164',
+                 'backend/lib/msmart/MSmartDummycloud.js:71', 'backend/lib/msmart/MSmartDummycloud.js:562',
+                 'backend/lib/miio/Dummycloud.js:29', 'backend/lib/robots/MiioValetudoRobot.js:44',
+                 'backend/lib/utils/SSDPServer.js:84', 'backend/lib/duststreaming/DuststreamerReceiver.js:38'):
         check(site in sites, site)
 
     key = 'export/BasicControlCapability'
