@@ -28,6 +28,16 @@ pub(super) struct Sandbox {
     pub log: File,
 }
 
+impl Drop for Sandbox {
+    fn drop(&mut self) {
+        // A concurrent helper spawn can briefly inherit the open descriptor
+        // before exec. Release the lock even while that duplicate exists.
+        if let Some((_, lock)) = &self.recovery {
+            let _ = lock.unlock();
+        }
+    }
+}
+
 impl Sandbox {
     pub fn production(settings: &Path) -> Result<Self, Error> {
         let mut sandbox = Self::new(settings)?;
@@ -368,12 +378,14 @@ mod tests {
         first.save(MAP, &serde_json::json!({"id":7})).unwrap();
         first.save(EVENTS, &serde_json::json!([])).unwrap();
         first.commit_cycle(&payload).unwrap();
+        let inherited = first.recovery.as_ref().unwrap().1.try_clone().unwrap();
         drop(first);
         let other = dir.join("other.json");
         fs::write(&other, b"{}").unwrap();
         assert!(Sandbox::new(&other).unwrap().resume(dir).is_err());
         assert!(dir.join(GENERATION).is_file());
         assert_eq!(second.resume(dir).unwrap().generation(), 1);
+        drop(inherited);
         assert_eq!(second.consume(MAP).unwrap().unwrap()["id"], 7);
         assert!(second.consume(MAP).unwrap().is_none());
         drop(second);
