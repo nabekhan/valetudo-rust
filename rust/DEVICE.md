@@ -16,7 +16,10 @@ Linux can use the following device file with a configured vendor transport.
 
 * `linuxDeviceInfo` reads the model and version from the [supported paths](app/src/device/linux_info.rs). Detection discards raw device configuration contents. Transport credentials and ports still come from explicit settings.
 * `linuxWifi` obtains status and scan data via `iw` and `ip`. It excludes synthetic link, scan and address fields. Network configuration uses the vendor transport. Midea defaults to its local provisioning service at 127.0.0.1 port 9999 in this mode. MiIO sends its router configuration command. A successful command response cannot establish that the new network became reachable.
-* `VALETUDO_SERVICE_FIXTURE` selects the isolated test runtime. It rejects both Linux flags. Omit that variable for device mode.
+* `linuxObstacleImages` allows Dreame and Midea to stream regular files approved by the current map and driver. The reader rejects symbolic links, hard links and traversal. Omit the snapshot `images` field.
+* `linuxRooms` uses the existing Midea document at `/oem/slam/room_cfg02.settings`. Room edits replace it atomically, retaining permissions and unrelated fields. The reader accepts documents up to 4 MiB. Omit the corresponding snapshot.
+* `linuxSpeaker` enables the Midea speaker test using `mp3aplay /oem/sound/2.mp3` with a 15-second timeout. The player gets a fixed environment. With `linuxDeviceInfo`, Midea also checks for the J15 model file and Viomi reads the carpet setting.
+* `VALETUDO_SERVICE_FIXTURE` selects the isolated test runtime. It rejects all Linux flags. Omit that variable for device mode.
 
 ## Optional services
 
@@ -47,7 +50,7 @@ For an optional differential run, build the original application's frontend and 
 
 * The firmware interface still requires operator-supplied transport configuration. There is no distribution image or automatic firmware credential migration.
 * Production updates use an administrator-pinned Rust build. The original public Node release feed cannot safely select compatible native binaries. Boot failure rollback is manual.
-* Native browser rendering, device media and persistent room edits, multiple network interfaces, external service interoperability and every firmware revision are outside the current comparison. The UI bounds retained logs but still receives the full history response.
+* Native browser rendering, multiple network interfaces, external service interoperability and every firmware revision are outside the current comparison. Log views request a 256 KiB tail plus one byte and retry without a range when the server responds with 416.
 * The HTTP comparison uses the original checkout's fallback validation. Optional generated OpenAPI validation remains absent. Auth rejects malformed UTF-8. Timing, queue saturation, clock transitions and invalid inputs can still expose differences.
 
 ## Software comparison results

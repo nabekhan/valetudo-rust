@@ -6,6 +6,8 @@ pub trait RoomStore: Send + Sync {
     fn load(&self) -> std::io::Result<Option<Value>>;
     fn replace(&self, document: &Value) -> std::io::Result<()>;
 }
+type Playback = std::pin::Pin<Box<dyn Future<Output = std::io::Result<()>> + Send>>;
+pub(super) type Speaker = Box<dyn Fn() -> Playback + Send + Sync>;
 impl Midea {
     pub fn set_room_store(&mut self, store: impl RoomStore + 'static) {
         self.rooms = Some(Box::new(store));
@@ -44,7 +46,13 @@ impl Midea {
         Ok(())
     }
     pub fn set_speaker(&mut self, play: impl Fn() -> std::io::Result<()> + Send + Sync + 'static) {
-        self.speaker = Some(Box::new(play))
+        self.set_speaker_async(move || std::future::ready(play()))
+    }
+    pub fn set_speaker_async<F>(&mut self, play: impl Fn() -> F + Send + Sync + 'static)
+    where
+        F: Future<Output = std::io::Result<()>> + Send + 'static,
+    {
+        self.speaker = Some(Box::new(move || Box::pin(play())))
     }
     pub fn check_resources(&mut self, exists: impl FnOnce(&str) -> bool) {
         if self.embedded

@@ -69,7 +69,7 @@ pub struct Midea {
     pub low_memory: bool,
     camera: Option<Camera>,
     rooms: Option<Box<dyn RoomStore>>,
-    speaker: Option<Box<dyn Fn() -> std::io::Result<()> + Send + Sync>>,
+    speaker: Option<host::Speaker>,
     pub wifi: Option<crate::wifi::Wifi>,
     /// None disables provisioning when an isolated host has no firmware peer.
     pub provisioning_address: Option<SocketAddr>,

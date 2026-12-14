@@ -129,7 +129,8 @@ impl Midea {
                 let _ = self
                     .speaker
                     .as_ref()
-                    .ok_or(Error::Host("mp3aplay /oem/sound/2.mp3"))?();
+                    .ok_or(Error::Host("mp3aplay /oem/sound/2.mp3"))?()
+                .await;
             }
             ("SpeakerVolumeControlCapability", "getVolume") => {
                 return Ok(self.status_dto().await?["voice_level"].clone());

@@ -155,12 +155,14 @@ async fn read_image(server: &Server, id: String) -> Result<Option<(File, &'stati
         .await
         .map_err(|e| e.to_string())??;
     let Some(path) = path else { return Ok(None) };
-    // The approved firmware path identifies supplied bytes only.
-    let Some(file) = server.device.as_ref().and_then(|d| d.images.get(&path)) else {
+    let Some(device) = server.device.as_ref().cloned() else {
         return Ok(None);
     };
-    match File::open(file.path()).await {
-        Ok(file) => Ok(Some((file, mime))),
+    match tokio::task::spawn_blocking(move || device.open_image(&path))
+        .await
+        .map_err(|e| e.to_string())?
+    {
+        Ok(file) => Ok(Some((File::from_std(file), mime))),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
         Err(e) => Err(format!(
             "Unexpected error while trying to read obstacle image: {e}"

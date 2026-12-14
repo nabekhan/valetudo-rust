@@ -2,6 +2,8 @@
 //! Service fixtures never access host network or model information.
 mod linux_info;
 mod linux_wifi;
+#[cfg(any(feature = "midea", feature = "dreame"))]
+mod media;
 use crate::{Error, Value, duststreamer::Supervisor};
 #[cfg(any(feature = "dreame", feature = "midea"))]
 use base64::{Engine, engine::general_purpose::STANDARD};
@@ -57,7 +59,13 @@ pub(super) struct Device {
     info: DeviceInfo,
     files: HashMap<String, String>,
     #[cfg(any(feature = "dreame", feature = "midea"))]
-    pub images: HashMap<String, NamedTempFile>,
+    linux_images: bool,
+    #[cfg(feature = "midea")]
+    room_root: Option<std::path::PathBuf>,
+    #[cfg(feature = "midea")]
+    linux_speaker: bool,
+    #[cfg(any(feature = "midea", feature = "dreame"))]
+    images: HashMap<String, NamedTempFile>,
     #[cfg(feature = "midea")]
     rooms: std::sync::Mutex<Option<String>>,
     addresses: Vec<String>,
@@ -72,6 +80,14 @@ pub(super) struct Device {
 
 impl Device {
     pub fn parse(value: Value) -> Result<Self, Error> {
+        #[cfg(any(feature = "midea", feature = "dreame"))]
+        {
+            Self::parse_embedded(
+                value,
+                cfg!(target_os = "linux").then_some(std::path::Path::new("/")),
+            )
+        }
+        #[cfg(not(any(feature = "midea", feature = "dreame")))]
         Self::parse_with_sources(value, LinuxWifi::system, LinuxInfo::system)
     }
     pub fn parse_fixture(value: Value) -> Result<Self, Error> {
@@ -157,6 +173,12 @@ impl Device {
             info,
             files: data.files,
             #[cfg(any(feature = "dreame", feature = "midea"))]
+            linux_images: false,
+            #[cfg(feature = "midea")]
+            room_root: None,
+            #[cfg(feature = "midea")]
+            linux_speaker: false,
+            #[cfg(any(feature = "midea", feature = "dreame"))]
             images,
             #[cfg(feature = "midea")]
             rooms: std::sync::Mutex::new(rooms),
@@ -247,7 +269,9 @@ impl Device {
             #[cfg(feature = "viomi")]
             Driver::Viomi(d) => {
                 d.wifi = Some(wifi);
-                if let Some(text) = self.files.get(Viomi::CARPET_CONFIG_PATH) {
+                if let Some(text) = self.linux_info.as_ref().and_then(LinuxInfo::carpet) {
+                    d.load_carpet_config(&text);
+                } else if let Some(text) = self.files.get(Viomi::CARPET_CONFIG_PATH) {
                     d.load_carpet_config(text);
                 }
             }
@@ -255,7 +279,14 @@ impl Device {
             Driver::Midea(d) => {
                 d.wifi = Some(wifi);
                 d.provisioning_address = self.provisioning_peer.map(Into::into);
-                d.check_resources(|name| self.files.contains_key(name));
+                d.check_resources(|name| {
+                    self.linux_info
+                        .as_ref()
+                        .map_or_else(|| self.files.contains_key(name), |host| host.has_ai_model())
+                });
+                if self.linux_speaker {
+                    d.set_speaker_async(|| media::play_sound(std::path::Path::new("mp3aplay")));
+                }
                 d.set_room_store(Rooms(self));
             }
         }
@@ -269,6 +300,9 @@ struct Rooms(Arc<Device>);
 #[cfg(feature = "midea")]
 impl RoomStore for Rooms {
     fn load(&self) -> io::Result<Option<Value>> {
+        if let Some(root) = &self.0.room_root {
+            return media::load_rooms(root);
+        }
         let rooms = self
             .0
             .rooms
@@ -281,6 +315,10 @@ impl RoomStore for Rooms {
             .map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error))
     }
     fn replace(&self, document: &Value) -> io::Result<()> {
+        if let Some(root) = &self.0.room_root {
+            media::open_rooms(root)?;
+            return root.join(media::ROOMS).replace(document);
+        }
         *self
             .0
             .rooms

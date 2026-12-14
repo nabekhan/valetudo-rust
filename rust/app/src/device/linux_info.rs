@@ -43,6 +43,16 @@ impl LinuxInfo {
             _ => None,
         }
     }
+    #[cfg(feature = "viomi")]
+    pub(super) fn carpet(&self) -> Option<String> {
+        self.read(valetudo_drivers::viomi::Viomi::CARPET_CONFIG_PATH)
+    }
+    #[cfg(feature = "midea")]
+    pub(super) fn has_ai_model(&self) -> bool {
+        self.root
+            .join("userdata/ai_models/cod-detect-large.bin")
+            .is_file()
+    }
     fn read(&self, key: &str) -> Option<String> {
         let path = self.root.join(key.strip_prefix('/')?);
         let meta = fs::metadata(&path).ok()?;
