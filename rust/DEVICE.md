@@ -48,24 +48,35 @@ python3 -B rust/checks/device_smoke.py
 
 For an optional differential run, build the original application's frontend and install its npm dependencies in its own checkout. Run `sh rust/checks/compare-upstream.sh /path/to/Valetudo` from the Rust repository. The harness stages both programs in a temporary directory and compares them on loopback. It compares the bundled HTML bytes before synchronizing the temporary copy's file timestamp for HTTP validators. The standalone executable and normal Rust tests never need that checkout.
 
+To run extended comparisons, set `VALETUDO_ORIGINAL` to the JavaScript repository root. Install Rust Anything and the browser test tools for these checks.
+
+```sh
+sh rust/checks/references.sh "$VALETUDO_ORIGINAL"
+VALETUDO_EXTENDED_DIFF=1 sh rust/checks/compare-upstream.sh "$VALETUDO_ORIGINAL"
+(cd rust/browser && VALETUDO_TEST_APP="$PWD/../app/target/dist/valetudo" node tests/simulator.mjs)
+```
+
+The rejection replay uses a common commit identifier in the temporary copy of the original build metadata. It compares version, response headers, bodies and status codes. The Chrome test runs both interfaces against separate instances of the same Rust backend. HTTP comparisons exercise both backends independently.
+
 ## Remaining differences
 
 * The firmware interface still requires operator-supplied transport configuration. There is no distribution image or automatic firmware credential migration.
 * Production updates use an administrator-pinned Rust build. The original public Node release feed cannot safely select compatible native binaries. Boot failure rollback is manual.
-* Native browser rendering, multiple network interfaces, external service interoperability and every firmware revision are outside the current comparison. Log views request a 256 KiB tail plus one byte and retry without a range when the server responds with 416.
+* Browser engines beyond Chrome, multiple network interfaces, external service interoperability and every firmware revision are outside the current comparison. Log views request a 256 KiB tail plus one byte and retry without a range when a short or rotated file cannot satisfy the suffix range.
 * The HTTP comparison uses the original checkout's fallback validation. Optional generated OpenAPI validation remains absent. Auth rejects malformed UTF-8. Timing, queue saturation, clock transitions and invalid inputs can still expose differences.
 
 ## Software comparison results
 
-The December 14, 2026 run used the JavaScript checkout at `8d38e5f5` and an Apple Silicon host. The standalone suite passed 384 tests across seven Cargo projects. The app suite accounts for 91 of those tests. Strict Clippy passed for all four single-vendor profiles and the universal profile.
+The December 14, 2026 run used the JavaScript checkout at `8d38e5f5` and an Apple Silicon host. The standalone suite passed 390 tests across seven Cargo projects. The app suite accounts for 97 of those tests. Strict Clippy passed for all four single-vendor profiles and the universal profile.
 
 | Boundary | Evidence from this run |
 | --- | --- |
-| HTTP | 399 comparisons plus 18 media and rate-limit checks. The tests include static validators, combined ranges, authentication, compressed streams and restart. |
+| HTTP | 399 comparisons, 18 media and rate-limit checks and 46 additional request replays. The tests include static validators, combined ranges, authentication, compressed streams and restart. |
 | Timers | 46 API and state comparisons, eight imported job traces and seven diagnostic checks. |
 | Maps | Roborock S7, Dreame D9 and Viomi V8 upload, damage recovery, room and restriction comparisons. Midea coverage uses recorded frames and the synthetic J12 peer. |
 | MQTT | Local DNS and verified TLS, subscription changes, Home Assistant discovery payloads, commands, counters, reconnect and map publication. |
+| Camera | Four helper scenarios matched Node, including early exit and an unresponsive process. Four more Rust scenarios covered silence, shutdown, bind failure and spawn failure. A separate test verifies a persistent disable marker. |
 | Device and services | Embedded process launch with supplied observations, fake Linux command output and temporary model files, NTP packets, discovery response routing, supervisor checkpoint restoration and temporary non-runnable ELF replacement. No host clock, wireless settings or installed application changed. |
-| Browser and packaging | 83 packaged files, 33 simulator writes with readback, navigation, live logs and a failed refresh followed by reopening the view. Native browser layout and GPU output were outside this run. |
+| Browser and packaging | 83 packaged files, 33 simulator writes with readback, navigation, live logs and a failed refresh followed by reopening the view. The Chrome comparison matched desktop and mobile canvas sizes, navigation and commands. Skia matched 52 worker frames. |
 
 These checks overlap. No percentage of total production parity can be inferred from the counts.

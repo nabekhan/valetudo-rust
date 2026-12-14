@@ -20,7 +20,7 @@ from smoke import run as smoke
 
 DIST = ROOT / "rust/app/target/dist/valetudo"
 ASSETS = ROOT / "rust/browser/target/assets"
-REFERENCE = ROOT / "frontend/build"
+REFERENCE = Path(os.environ.get("VALETUDO_ORIGINAL", ROOT)).resolve() / "frontend/build"
 WASM = "/valetudo_bg.wasm"
 
 

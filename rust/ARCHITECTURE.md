@@ -91,7 +91,7 @@ checks start the real Rust app. No hardware or external service participated.
 | `rooms` | [Dashboard and firmware](checks/browser_vendor.py) resolved Study and Hall and checked IDs 17 then 16 with two passes and custom ordering. [Map UI](browser/tests/dom/map.mjs) checked direct selections. | Vendor path uses a stored job. No physical cleaning. |
 | `zones` | [Simulator](browser/tests/dom/simulator.mjs) submitted an edited zone. [S7 geometry](app/src/tests/audit.rs) verified app_zoned_clean with reordered coordinates and two iterations. | Mock zone command has no cleaning effect. |
 | `goto` | [Simulator](browser/tests/dom/simulator.mjs) checked robot position and path end at [2560, 2681]. [S7](app/src/tests/audit.rs) verified scaled and inverted coordinates. | Straight simulated movement. |
-| `rename` | [Editor](browser/tests/dom/map.mjs) exercised names and escaping. [S7 rename](app/src/tests/audit.rs) checked the complete name set, refreshed room mapping and Den after upload. | No device persistence verification. |
+| `rename` | [Editor](browser/tests/dom/map.mjs) exercised names and escaping. [S7 rename](app/src/tests/audit.rs) checked the complete name set, refreshed room mapping and Den after upload. | [Midea room storage](app/src/device/media.rs) survives a new device instance using a temporary filesystem. |
 | `restrict` | [Map editor](browser/tests/dom/map.mjs) compared client requests. [S7](app/src/tests/audit.rs) verified wall and mop-zone save_map coordinates. | No navigation around actual restrictions. |
 | `reset_map` | [S7 reset](app/src/tests/audit.rs) kept Den on rejection, then published a default map with empty rooms and zones after success. [Device UI](browser/tests/dom/device.mjs) covers confirmation. | No physical erasure or power cycle. |
 
@@ -105,7 +105,7 @@ checks start the real Rust app. No hardware or external service participated.
 | `drive` | [Keyboard test](browser/tests/dom/simulator.mjs) verified a 30-degree turn. [S7](app/src/tests/audit.rs) checked enable, negative velocity, angular conversion, sequence number and disable. | No physical motion or touch hardware. |
 | `stats` | [Device tests](browser/tests/dom/device.mjs) exercised statistics display. [S7](app/src/tests/audit.rs) converted summary data into time 8, area 46 and count 3 with timestamps. | Synthetic history. |
 | `replace` | [Care UI](browser/tests/dom/device-simulator.mjs) exercised counter reset. [S7](app/src/tests.rs) verified the brush identifier, rejection and subsequent success. | Depletion comes from supplied usage. |
-| `camera_view` | [Camera](app/src/tests/audit.rs) checked 403 before consent, UDP sender filtering, two HTTP subscribers, kill, socket release and 503. [S8 viewer](browser/tests/dom/camera-vendor.mjs) decoded synthetic UDP via HTTP, resized and disabled playback. [Video](browser/tests/video-reference.mjs) compared 12 decoded frames. [Process comparison](checks/camera_diff.py) exercised helper arguments, output, exit, watchdogs and shutdown. | Synthetic producer only. Uninstall lasts for the current process. |
+| `camera_view` | [Camera](app/src/tests/audit.rs) checked 403 before consent, UDP sender filtering, two HTTP subscribers, kill, socket release and 503. [S8 viewer](browser/tests/dom/camera-vendor.mjs) decoded synthetic UDP via HTTP, resized and disabled playback. [Video](browser/tests/video-reference.mjs) compared 12 decoded frames. [Process comparison](checks/camera_diff.py) exercised helper arguments, output, exit, watchdogs and shutdown. | Synthetic producer. [Device mode](app/src/device.rs) persists disablement with a marker and leaves the helper intact. |
 
 ### Scheduled cleaning
 
@@ -114,26 +114,26 @@ checks start the real Rust app. No hardware or external service participated.
 | `save_timer` | [Timer UI](browser/tests/dom/schedule-simulator.mjs) created, edited, read and removed weekly settings. [HTTP comparisons](checks/timer_diff.py) exercised imported definitions and side effects. | Time zones sampled, DST transitions incomplete. |
 | `timer_run` | [Scheduled mode](browser/tests/dom/schedule-simulator.mjs) waited two real minute evaluations, observed the preset and delayed cleanup. [Clock test](app/src/tests/services.rs) checked dispatch logging and the five-second boundary. | Concurrent jobs may finish out of order. |
 | `now` | [S7 Wasm](checks/browser_vendor.py) executed a disabled timer on demand and verified both room IDs on the wire. [Timer tests](app/src/tests.rs) propagated rejection. | No physical job completion. |
-| `sync` | [Setup](browser/tests/dom/setup-simulator.mjs) saved NTP settings. [NTP peer](app/src/tests/services.rs) applied a −4500 ms offset to robot time, enabled scheduling and tested reconfiguration during I/O. | Robot clock only. No host clock setter. |
+| `sync` | [Setup](browser/tests/dom/setup-simulator.mjs) saved NTP settings. [NTP peer](app/src/tests/services.rs) applied a −4500 ms offset to robot time, enabled scheduling and tested reconfiguration during I/O. | The optional host clock setter was excluded from software tests. |
 
 ### Service and maintenance
 
 | Story | Test and observation | Limit |
 |---|---|---|
 | `event_response` | [S7 event test](app/src/tests.rs) kept the event active after a busy reply, retired it on reset and rejected a second interaction. [Notifications](browser/tests/dom/schedule.mjs) exercised UI refresh. | No physical counter. |
-| `recovery` | [Phoenix](checks/vendor_smoke.py) restored a Viomi map with fresh nonce, labels, event order and auto selection. [Memory test](app/src/tests/updater.rs) bounded repeated generations. | Same process, private checkpoint files, no external exec. |
-| `logs` | [Admin simulator](browser/tests/dom/admin-simulator.mjs) exercised diagnostics and received an updater line through SSE. [Logging test](app/src/tests/updater.rs) checked threshold, multiline records and quota. | Host diagnostics omit private arguments. Browser history can grow without bound. |
-| `check_version` | [Admin simulator](browser/tests/dom/admin-simulator.mjs) queried an inert local provider. [Updater tests](app/src/tests/updater.rs) exercised nightly selection, invalid metadata, no update and cancellation. | No GitHub or public TLS path. |
-| `install` | [Updater](app/src/tests/updater.rs) checked progress, checksum, approval expiry, corruption and apply. [Admin UI](browser/tests/dom/admin-simulator.mjs) followed a simulated restart. | Staging replaces a private non-executable file. No self-update or reboot. |
+| `recovery` | [Phoenix](checks/vendor_smoke.py) restored a Viomi map with fresh nonce, labels, event order and auto selection. [Memory test](app/src/tests/updater.rs) bounded repeated generations. | [Process boot](checks/device_smoke.py) also consumes a supplied supervisor checkpoint. |
+| `logs` | [Admin simulator](browser/tests/dom/admin-simulator.mjs) exercised diagnostics and received an updater line through SSE. [Logging test](app/src/tests/updater.rs) checked threshold, multiline records and quota. | Host diagnostics omit private arguments. [Browser tests](browser/tests/dom/shell.mjs) cover ranged log tails, rotation and bounded live history. |
+| `check_version` | [Admin simulator](browser/tests/dom/admin-simulator.mjs) queried an inert local provider. [Updater tests](app/src/tests/updater.rs) exercised nightly selection, invalid metadata, no update and cancellation. | [Native releases](app/src/update/install.rs) use a pinned descriptor and local or HTTPS payload. |
+| `install` | [Updater](app/src/tests/updater.rs) checked progress, checksum, approval expiry, corruption and apply. [Admin UI](browser/tests/dom/admin-simulator.mjs) followed a simulated restart. | The native installer tests use temporary, non-runnable files. |
 
 ### Local setup
 
 | Story | Test and observation | Limit |
 |---|---|---|
-| `boot` | [Startup](app/src/tests.rs) checked registry selection, invalid inputs, occupied sockets and cleanup. [Automatic detection](checks/vendor_smoke.py) used supplied firmware files. | No live file detection or device secrets. [Invalid transport](checks/live_smoke.py) records a redacted startup error. Configuration and model resolution can still fail before the file logger starts. |
-| `open` | [Browser](browser/tests/dom/simulator.mjs) verified the served Wasm and bindings, dashboard, navigation and guards. [Comparison](browser/tests/dom/compare.mjs) checked desktop and mobile against the original. | Headless DOM, no native browser layout verification. |
+| `boot` | [Startup](app/src/tests.rs) checked registry selection, invalid inputs, occupied sockets and cleanup. [Automatic detection](checks/vendor_smoke.py) used supplied firmware files. | [Embedded startup](checks/device_smoke.py) uses private transport settings. [Linux detection](app/src/device/linux_info.rs) uses temporary model files. [Invalid transport](checks/live_smoke.py) records a redacted startup error. Configuration and model resolution can still fail before the file logger starts. |
+| `open` | [Browser](browser/tests/dom/simulator.mjs) verified the served Wasm and bindings, dashboard, navigation and guards. [Comparison](browser/tests/dom/compare.mjs) checked desktop and mobile against the original. | [Chrome](browser/tests/simulator.mjs) matched desktop and mobile map dimensions, commands and navigation. |
 | `provision` | [Setup UI](browser/tests/dom/setup.mjs) exercised scan, selection and save. [Embedded tests](app/src/tests/audit.rs) used synthetic Dreame scans and Midea TCP provisioning. | No Wi-Fi association. |
-| `advertise` | [Discovery](app/src/tests/services.rs) changed settings through HTTP, verified announcement, withdrawal and rebind, and exercised 15-minute gateway probes with paused Tokio time. | Unicast DNS-SD and SSDP, UDP echo in place of ICMP. |
+| `advertise` | [Discovery](app/src/tests/services.rs) changed settings through HTTP, verified announcement, withdrawal and rebind, and exercised 15-minute gateway probes with paused Tokio time. | Tests use local peers. Multicast and ICMP are optional in device mode. |
 | `access` | [Auth editor](browser/tests/dom/simulator.mjs) triggered a Basic challenge and redacted readback. [HTTP differential](checks/http_diff.py) covered rotation and authenticated restart. | No native browser credential prompt. |
 | `simulation` | [Process smoke](checks/smoke.py) drove 33 simulator writes and readbacks. [Mock reference](robot/tests/routes.rs) checked capabilities and state. | Simulated timing and inert capabilities follow mock semantics with documented differences. |
 
@@ -141,7 +141,7 @@ checks start the real Rust app. No hardware or external service participated.
 
 | Story | Test and observation | Limit |
 |---|---|---|
-| `mqtt_setup` | [Setup](browser/tests/dom/setup-simulator.mjs) checked redaction. [Broker lifecycle](checks/mqtt_lifecycle.py) checked config PUT, subscriptions, ready status, reconnect, counters and shutdown. | Literal loopback broker only. |
+| `mqtt_setup` | [Setup](browser/tests/dom/setup-simulator.mjs) checked redaction. [Broker lifecycle](checks/mqtt_lifecycle.py) checked config PUT, subscriptions, ready status, reconnect, counters and shutdown. | Local tests cover DNS and TLS. Remote brokers require opt-in. |
 | `discover` | [S7 broker](app/src/tests/broker.rs) checked model and supported filters. [Lifecycle](checks/mqtt_lifecycle.py) parsed the vacuum discovery object and verified command and availability topics. | No Home Assistant instance. |
 | `publish_status` | [Lifecycle](checks/mqtt_lifecycle.py) compared inflated map to HTTP, checked PNG payload, status, fan and republish. [Backpressure](mqtt/src/tests/lifecycle.rs) delayed PUBACK. | Mock can emit status where original lazy subscription stays silent. Older maps may be superseded. |
 | `remote` | [Broker](checks/mqtt_lifecycle.py) sent HA START and retained STOP, observed cleaning, then verified pause after reconfiguration. [S7](app/src/tests/broker.rs) checked successful and failed commands. | MQTT peer supplies HA messages. QoS 1 permits duplicates. |
@@ -315,7 +315,7 @@ rejected it before delivery. The test now sends at most seven complete
 Node emitted module-type and experimental-feature warnings. No package
 metadata or reference outputs were changed.
 
-Production gaps include hardware operations, live network discovery,
+The initial review excluded hardware operations, live network discovery,
 external brokers, hardware video capture, real release replacement,
 native browser rendering and the remaining differences in
 [backend behavior](BACKEND.md), [HTTP parity](PARITY.md) and
