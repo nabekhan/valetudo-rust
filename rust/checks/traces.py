@@ -446,6 +446,22 @@ def run(folder):
         ],
         **{side: mqtt(side, root, folder) for side in ("original", "rust")},
     }
+    results["mqtt_publish"] = {
+        "sequence": [
+            "1 MiB then 1 MiB + 1",
+            "drain",
+            "retry",
+            "duplicate",
+            "changed",
+            "offline",
+        ],
+        "original": json.loads(
+            subprocess.check_output(
+                ["node", CHECKS / "mqtt-window.cjs"], cwd=folder, timeout=15
+            )
+        ),
+        "rust": native_test("mqtt", "publication_window_trace", "WINDOW"),
+    }
     results["recovery"] = {
         "reference": "backend/lib/PhoenixManager.js:37-76",
         "original": json.loads(
@@ -501,6 +517,7 @@ SITES = {
             721,
         ]
     },
+    "mqtt_publish": {},
     "clock": {},
     "recovery": {},
     "DreameD9ValetudoRobot": {},

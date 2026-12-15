@@ -32,6 +32,9 @@ def verify(path):
 
 for executable in (binary, guard):
     verify(executable)
+if sys.argv[2:] == ['--packed']:
+    # The packager checks decompressed bytes against the ELF verified above.
+    binary = binary.with_suffix('.upx')
 with tempfile.TemporaryDirectory() as tmp:
     env = dict(HOME=tmp, TMPDIR=tmp, PORT='0', PATH=os.defpath)
     with tempfile.TemporaryFile() as log:

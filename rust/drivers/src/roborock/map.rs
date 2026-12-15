@@ -301,8 +301,21 @@ impl Roborock {
 }
 
 fn snapshot(row: &Value) -> Result<Value> {
-    let id = js_string(Some(first(row)?));
-    let timestamp = integer(&row[1])
+    // Some firmware returns a string in place of a pair. The original
+    // indexes that string just as it indexes the usual array.
+    let (id, seconds) = if let Some(text) = row.as_str() {
+        let mut chars = text.chars();
+        let id = chars.next().ok_or(Error::Invalid(
+            "Cannot read properties of undefined (reading 'toString')",
+        ))?;
+        (
+            id.to_string(),
+            chars.next().and_then(|c| c.to_digit(10)).map(i64::from),
+        )
+    } else {
+        (js_string(Some(first(row)?)), integer(&row[1]))
+    };
+    let timestamp = seconds
         .and_then(|n| chrono::DateTime::from_timestamp(n, 0))
         .map(|dt| dt.to_rfc3339_opts(chrono::SecondsFormat::Millis, true));
     Ok(json!({

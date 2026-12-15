@@ -185,9 +185,19 @@ impl Viomi {
             }
             ("DoNotDisturbCapability", "getDndConfiguration") => {
                 let res = self.send("get_notdisturb", json!([])).await?;
+                let time = |index: usize| {
+                    let mut fields = json!({});
+                    if let Some(hour) = res.get(index) {
+                        fields["hour"] = hour.clone();
+                    }
+                    if let Some(minute) = res.get(index + 1) {
+                        fields["minute"] = minute.clone();
+                    }
+                    fields
+                };
                 return Ok(
                     json!({"__class":"ValetudoDNDConfiguration","metaData":{},"enabled":res[0]==1,
-                    "start":{"hour":res[1],"minute":res[2]},"end":{"hour":res[3],"minute":res[4]}}),
+                    "start":time(1),"end":time(3)}),
                 );
             }
             ("DoNotDisturbCapability", "setDndConfiguration") => {

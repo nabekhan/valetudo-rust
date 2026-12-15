@@ -267,6 +267,30 @@ async function interactive(){
     await act("timer-save");
     await waitFor(()=>find("[data-timer=created]"));
     await compare("sendTimerCreation",original.expected);
+    const steps=[];
+    for(const [action,choice,expected] of original.card){
+        const before=writes.length;
+        const old=find("[data-timer=aaa]");
+        await click("[data-timer=aaa] [data-action=timer-"+action+"]");
+        const dialog=find(action==="edit"?"#timer-editor":"#modal");
+        assert.ok(dialog.open);
+        if(choice==="Escape"){
+            // happy-dom lacks requestClose. Supply the native cancel default
+            // only if no handler prevented dismissal.
+            if(dialog.dispatchEvent(new window.Event("cancel",{cancelable:true})))dialog.close();
+        }else if(action==="edit"){
+            await act(choice==="Save"?"timer-save":"timer-cancel");
+        }else{
+            await act(choice==="Yes"?"timer-"+action+"-confirm":"cancel");
+        }
+        await waitFor(()=>!dialog.open);
+        if(expected.length)await waitFor(()=>!old.isConnected);
+        const actual=writes.slice(before);
+        assert.deepEqual(actual,expected,action+" "+choice);
+        steps.push([action,choice,actual]);
+        comparisons+=actual.length;
+    }
+    writeFileSync("target/timer-card.json",JSON.stringify({original:original.card,rust:steps}));
 }
 async function notifications(){
     await waitFor(()=>find("#badge").textContent==="10");

@@ -155,7 +155,11 @@ generated values are replaced with stable tokens. The Viomi HTTP adapter
 reads language fields to preserve missing properties. Its operation maps to
 the original language getter. Simulator requests use the direct Rust router
 and a fixed random source. Camera cases check the installation probe.
-Streaming and wire transport tests run separately.
+Streaming and wire transport tests run separately. Extra reads exercise
+properties, presets, and status. Do Not Disturb and map snapshot reads
+include malformed replies and normal controls. The original runtime
+checks prototype membership before crediting an inherited export. Viomi
+water selection overrides getPresets and supplies no base-method evidence.
 
 The upstream release bundles all vendors. To compare a single-vendor
 package, the harness gives the upstream factory only that vendor's exports
@@ -174,8 +178,8 @@ python3 -B rust/checks/traces.py --output rust/app/target/traces.json
 python3 -B rust/checks/parity.py observe --state rust/app/target/state.json --observations rust/app/target/traces.json
 ```
 
-Use a fresh journal for each revision. Seven lifecycle/replay cases cover
-loopback MiIO retries, MQTT grants and disconnects, interrupted startup,
+Use a fresh journal for each revision. Eight lifecycle/replay cases cover
+loopback MiIO retries, MQTT grants, disconnects and queue pressure, interrupted startup,
 clock changes and damaged maps from three vendors. The replay compares
 decoded maps and subsequent reads. The upstream parser rejects damaged
 input internally while the native upload handler acknowledges receipt.
@@ -209,7 +213,8 @@ same files first. Then collect all observations into a fresh journal.
 
 ```sh
 target=rust/app/target
-python3 -B rust/checks/sweep.py "$target/models.json" "$target/traces.json" \
+python3 -B rust/checks/service_routes.py
+python3 -B rust/checks/sweep.py "$target/services.json" "$target/models.json" "$target/traces.json" \
   "$target/hunt-40217.json" "$target/hunt-40218.json" rust/browser/target/browser.json
 python3 -B rust/checks/parity.py matrix --state "$target/combined.json"
 python3 -B rust/checks/parity.py observe --state "$target/combined.json" --observations "$target/sweep.json"
@@ -220,8 +225,7 @@ The collector starts debug and release builds with disposable device
 fixtures. It checks first-boot files against the original Configuration
 class and records only digests of individual defaults. A concrete model
 dispatch also supplies evidence for its named export and the routed
-endpoint. Those witnesses cover specific requests. Abstract base exports,
-unobserved handlers and other branches remain unverified. Audit exits
+endpoint. Those witnesses cover specific requests. Unobserved handlers and other branches remain unverified. Audit exits
 nonzero while outstanding IDs remain.
 
 The unvalidated timer router preserves submitted day values and sorts
@@ -230,3 +234,15 @@ numeric values as JavaScript does. For mixed nonnumeric lists shorter than
 Longer malformed lists use bounded stable sorting within numeric runs.
 Their exact ordering across nonnumeric values is unverified. The strict
 schema validator still rejects invalid day values.
+
+
+The service replay compares ordered state reads, unknown event IDs,
+already processed events, invalid updater transitions and timer execution
+including delayed presets and failures. It checks generated IDs and dates
+before normalization and retains per-response digests. The MQTT window
+trace supplies the original publisher with a controlled writable length.
+A loopback broker withholds a QoS 1 acknowledgement to reach the same
+native byte budget. Both accept a new value at 1 MiB and reject it one
+byte above. Queue accounting differs across transports. The native
+8 MiB packet ceiling remains in force. The replay does not establish
+identical buffering under arbitrary load.

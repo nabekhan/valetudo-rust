@@ -32,6 +32,19 @@ def paired(name):
 
 def collect(inventory):
     pairs = {"markdown": paired("markdown"), "labels": paired("labels")}
+    pairs["timer-card"] = paired("timer-card")
+    steps = pairs["timer-card"]["rust"]
+    assert [(action, choice, len(writes)) for action, choice, writes in steps] == [
+        ("edit", "Cancel", 0),
+        ("edit", "Save", 1),
+        ("execute", "Escape", 0),
+        ("execute", "No", 0),
+        ("execute", "Yes", 1),
+        ("delete", "Escape", 0),
+        ("delete", "No", 0),
+        ("delete", "Yes", 1),
+    ]
+    assert steps[4][2] == [["PUT", "/timers/aaa/action", {"action": "execute_now"}]]
     for engine in ENGINES:
         pairs[engine + "-wifi"] = paired(engine + "-wifi")
     for view in VIEWS:
@@ -96,6 +109,12 @@ def collect(inventory):
         ("components/ValetudoAppBar", [477, 502, 586, 609], "dom-desktop"),
         ("options/connectivity/AuthSettingsPage", [68, 103, 106], "dom-mobile"),
         ("valetudo/timers/TimerEditDialog", [227], "labels"),
+        ("valetudo/timers/TimerEditDialog", [344, 352], "timer-card"),
+        (
+            "valetudo/timers/TimerCard",
+            [200, 208, 216, 239, 251, 258, 273, 276, 286, 298, 305],
+            "timer-card",
+        ),
         ("controls/BasicControls", [132], "chrome-desktop"),
         ("valetudo/timers/Timers", [171], "webkit-mobile-" + MODELS[0]),
     ]:
@@ -117,6 +136,7 @@ def collect(inventory):
             "D9 and V8 use standalone capability profiles with simulated state and streams.",
             "Map hashes compare Skia RGBA. Video hashes compare row 41 with JSMpeg after a 503.",
             "Markdown compares link, code, emphasis and disclosure semantics.",
+            "TimerCard compares React and Wasm callbacks. The DOM harness supplies native dialog cancel behavior for Escape.",
             "Cache, consent, polling and standalone reconnect checks exercise Rust only.",
         ],
     }

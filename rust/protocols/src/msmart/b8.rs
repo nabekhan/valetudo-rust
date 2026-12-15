@@ -55,8 +55,22 @@ impl Packet<'_> {
             (0x30, [count, body @ ..]) => {
                 json!({"segmentIds":body.get(..usize::from(*count)).ok_or(Error::Length)?})
             }
-            (0x90, [enabled, h, m, h2, m2, ..]) => {
-                json!({"enabled":*enabled!=0,"start":{"hour":h,"minute":m},"end":{"hour":h2,"minute":m2}})
+            // A complete frame may omit individual schedule fields. Preserve
+            // absence in the DTO without relaxing packet length or checksum checks.
+            (0x90, [enabled, times @ ..]) => {
+                let mut dto = json!({"enabled":*enabled!=0,"start":{},"end":{}});
+                for ((side, field), value) in [
+                    ("start", "hour"),
+                    ("start", "minute"),
+                    ("end", "hour"),
+                    ("end", "minute"),
+                ]
+                .into_iter()
+                .zip(times)
+                {
+                    dto[side][field] = json!(value);
+                }
+                dto
             }
             (0x93, [mode, a, b, c, d, ..]) => {
                 json!({"mode":mode,"general_backwash_area":a,"general_cleaning_mode":b,"custom_backwash_area":c,"custom_cleaning_mode":d})

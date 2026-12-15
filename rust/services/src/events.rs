@@ -109,16 +109,17 @@ impl EventStore {
             .iter()
             .find(|v| v["id"] == id)
             .ok_or_else(|| status(404))?;
-        let input = body["interaction"]
-            .as_str()
-            .filter(|s| !s.is_empty())
-            .ok_or_else(|| status(400))?;
+        let interaction = &body["interaction"];
+        if !valetudo_robot::present(interaction) {
+            return Err(status(400));
+        }
         if evt["processed"] == true {
             return Err((
                 500,
                 json!("Failed to interact with event: Event is already processed"),
             ));
         }
+        let input = interaction.as_str().ok_or_else(invalid_interaction)?;
         match (evt["__class"].as_str(), input) {
             (Some("PendingMapChangeValetudoEvent"), "yes" | "no") => {
                 let action = if input == "yes" { "accept" } else { "reject" };

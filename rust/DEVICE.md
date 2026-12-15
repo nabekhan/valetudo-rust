@@ -80,7 +80,7 @@ The December 14, 2026 run used the JavaScript checkout at `8d38e5f5` and an Appl
 
 | Boundary | Evidence from this run |
 | --- | --- |
-| HTTP | 399 comparisons, 18 media and rate-limit checks and 46 additional request replays. The generated schema matched the JavaScript validator on 666 inputs across 63 operations and six live HTTP cases. The tests include static validators, combined ranges, authentication, compressed streams and restart. |
+| HTTP | 399 comparisons, 18 media and rate-limit checks and 46 additional request replays. The generated schema matched the JavaScript validator on 666 inputs across 63 operations and twelve live HTTP cases. The tests include static validators, combined ranges, authentication, compressed streams and restart. |
 | Timers | 46 API and state comparisons, eight imported job traces and seven diagnostic checks. |
 | Maps | Roborock S7, Dreame D9 and Viomi V8 upload, damage recovery, room and restriction comparisons. Midea coverage uses recorded frames and the synthetic J12 peer. |
 | MQTT | Local DNS and verified TLS, subscription changes, Home Assistant discovery payloads, commands, counters, reconnect and map publication. |

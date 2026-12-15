@@ -74,6 +74,37 @@ def requests(data):
                 ],
             }
             yield case
+            if name in caps:
+                for extra in routes:
+                    if (
+                        extra["name"] == name
+                        and extra["method"] == "GET"
+                        and extra["calls"]
+                        and extra["resource"] in ("properties", "presets", "")
+                        and (
+                            route["method"] != "GET"
+                            or extra["resource"] != route["resource"]
+                        )
+                    ):
+                        read_case = dict(
+                            case,
+                            method="GET",
+                            body=None,
+                            resource=extra["resource"],
+                            variant=extra["resource"] or "read",
+                            operations=[op for op, _ in extra["calls"]],
+                        )
+                        yield read_case
+                        if (
+                            not extra["resource"]
+                            and not model.startswith("Mock")
+                            and name
+                            in (
+                                "DoNotDisturbCapability",
+                                "MapSnapshotCapability",
+                            )
+                        ):
+                            yield dict(read_case, variant="normalRead")
             if name in caps and name == "MopDockMopDryingTimeControlCapability":
                 yield dict(case, variant="validDuration", body={"duration": "2h"})
             if (
@@ -231,7 +262,11 @@ def wrong_vendors(stage, data):
 
 def normalize(row, request, start, end):
     # Validate generated fields before substituting stable tokens for comparison.
-    if request["name"].endswith("StatisticsCapability") and row["result"]:
+    if (
+        request["name"].endswith("StatisticsCapability")
+        and not request["resource"]
+        and row["result"]
+    ):
         for point in row["result"][1]:
             stamp = datetime.fromisoformat(point["timestamp"].replace("Z", "+00:00"))
             if not start <= stamp <= end:
@@ -261,6 +296,10 @@ def compare(stage, cases, inventory, start):
     for case, left, right in zip(cases, originals, native):
         key = "/".join(case[k] for k in ("model", "mode", "name"))
         variant = case.get("variant", "default")
+        bases = left.pop("bases")
+        if bases:
+            assert case["supported"] and left["result"][0] == 200
+            case["bases"] = bases
         if case["supported"]:
             key = "behavior/" + key
             if not left["result"] or left["calls"] != case["operations"]:
@@ -278,7 +317,7 @@ def compare(stage, cases, inventory, start):
                     or row.get("calls")
                 ):
                     raise ValueError("Unexpected dispatch or side effect for " + key)
-        if variant not in ("default", "invalid") and left["result"][0] != 200:
+        if variant not in ("default", "invalid", "read") and left["result"][0] != 200:
             raise ValueError(f"Expected successful {variant} for {key}")
         if variant == "storedRooms" and len(left["host"]) != 1:
             raise ValueError("Missing atomic room replacement for " + key)

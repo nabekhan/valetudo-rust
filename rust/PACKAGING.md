@@ -239,3 +239,28 @@ To repeat the build using a separate cache, run
 `VALETUDO_REBUILD=1 sh rust/app/targets.sh all` and compare the two
 `valetudo-release.json` files under `rust/app/target/{cross,rebuild}/dist`.
 The index includes SHA-256 digests of both executables for each variant.
+
+### Local release assets
+
+After the all-target build, set `VALETUDO_UPX` to the absolute path of a
+trusted static ARM Linux UPX tool and run `sh rust/app/release.sh`. The
+offline container runs the tool through QEMU. The local comparison used
+UPX 3.96. A release build has no dependency on a Valetudo checkout.
+Repeat with `VALETUDO_REBUILD=1` after building the second target set.
+Run `python3 -B rust/checks/release_compare.py` with VALETUDO_ORIGINAL set
+for a test against the pinned workflow and original manifest builder.
+
+The six upstream service names cover raw and UPX-compressed ARMv7,
+low-memory ARMv7 and AArch64 builds. The local build uses UPX level 1
+to bound compression time under emulation. The original uses best LZMA
+on patched Node binaries. Each compressed service must decompress to
+the exact native ELF and boot independently under QEMU. The separate
+`valetudo.openapi.schema.json` is the full generated API document.
+`valetudo_release_manifest.json` lists the six service hashes and uses
+the commit timestamp in UTC for reproducibility. Only use a complete
+successful build. Rerun both steps after a source change.
+
+Use the raw service and guard with the native `valetudo-release.json`
+index for pinned updates. The upstream-shaped assets support offline
+compatibility checks. They do not enable the public Node feed or establish
+that a packed service meets a physical robot's memory budget.

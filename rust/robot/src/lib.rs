@@ -1,6 +1,6 @@
 //! Robot API and the non-embedded Valetudo simulator.
 mod dispatch;
-pub use dispatch::dispatch;
+pub use dispatch::{dispatch, present};
 #[cfg(feature = "simulator")]
 mod map;
 #[cfg(feature = "simulator")]

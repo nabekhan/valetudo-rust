@@ -103,7 +103,8 @@ def collect(source, files):
                 continue
             # A model observation reaches the concrete capability through a
             # routed request on each side. Reuse that witness for the export
-            # and the exact endpoint, never for abstract or absent classes.
+            # and the exact endpoint. Base exports need a checked prototype
+            # and a corresponding routed read on the concrete implementation.
             for variant, request in case["requests"].items():
                 name = request["name"]
                 if not request["supported"] or key != "/".join(
@@ -126,6 +127,14 @@ def collect(source, files):
                 if all(evidence[side]["result"] is not None for side in SIDES):
                     add(endpoint, evidence)
                     add("export/" + name, evidence)
+                    for base in request.get("bases", []):
+                        expected = {
+                            "PresetSelectionCapability": "presets",
+                            "ValetudoBasedCapability": "properties",
+                        }[base]
+                        if resource != expected or request["method"] != "GET":
+                            raise ValueError("Unexpected base-class route " + key)
+                        add("export/" + base, evidence)
 
     for item in results.values():
         item["command"] = " && ".join(dict.fromkeys(item["command"]))

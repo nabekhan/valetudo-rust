@@ -130,7 +130,8 @@ fn read(
 
 type Call = (&'static str, Value);
 
-pub(super) fn present(value: &Value) -> bool {
+/// Whether a JSON value passes a JavaScript truthiness check.
+pub fn present(value: &Value) -> bool {
     match value {
         Value::Null | Value::Bool(false) => false,
         Value::Number(n) => n.as_f64() != Some(0.0),

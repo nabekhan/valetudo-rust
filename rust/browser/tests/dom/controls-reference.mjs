@@ -144,6 +144,7 @@ export function scheduleReference(data){
     return {
         convertTimer,
         Editor:original("valetudo/timers/TimerEditDialog").default,
+        Card:card.default,
         weekdays:card.weekdays,
         actionLabels:card.timerActionLabels,
         presets:values=>preset.sortPresets(values.filter(v=>v!=="custom")).map(value=>[value,preset.presetFriendlyNames[value]]),

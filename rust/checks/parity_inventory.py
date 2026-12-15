@@ -158,6 +158,7 @@ def discover(original):
         ('clock', 'scheduler/Scheduler.js', 'evaluateTimers() {'),
         ('recovery', 'PhoenixManager.js', 'restoreState() {'),
         ('miio', 'miio/RetryWrapper.js', 'sendMessageHelper(msg, options) {'),
+        ('mqtt_publish', 'mqtt/MqttController.js', 'async publish(topic, message, options) {'),
         ('mqtt', 'mqtt/MqttController.js', 'async handleUncleanDisconnect() {'),
         *[(model+'ValetudoRobot', f'robots/{vendor.lower()}/{vendor}ValetudoRobot.js',
            'async parseMap(data) {') for vendor, model in

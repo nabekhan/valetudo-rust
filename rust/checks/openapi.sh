@@ -69,6 +69,8 @@ with original(ROOT) as js, simulator(file,binary=binary) as rust:
     status, _, page = request(rust, "GET", "/swagger/")
     assert status == 200 and b"SwaggerUIBundle" in page and b"/swagger/openapi.json" in page
     for method,endpoint,body,status in [
+        *[("PUT","/api/v2/events/mop_attachment_reminder/interact",{"interaction":v},400)
+          for v in (True,1,[],{},False,"")],
         ("PUT",path,{"action":"wrong"},400),
         ("PUT",path,{"action":True},400),
         ("POST","/api/v2/timers",{"minute":61},400),

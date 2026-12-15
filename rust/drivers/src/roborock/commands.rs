@@ -320,12 +320,16 @@ impl Roborock {
         if method == "getDndConfiguration" {
             let result = self.read("get_dnd_timer").await?;
             let v = first(&result)?;
-            let time =
-                |k: &str| convert_time(&v[format!("{k}_hour")], &v[format!("{k}_minute")], offset);
+            // Missing fields yield NaN in the firmware adapter. The hour
+            // is coerced to int32, while JSON serializes the minute as null.
+            let time = |k: &str| {
+                convert_time(&v[format!("{k}_hour")], &v[format!("{k}_minute")], offset)
+                    .unwrap_or_else(|_| json!({"hour":0,"minute":null}))
+            };
             Ok(json!({
                 "__class":"ValetudoDNDConfiguration", "metaData":{},
                 "enabled":v["enabled"]==1,
-                "start":time("start")?, "end":time("end")?
+                "start":time("start"), "end":time("end")
             }))
         } else if a["enabled"] == true {
             let time = |k: &str| convert_time(&a[k]["hour"], &a[k]["minute"], -offset);

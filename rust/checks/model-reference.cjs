@@ -32,6 +32,7 @@ child.spawn = (tool,args) => {
     queueMicrotask(()=>scan.emit("close",0));
     return scan;
 };
+const {PresetSelectionCapability, ValetudoBasedCapability} = require("../../../backend/lib/core/capabilities");
 const Router = require("../../../backend/lib/webserver/CapabilitiesRouter");
 const Packet = require("../../../backend/lib/msmart/MSmartPacket");
 const logger = require("../../../backend/lib/Logger");
@@ -85,7 +86,7 @@ function miio(method, params) {
     }
 }
 
-function msmart(hex, options={}) {
+function msmart(hex, options={}, variant) {
     if (options.fireAndForget) return;
     const req = Packet.FROM_BYTES(Buffer.from(hex,"hex"));
     const p = req.payload;
@@ -100,7 +101,11 @@ function msmart(hex, options={}) {
         const body=({32:[0,2,0,0,0,0], [0x3208]:[0,2,0,0,0,0],36:[1,10,0,11,0,90,0],
             [0x3508]:[0,10,0,11],48:[1,2],144:[1,22,30,6,15],147:[1,12,3,15,2],148:[6,0,100],
             170:[2,2,0,0,1,0,1,1,0],171:[2,5]})[id]??[0];
-        response=[...p.slice(0,modern?3:2),...body];
+        if (variant==="normalRead" && id===0x3205) {
+            response=[0x32,5,1,22,30,6,15];
+        } else {
+            response=[...p.slice(0,modern?3:2),...body];
+        }
     }
     return new Packet({messageType:req.messageType,payload:Buffer.from(response)});
 }
@@ -119,11 +124,19 @@ async function run({model,mode,name,method,resource,body,variant,operations}) {
     robot.sendCommand=async (command,params)=>{
         assert(wire.length<64,"excessive commands in fixture");
         if (model.startsWith("Midea")) {
-            const result=msmart(command,params);
+            const result=msmart(command,params,variant);
             wire.push([command,result?.toHexString()??null]);
             return result;
         }
         let result=miio(command,params);
+        if (variant==="normalRead") {
+            if (command==="get_recover_maps") result=[[12,1700000000],[15,1700100000]];
+            if (command==="get_notdisturb") result=[1,22,30,6,15];
+            if (command==="get_dnd_timer") result=[{enabled:1,start_hour:22,start_minute:30,end_hour:6,end_minute:15}];
+            if (command==="get_properties") {
+                for (const row of result) row.value=[null,true,"22:30","06:15"][row.piid];
+            }
+        }
         if (variant==="nullLanguage") result={curVoice:null,targetVoice:"",progress:0};
         if (variant==="normalVoice") {
             if (command==="get_downloadstatus") result={curVoice:"de",targetVoice:"",progress:0};
@@ -149,7 +162,21 @@ async function run({model,mode,name,method,resource,body,variant,operations}) {
     }
     const calls=[];
     const capability=robot.capabilities[name];
+    const bases = [];
     if (capability) {
+        if (resource==="presets") {
+            assert(capability instanceof PresetSelectionCapability);
+            if (model.startsWith("Viomi") && name==="WaterUsageControlCapability") {
+                assert.notEqual(capability.getPresets, PresetSelectionCapability.prototype.getPresets);
+            } else {
+                assert.equal(capability.getPresets, PresetSelectionCapability.prototype.getPresets);
+                bases.push("PresetSelectionCapability");
+            }
+        }
+        if (name==="DuststreamingCapability" && resource==="properties") {
+            assert(capability instanceof ValetudoBasedCapability);
+            bases.push("ValetudoBasedCapability");
+        }
         for (const op of new Set(operations)) {
             const original=capability[op];
             capability[op]=function(...args){
@@ -175,7 +202,7 @@ async function run({model,mode,name,method,resource,body,variant,operations}) {
         router({method,url,path:url,body},res,err=>err?reject(err):resolve(null));
     });
     assert.equal(pending,undefined);
-    return copy({before,wire,result,host,calls,after:robot.state.attributes,mapUpdates});
+    return copy({bases,before,wire,result,host,calls,after:robot.state.attributes,mapUpdates});
 }
 (async ()=>{
     // The original distributes a universal registry. Scope the factory to

@@ -73,9 +73,48 @@ export async function originalDialog(data,template,labels){
         await click(all("[aria-label=add]")[0]);
         await click(save());
         await waitFor(()=>submitted);
-        return {oracle,observed,expected:oracle.convertTimer(submitted,new Date().getTimezoneOffset())};
+        const card=await exerciseCard(root,React,oracle,data,click,all);
+        return {oracle,observed,card,expected:oracle.convertTimer(submitted,new Date().getTimezoneOffset())};
     }finally{
         root.unmount();
         await window.happyDOM.close();
     }
+}
+
+async function exerciseCard(root,React,oracle,data,click,all){
+    const timer=structuredClone(data["/timers"].aaa);
+    const calls=[];
+    const steps=[];
+    root.render(React.createElement(oracle.Card,{
+        timer,timerProperties:data["/timers/properties"],
+        onExecNow:()=>calls.push(oracle.request("sendTimerAction",timer.id,"execute_now")),
+        onDelete:()=>calls.push(oracle.request("deleteTimer",timer.id)),
+        onSave:value=>calls.push(oracle.request("sendTimerUpdate",
+            oracle.convertTimer(value,new Date().getTimezoneOffset())))
+    }));
+    const closed=()=>!document.querySelector('[role="dialog"]');
+    await waitFor(()=>closed()&&all("button").length===3);
+    for(const [action,index,choices] of [
+        ["edit",1,["Cancel","Save"]],
+        ["execute",2,["Escape","No","Yes"]],
+        ["delete",0,["Escape","No","Yes"]]
+    ]){
+        for(const choice of choices){
+            const before=calls.length;
+            await click(all("button")[index]);
+            await waitFor(()=>!closed());
+            const dialog=document.querySelector('[role="dialog"]');
+            if(choice==="Escape"){
+                dialog.dispatchEvent(new window.KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
+            }else{
+                const button=()=>all('[role="dialog"] button').find(b=>b.textContent===choice);
+                await waitFor(()=>button()&&!button().disabled);
+                await click(button());
+            }
+            await waitFor(closed);
+            assert.equal(calls.length-before,Number(["Save","Yes"].includes(choice)));
+            steps.push([action,choice,await Promise.all(calls.slice(before))]);
+        }
+    }
+    return steps;
 }

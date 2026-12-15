@@ -149,9 +149,12 @@ impl Dreame {
             match num(&row["piid"]) {
                 1 => result["enabled"] = row["value"].clone(),
                 p @ (2 | 3) => {
-                    let (h, m) = string(&row["value"])?
-                        .split_once(':')
-                        .ok_or(Error::Invalid("Invalid DND time"))?;
+                    let mut parts = row["value"]
+                        .as_str()
+                        .ok_or(Error::Invalid("time.split is not a function"))?
+                        .split(':');
+                    let h = parts.next().unwrap_or_default();
+                    let m = parts.next().unwrap_or_default();
                     result[if p == 2 { "start" } else { "end" }] =
                         json!({"hour":h.parse::<i32>().ok(),"minute":m.parse::<i32>().ok()})
                 }

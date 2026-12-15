@@ -593,3 +593,57 @@ async fn final_publish_before_eof_is_dispatched_once_under_the_old_grants() {
     assert_eq!(actions, vec![json!({"action":"start"})]);
     controller.shutdown().await;
 }
+
+#[tokio::test]
+async fn publication_window_trace() {
+    let mut results = vec![];
+    for bytes in [1024 * 1024, 1024 * 1024 + 1] {
+        let trace = timeout(Duration::from_secs(10),async {
+            let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+            let config = json!({"enabled":true,"identity":{"identifier":"unit"},"customizations":{"topicPrefix":"lab"},
+                "connection":{"host":"127.0.0.1","port":listener.local_addr().unwrap().port()}});
+            let mut controller = Controller::default();
+            controller.configure(&config,"system","Lab","test.local",&Robot::default());
+            let mut peer = Peer::accept(&listener,0,false).await;
+            let session = controller.session.as_mut().unwrap();
+            assert!(matches!(session.connection.rx.recv().await,Some(Notice::Connected)));
+            let fill = "lab/unit/fill";
+            let payload = vec![0;bytes-fill.len()-4];
+            assert!(session.connection.publish(fill,QoS::AtLeastOnce,true,payload));
+            let Packet::Publish(held)=peer.next().await else {panic!("missing load")};
+            assert_eq!(held.topic,fill);
+            let mut steps=vec![];
+            let mut writes=vec![];
+            let mut stats=Stats::default();
+            for (index,value) in ["🧹","🧹","🧹","next","offline"].into_iter().enumerate() {
+                if index==1 {
+                    peer.ack(&held).await;
+                    while !session.connection.drained() {
+                        session.connection.wake.notified().await;
+                    }
+                }
+                if index==4 {
+                    peer.stream.shutdown().await.unwrap();
+                    assert!(matches!(session.connection.rx.recv().await,Some(Notice::Closed|Notice::Lost)));
+                }
+                let previous=stats.sent;
+                let accepted=session.send("lab/unit/sample".into(),value.into(),true,&mut stats);
+                assert_eq!(accepted,index!=4 && (index!=0 || bytes==1024*1024));
+                steps.push([stats.sent,stats.bytes_sent]);
+                if stats.sent!=previous {
+                    let Packet::Publish(p)=peer.next().await else {panic!("missing sample")};
+                    assert!(p.retain);
+                    assert_eq!(p.qos,QoS::AtLeastOnce);
+                    writes.push(json!([p.topic,std::str::from_utf8(&p.payload).unwrap()]));
+                    peer.ack(&p).await;
+                }
+            }
+            assert_eq!(steps[4],[2,6]);
+            json!({"steps":steps,"writes":writes})
+        }).await.unwrap();
+        results.push(trace);
+    }
+    if std::env::var_os("VALETUDO_TRACE_OUTPUT").is_some() {
+        println!("WINDOW {}", json!(results));
+    }
+}
