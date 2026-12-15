@@ -126,6 +126,17 @@ fn weekday_number(day: &Value) -> Option<f64> {
     }
 }
 
+// JavaScript tries to convert each compared value to a primitive. A JSON
+// object shadowing toString cannot do that. Arrays stringify their elements,
+// but ordinary objects do not visit their properties during conversion.
+fn weekday_conversion_fails(value: &Value) -> bool {
+    match value {
+        Value::Object(map) => map.contains_key("toString"),
+        Value::Array(items) => items.iter().any(weekday_conversion_fails),
+        _ => false,
+    }
+}
+
 fn sort_weekdays(days: &mut [Value]) {
     // A non-number compares equal to every neighbour in JS. This is not a
     // total order, so never pass that comparator to Rust's slice sort.
@@ -180,7 +191,6 @@ fn timer_from_body(id: &str, body: &Value, validation: Validation) -> Result<Val
     {
         return Err(400);
     }
-    sort_weekdays(&mut days);
     let mut params = json!({});
     let kind = &body["action"]["type"];
     if kind == "segment_cleanup" {
@@ -219,6 +229,10 @@ fn timer_from_body(id: &str, body: &Value, validation: Validation) -> Result<Val
     if kind != "full_cleanup" && kind != "segment_cleanup" {
         return Err(400);
     }
+    if days.len() > 1 && days.iter().any(weekday_conversion_fails) {
+        return Err(500);
+    }
+    sort_weekdays(&mut days);
     let mut result = json!({"__class":"ValetudoTimer","metaData":{},"id":id,"enabled":body["enabled"]==true,"dow":days,"hour":body["hour"],"minute":body["minute"],"action":{"type":kind,"params":params},"pre_actions":presets});
     if let Some(label) = body["label"].as_str().filter(|s| !s.is_empty()) {
         let units = label.encode_utf16().take(24).collect::<Vec<_>>();

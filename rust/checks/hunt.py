@@ -123,6 +123,19 @@ def replay(folder, seed):
                     [3, "\ufeff1"],
                 ]
             )
+        if seed >= 40222:
+            invalid = {"toString": None}
+            weekdays.extend(
+                [
+                    [invalid],
+                    [1, invalid],
+                    [1, {}],
+                    [1, [invalid]],
+                    [1, [2, invalid]],
+                    [1, {"nested": invalid}],
+                    [1, {"valueOf": 0}],
+                ]
+            )
         for days in weekdays:
             exchange("PUT", TIMERS + ":id", dict(timer, dow=days))
             exchange("GET", TIMERS + ":id")
