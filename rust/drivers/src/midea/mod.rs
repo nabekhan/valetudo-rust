@@ -173,7 +173,7 @@ impl Midea {
                     return Ok(Some(event));
                 }
             }
-            Event::Upload(kind, data) => self.upload(&kind, &data)?,
+            Event::Upload(kind, data) => self.upload(kind.as_str().unwrap_or_default(), &data)?,
             Event::PollMap => self.poll_map().await?,
             Event::PublishMap => self.publish_map(),
             other => return Ok(Some(other)),

@@ -64,7 +64,7 @@ pub enum Event {
     Connected(String),
     Disconnected(String),
     Packet(Vec<u8>),
-    Upload(String, Value),
+    Upload(Value, Value),
     Tracking(Value, Value),
     PollMap,
     PublishMap,

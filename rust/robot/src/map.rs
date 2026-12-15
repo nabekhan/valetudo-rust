@@ -40,6 +40,7 @@ pub(super) struct Map {
     path: Vec<[f64; 2]>,
     pending: Vec<Movement>,
     pub revision: u64,
+    path_created_at: Option<u64>,
 }
 
 impl Default for Map {
@@ -51,6 +52,7 @@ impl Default for Map {
             path: Vec::new(),
             pending: Vec::new(),
             revision: 0,
+            path_created_at: None,
         }
     }
 }
@@ -109,10 +111,11 @@ impl Map {
             angle: None,
             origin: self.position,
         });
+        self.revision += 1;
         if self.path.is_empty() {
             self.path.push(self.position);
+            self.path_created_at = Some(self.revision);
         }
-        self.revision += 1;
     }
 
     pub fn manual(&mut self, now: Instant, command: &str) -> Result<(), &'static str> {
@@ -152,12 +155,14 @@ impl Map {
         }
     }
 
-    fn entities(&self) -> Vec<Value> {
+    fn entities(&self, event: bool) -> Vec<Value> {
         let mut entities = vec![
             json!({"__class":"PointMapEntity","metaData":{},"points":[1050,1000],"type":"charger_location"}),
             json!({"__class":"PointMapEntity","metaData":{"angle":self.angle},"points":self.position.map(coordinate),"type":"robot_position"}),
         ];
-        let mut path_added = false;
+        // MockGoToLocation emits the prediction before adding the initial
+        // path. A subsequent GET already sees that path.
+        let mut path_added = event && self.path_created_at == Some(self.revision);
         for movement in self.pending.iter().filter(|m| m.angle.is_none()) {
             entities.push(path_entity(
                 "predicted_path",
@@ -174,9 +179,9 @@ impl Map {
         entities
     }
 
-    pub fn snapshot(&self) -> Value {
+    pub fn snapshot(&self, event: bool) -> Value {
         let mut map = json!({"__class":"ValetudoMap","metaData":{"nonce":self.nonce.to_string(),"version":2,"pendingMapChange":true,"totalLayerArea":(FLOOR+WALL)*PIXEL*PIXEL},
-            "pixelSize":PIXEL,"size":{"x":5000,"y":5000},"entities":self.entities()});
+            "pixelSize":PIXEL,"size":{"x":5000,"y":5000},"entities":self.entities(event)});
         let floor = (MIN..=MAX).flat_map(|x| (MIN..=MAX).map(move |y| (x, y)));
         let wall = (MIN..=MAX)
             .flat_map(|x| [(x, MIN), (x, MAX)])
@@ -199,13 +204,18 @@ fn motion_and_reset() {
     map.advance(now + Duration::from_millis(250));
     assert_eq!(map.position, [1050., 1200.]);
     map.goto(now, [2010., 3050.]);
-    assert_eq!(map.entities()[2]["type"], "predicted_path");
+    assert_eq!(map.entities(false)[2]["type"], "predicted_path");
+    assert_eq!(map.entities(true).len(), 3);
+    assert_eq!(map.entities(false)[3]["type"], "path");
     map.advance(now + Duration::from_secs(2));
-    assert_eq!(map.entities()[2]["points"], json!([1050, 1200, 2010, 3050]));
+    assert_eq!(
+        map.entities(false)[2]["points"],
+        json!([1050, 1200, 2010, 3050])
+    );
     let nonce = map.nonce;
     map.reset();
     assert_ne!(nonce, map.nonce);
-    assert_eq!(map.entities().len(), 2);
+    assert_eq!(map.entities(false).len(), 2);
 }
 
 #[test]
@@ -218,6 +228,6 @@ fn checkpoint_restores_motion_without_reissuing_commands() {
     let mut next = Map::recover(saved.clone()).unwrap();
     next.advance(now + Duration::from_secs(5));
     assert_eq!(next.checkpoint(), saved);
-    assert_eq!(next.entities(), map.entities());
+    assert_eq!(next.entities(false), map.entities(false));
     assert!(Map::recover(json!({"nonce":"bad"})).is_none());
 }

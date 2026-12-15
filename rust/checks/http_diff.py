@@ -418,7 +418,7 @@ def media_cases():
         yield "GET", "/_killswitch/camera"
 
 
-def compare_media(tmp):
+def compare_media(tmp, observe=None):
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as peer:
         peer.bind(("127.0.0.1", 0))
         cfg = {
@@ -442,6 +442,8 @@ def compare_media(tmp):
                 expected = request(js, *case)
                 got = request(rust, *case)
                 assert expected == got, (case[:2], expected, got)
+                if observe:
+                    observe(case, expected, got)
         print(f"Passed {count} media and global rate limit comparisons")
 
 

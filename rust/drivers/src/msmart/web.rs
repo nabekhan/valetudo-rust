@@ -44,6 +44,22 @@ fn ota(body: &Value) -> Value {
         }
     })
 }
+fn invalid_label() -> Response {
+    // Match Express production errors without revealing a stack or the request.
+    let page = r#"<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Bad Request</pre>
+</body>
+</html>
+"#;
+    (StatusCode::BAD_REQUEST, axum::response::Html(page)).into_response()
+}
+
 fn ok() -> Value {
     json!({"msg":"OK","code":"0"})
 }
@@ -87,7 +103,11 @@ async fn handle(
     };
     let host = header("host").split(':').next().unwrap_or_default();
     let nonce = header("nonce");
-    let path = uri.path();
+    let path = uri
+        .path()
+        .strip_suffix('/')
+        .filter(|p| !p.is_empty())
+        .unwrap_or(uri.path());
     let mut body = if header("content-type").starts_with("application/json") && !bytes.is_empty() {
         let Ok(data) = serde_json::from_slice::<Value>(&bytes) else {
             return StatusCode::BAD_REQUEST.into_response();
@@ -114,18 +134,43 @@ async fn handle(
     if method != Method::POST {
         return Json(ok()).into_response();
     }
+    // Express matches a single segment first, then decodes its value.
+    // A literal slash separates routes while %2F belongs to the label.
+    let mut target = false;
     let part = match path {
-        "/v1/dev2pro/m7/map/part/upload" => body["mapPart"].as_str().map(str::to_owned),
-        "/v1/dev2pro/cruise/list/points" => Some("points".into()),
-        _ => path.strip_prefix("/v1/dev2pro/m7/map/list/").and_then(|s| {
-            if s.starts_with("target/") {
-                None
-            } else if let Some(m) = s.strip_prefix("mop/") {
-                Some(format!("mop_{m}"))
+        "/v1/dev2pro/m7/map/part/upload" => {
+            Some(body.get_mut("mapPart").map(Value::take).unwrap_or_default())
+        }
+        "/v1/dev2pro/cruise/list/points" => Some(json!("points")),
+        _ => {
+            let suffix = path
+                .strip_prefix("/v1/dev2pro/m7/map/list/")
+                .unwrap_or_default();
+            let (prefix, segment) = if let Some(name) = suffix.strip_prefix("mop/") {
+                (Some("mop_"), name)
+            } else if let Some(name) = suffix.strip_prefix("target/") {
+                (None, name)
             } else {
-                Some(s.to_owned())
+                (Some(""), suffix)
+            };
+            if segment.is_empty() || segment.contains('/') {
+                None
+            } else {
+                if segment.split('%').skip(1).any(|part| {
+                    !part
+                        .as_bytes()
+                        .get(..2)
+                        .is_some_and(|pair| pair.iter().all(u8::is_ascii_hexdigit))
+                }) {
+                    return invalid_label();
+                }
+                let Ok(name) = percent_encoding::percent_decode_str(segment).decode_utf8() else {
+                    return invalid_label();
+                };
+                target = prefix.is_none();
+                prefix.map(|prefix| json!(format!("{prefix}{name}")))
             }
-        }),
+        }
     };
     let mut take = |key: &str| body.get_mut(key).map(Value::take).unwrap_or_default();
     let event = if path == "/logService/v1/dev/event-tracking" {
@@ -150,7 +195,7 @@ async fn handle(
     let response = match path {
         "/acl/device/register" => {
             let http = format!("http://{host}");
-            json!({
+            let mut reply = json!({
                 "errorCode":"0", "msg":"success",
                 "data": {
                     "deviceId": body["uuid"],
@@ -164,7 +209,15 @@ async fn handle(
                         "voiceHost":http, "videoHost":format!("https://{host}")
                     }
                 }
-            })
+            });
+            if body.get("uuid").is_none() {
+                reply["data"].as_object_mut().unwrap().remove("deviceId");
+                reply["data"]["mqttInfo"]
+                    .as_object_mut()
+                    .unwrap()
+                    .remove("clientId");
+            }
+            reply
         }
         "/v1/dev2pro/m7/map/part/get" if body["mapPart"] == "semantic_node_config" => {
             json!({"data":{"uploadDataPeriodInSeconds":{"highFrequency":2,"lowFrequency":60}}})
@@ -195,10 +248,13 @@ async fn handle(
             json!({"errorCode":"0","data":{"url":url()},"nonce":Uuid::new_v4().to_string()})
         }
         "/v1/dev/feedback/log/config" => json!({}),
-        _ if path.starts_with("/v1/dev2pro/m7/map/list/target/") => {
+        _ if target => {
             return StatusCode::OK.into_response();
         }
         _ => ok(),
     };
     Json(response).into_response()
 }
+
+#[cfg(all(test, feature = "roborock"))]
+mod replay;

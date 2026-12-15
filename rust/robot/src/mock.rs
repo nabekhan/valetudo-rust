@@ -158,7 +158,7 @@ impl ValetudoRobot for MockValetudoRobot {
         Value::Array(attrs)
     }
     fn map(&self) -> Value {
-        self.map.snapshot()
+        self.map.snapshot(false)
     }
     fn map_revision(&self) -> u64 {
         self.map.revision
@@ -232,6 +232,12 @@ fn scan(mut random: impl FnMut() -> f64) -> Value {
 }
 
 impl MockValetudoRobot {
+    /// Snapshot at the point the latest map update was emitted.
+    #[must_use]
+    pub fn map_event(&self) -> Value {
+        self.map.snapshot(true)
+    }
+
     /// Compact map state for a simulated Phoenix restart.
     #[must_use]
     pub fn map_checkpoint(&self) -> Value {

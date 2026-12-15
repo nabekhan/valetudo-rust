@@ -2250,6 +2250,7 @@ dependencies = [
  "hmac",
  "hyper",
  "hyper-util",
+ "percent-encoding",
  "rand",
  "rcgen",
  "rumqttc",

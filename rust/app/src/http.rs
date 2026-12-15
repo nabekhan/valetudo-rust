@@ -592,13 +592,29 @@ async fn request(
         media::disable(robot).await;
     }
     if method != "GET" {
-        if let Some((status, _)) = &output {
+        if let Some((status, response)) = &output {
             let level = if *status >= 400 { "warn" } else { "debug" };
-            // Never include request data, query strings or credentials.
-            server.streams.record(
-                level,
-                &format!("HTTP {method} completed with status {status}"),
-            );
+            // Only log known updater commands and their static rejection reasons.
+            // Unknown user input may contain credentials or forged log lines.
+            let message = match (
+                method,
+                path.trim_end_matches('/'),
+                status,
+                input["action"].as_str(),
+                response.as_str(),
+            ) {
+                (
+                    "PUT",
+                    "/api/v2/updater",
+                    400,
+                    Some(action @ ("check" | "download" | "apply")),
+                    Some(reason),
+                ) => format!(
+                    r#"Error while executing action "{action}" for Updater Error: {reason}"#
+                ),
+                _ => format!("HTTP {method} completed with status {status}"),
+            };
+            server.streams.record(level, &message);
         }
         server.sync_simulator().await;
     }

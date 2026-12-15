@@ -10,7 +10,7 @@ default = ["roborock", "dreame", "viomi", "midea"]
 roborock = ["valetudo-robot/roborock", "valetudo-protocols/roborock", "dep:sha2", "dep:hmac"]
 dreame = ["valetudo-robot/dreame", "valetudo-protocols/dreame", "dep:sha2", "dep:hmac", "dep:serde", "dep:futures-util"]
 viomi = ["valetudo-robot/viomi", "valetudo-protocols/viomi", "dep:sha2", "dep:hmac", "dep:serde", "dep:futures-util"]
-midea = ["valetudo-robot/midea", "valetudo-protocols/midea", "dep:aes", "dep:cbc", "dep:hex", "dep:hyper", "dep:hyper-util", "dep:rand", "dep:rcgen", "dep:rumqttc", "dep:time", "dep:tokio-rustls", "dep:futures-util"]
+midea = ["valetudo-robot/midea", "dep:percent-encoding", "valetudo-protocols/midea", "dep:aes", "dep:cbc", "dep:hex", "dep:hyper", "dep:hyper-util", "dep:rand", "dep:rcgen", "dep:rumqttc", "dep:time", "dep:tokio-rustls", "dep:futures-util"]
 
 [dependencies]
 aes = { version = "0.8", optional = true }
@@ -24,6 +24,7 @@ hex = { version = "0.4", optional = true }
 hmac = { version = "0.12", optional = true }
 hyper = { version = "1", features = ["server", "http1"], optional = true }
 hyper-util = { version = "0.1", features = ["tokio", "service"], optional = true }
+percent-encoding = { version = "2", optional = true }
 rand = { version = "0.8", optional = true }
 rcgen = { version = "0.13", default-features = false, features = ["crypto", "pem", "aws_lc_rs", "x509-parser"], optional = true }
 rumqttc = { version = "0.25", default-features = false, optional = true }

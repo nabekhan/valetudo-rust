@@ -135,7 +135,11 @@ impl Streams {
         let send_map = map_changed && self.map.active();
         let send_state = (attrs_changed || map_changed) && self.state.active();
         if send_map || send_state {
-            let map = state.robot.0.map();
+            let map = if map_changed {
+                state.robot.0.map_event()
+            } else {
+                state.robot.0.map()
+            };
             if send_map {
                 self.map.send(&map);
             }

@@ -53,6 +53,78 @@ def defaults(source):
             )
 
 
+# Each witness requires an actual paired response. The source pin fixes
+# line numbers. Do not credit registration paths for generic 404s.
+def route_witnesses():
+    cloud = "msmart/MSmartDummycloud"
+    robot = "core/ValetudoRobot"
+    mock = "robots/mock/MockValetudoRobot"
+    router = "webserver/RobotRouter"
+    settings = "webserver/ValetudoRouter"
+    state = "GET /api/v2/robot/state"
+    for suffix, line in [
+        ("m7/map/list/:part", 207),
+        ("m7/map/list/mop/:part", 218),
+        ("m7/map/part/upload", 240),
+        ("cruise/list/points", 250),
+    ]:
+        yield "MSmartDummycloud/POST /v1/dev2pro/" + suffix, {cloud: [line]}
+    yield "MSmartDummycloud/POST /logService/v1/dev/event-tracking", {cloud: [380]}
+    yield (
+        "fds/PUT /api/miio/fds_upload_handler{/:filename}",
+        {"robots/MiioValetudoRobot": [107, 119]},
+    )
+    yield "MiioValetudoRobot/GET /gslb", {"robots/MiioValetudoRobot": [253]}
+    yield (
+        "MideaValetudoRobot/POST /v1/ota/version/check",
+        {"robots/midea/MideaValetudoRobot": [473]},
+    )
+    yield state, {router: [22, 27]}
+    yield (
+        state + "/sse",
+        {router: [23, 76, 83], robot: [313, 314, 321, 322, 346], mock: [116, 117]},
+    )
+    yield (
+        state + "/map/sse",
+        {
+            router: [97],
+            robot: [345, 348, 355, 356],
+            mock: [130, 131],
+            "robots/mock/capabilities/MockGoToLocationCapability": [25],
+        },
+    )
+    yield (
+        state + "/attributes/sse",
+        {router: [90], robot: [328, 331, 338, 339], mock: [123, 124]},
+    )
+    yield "GET /api/v2/valetudo/", {settings: [32, 37]}
+    yield "GET /api/v2/valetudo/log/content/sse", {settings: [33, 222, 228]}
+
+
+def link_routes(inventory, results, add):
+    sites = {
+        v["reference"]: k
+        for k, v in inventory.items()
+        if k.startswith("lifecycle/backend/")
+    }
+    for route, files in route_witnesses():
+        endpoint = "endpoint/" + route
+        if endpoint not in results:
+            continue
+        case = results[endpoint]
+        for path, lines in files.items():
+            for line in lines:
+                key = sites[f"backend/lib/{path}.js:{line}"]
+                add(
+                    key,
+                    dict(
+                        case,
+                        command=" && ".join(case["command"]),
+                        fixture=endpoint + " via " + ", ".join(case["fixture"]),
+                    ),
+                )
+
+
 def collect(source, files):
     identity = candidate()
     inventory = discover(source)
@@ -136,6 +208,7 @@ def collect(source, files):
                             raise ValueError("Unexpected base-class route " + key)
                         add("export/" + base, evidence)
 
+    link_routes(inventory, results, add)
     for item in results.values():
         item["command"] = " && ".join(dict.fromkeys(item["command"]))
         item["fixture"] = ", ".join(item["fixture"])

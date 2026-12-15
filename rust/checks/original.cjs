@@ -55,6 +55,19 @@ if (process.argv.includes("--dispatch-trace")) {
   record("MockBasicControlCapability", ["start", "stop", "home", "pause"]);
   record("MockFanSpeedControlCapability", ["selectPreset"]);
 }
+if (process.argv.includes("--stream-fixture")) {
+  const Tools = require("../../backend/lib/utils/Tools");
+  const LinuxTools = require("../../backend/lib/utils/LinuxTools");
+  Tools.GET_NETWORK_INTERFACE_MACS_FROM_NODEJS = LinuxTools.GET_NETWORK_INTERFACE_MACS = () => ["valetudo-mock"];
+  // MockFanSpeedControlCapability mutates the state without notifying.
+  // Inject the separate device notification to test the SSE listener.
+  const fan = require("../../backend/lib/robots/mock/capabilities/MockFanSpeedControlCapability").prototype;
+  const select = fan.selectPreset;
+  fan.selectPreset = async function (preset) {
+    await select.call(this, preset);
+    this.robot.emitStateAttributesUpdated();
+  };
+}
 if (process.argv.includes("--media")) {
   // Only substitute host effects. The original webserver, capability checks,
   // rate limiters and config store still handle every request.
