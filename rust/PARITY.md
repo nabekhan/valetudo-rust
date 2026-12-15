@@ -184,3 +184,49 @@ effects, actual simulator dispatch order through reconnect, counters,
 subscriptions and saved settings. Only the replay build emits fixed action
 labels when VALETUDO_TRACE_OUTPUT is set. Scheduler shutdown is unverified. Differences in
 simulator status publications remain open as described in mqtt/PORTING.md.
+
+## Seeded failure replays
+
+The simulator harness shuffles malformed and valid requests, reads back
+the result of each write, and follows timer creation through deletion.
+Seed 40217 replays the first failures. Other seeds add mixed weekday
+fixtures. The voice-pack case waits for the simulated install to finish.
+All values are synthetic. No voice URL is fetched.
+
+```sh
+python3 -B rust/checks/hunt.py --seed 40217
+python3 -B rust/checks/hunt.py --seed 40218
+```
+
+For a regression comparison, build the previous revision in an isolated
+directory and repeat each command with `--baseline-binary /absolute/path/to/valetudo`.
+A mismatch exits nonzero. The baseline files under rust/app/target contain
+the ordered inputs and results and have no candidate identity, so the
+tracker cannot accept them as current results.
+
+Run the documented model, protocol and serial browser comparisons on the
+same files first. Then collect all observations into a fresh journal.
+
+```sh
+target=rust/app/target
+python3 -B rust/checks/sweep.py "$target/models.json" "$target/traces.json" \
+  "$target/hunt-40217.json" "$target/hunt-40218.json" rust/browser/target/browser.json
+python3 -B rust/checks/parity.py matrix --state "$target/combined.json"
+python3 -B rust/checks/parity.py observe --state "$target/combined.json" --observations "$target/sweep.json"
+python3 -B rust/checks/parity.py audit --state "$target/combined.json"
+```
+
+The collector starts debug and release builds with disposable device
+fixtures. It checks first-boot files against the original Configuration
+class and records only digests of individual defaults. A concrete model
+dispatch also supplies evidence for its named export and the routed
+endpoint. Those witnesses cover specific requests. Abstract base exports,
+unobserved handlers and other branches remain unverified. Audit exits
+nonzero while outstanding IDs remain.
+
+The unvalidated timer router preserves submitted day values and sorts
+numeric values as JavaScript does. For mixed nonnumeric lists shorter than
+64 entries, the comparison uses the pinned engine's short-list order.
+Longer malformed lists use bounded stable sorting within numeric runs.
+Their exact ordering across nonnumeric values is unverified. The strict
+schema validator still rejects invalid day values.

@@ -43,7 +43,7 @@ enum Timer {
     Reconnect,
     VoiceProgress,
     Install,
-    Installed(Option<String>),
+    Installed(Option<Value>),
 }
 
 #[derive(Debug)]
@@ -66,7 +66,7 @@ pub struct MockValetudoRobot {
     mode: Value,
     ssid: Option<Value>,
     connected: bool,
-    language: Option<String>,
+    language: Option<Value>,
     operation: &'static str,
     progress: Option<u64>,
 }
@@ -116,7 +116,7 @@ impl Default for MockValetudoRobot {
             mode: json!("lift"),
             ssid: Some(json!("Valetudo Wi-Fi")),
             connected: true,
-            language: Some("EN".into()),
+            language: Some(json!("EN")),
             operation: "idle",
             progress: None,
         }
@@ -433,14 +433,14 @@ impl MockValetudoRobot {
                 "enable" => *enabled = true,
                 "disable" => *enabled = false,
                 "move" if cap == "ManualControlCapability" => {
-                    let Some(command) = body["movementCommand"].as_str().filter(|s| !s.is_empty())
-                    else {
+                    let movement = &body["movementCommand"];
+                    if !present(movement) {
                         return bad;
-                    };
+                    }
                     if !*enabled {
                         return error("Manual control mode is not active.");
                     }
-                    if let Err(e) = self.map.manual(now, command) {
+                    if let Err(e) = self.map.manual(now, movement.as_str().unwrap_or_default()) {
                         return error(e);
                     }
                 }
@@ -540,14 +540,10 @@ impl MockValetudoRobot {
             "AutoEmptyDockManualTriggerCapability" if action == "trigger" => {
                 eprintln!("Auto Empty Dock Auto Empty triggered manually")
             }
-            "AutoEmptyDockAutoEmptyIntervalControlCapability"
-                if body["interval"].as_str().is_some_and(|s| !s.is_empty()) =>
-            {
+            "AutoEmptyDockAutoEmptyIntervalControlCapability" if present(&body["interval"]) => {
                 self.interval = body["interval"].clone()
             }
-            "VoicePackManagementCapability"
-                if action == "download" && body["url"].as_str().is_some_and(|s| !s.is_empty()) =>
-            {
+            "VoicePackManagementCapability" if action == "download" && present(&body["url"]) => {
                 self.operation = "downloading";
                 self.progress = Some(0);
                 for delay in 0..5 {
@@ -555,15 +551,9 @@ impl MockValetudoRobot {
                     self.schedule(now, 7 + delay, Timer::VoiceProgress);
                 }
                 self.schedule(now, 6, Timer::Install);
-                self.schedule(
-                    now,
-                    13,
-                    Timer::Installed(body["language"].as_str().map(str::to_owned)),
-                );
+                self.schedule(now, 13, Timer::Installed(body.get("language").cloned()));
             }
-            "CarpetSensorModeControlCapability"
-                if body["mode"].as_str().is_some_and(|s| !s.is_empty()) =>
-            {
+            "CarpetSensorModeControlCapability" if present(&body["mode"]) => {
                 self.mode = body["mode"].clone()
             }
             "MopDockCleanManualTriggerCapability" | "MopDockDryManualTriggerCapability" => {
@@ -651,6 +641,27 @@ mod tests {
         );
         robot.advance(now + Duration::from_secs(12));
         assert_eq!(robot.status, "docked");
+    }
+
+    #[test]
+    fn simulator_voice_language_preserves_absence_and_explicit_null() {
+        for language in [Some(Value::Null), None, Some(json!("DE"))] {
+            let mut robot = MockValetudoRobot::default();
+            let mut body = json!({"action":"download","url":"fixture"});
+            if let Some(value) = &language {
+                body["language"] = value.clone();
+            }
+            let now = robot.start;
+            assert_eq!(
+                robot
+                    .put("VoicePackManagementCapability", "", &body, now)
+                    .unwrap()
+                    .0,
+                200
+            );
+            robot.advance(now + Duration::from_secs(14));
+            assert_eq!(robot.voice().get("currentLanguage"), language.as_ref());
+        }
     }
 
     #[test]

@@ -174,6 +174,21 @@ fn invalid_settings_are_rejected_without_partial_mutations() {
 }
 
 #[test]
+fn router_timer_weekdays_sort_by_number_without_rewriting_values() {
+    let (_dir, mut svc) = new_services();
+    let timer = json!({"enabled":false,"hour":2,"minute":4,"dow":["5",2,"1"],"action":{"type":"full_cleanup"}});
+    assert_eq!(svc.call("POST", "timers", timer.clone()).0, 400);
+    assert_eq!(
+        svc.request_http("POST", "/api/v2/timers", &timer)
+            .unwrap()
+            .0,
+        200
+    );
+    let timers = svc.config()["timers"].as_object().unwrap();
+    assert_eq!(timers.values().next().unwrap()["dow"], json!(["1", 2, "5"]));
+}
+
+#[test]
 fn manual_segment_cleanup_preserves_order_and_ignores_enabled_flag() {
     let (_dir, mut svc) = new_services();
     let mut t = json!({"enabled":false,"hour":24,"minute":0,"dow":[3],"action":{"type":"segment_cleanup","params":{"segment_ids":["7","2"],"iterations":2,"custom_order":true}}});

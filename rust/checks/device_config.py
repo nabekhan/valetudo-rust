@@ -73,6 +73,7 @@ def compare(binary, original, label, seed, *, invalid=False, index=None):
                 assert actual == reference, (label, differences)
                 assert config.stat().st_mode & 0o077 == 0
                 print(label, 'differing settings', differences, 'loopback API and synthetic device online')
+                return reference, actual
 
 
 if __name__ == '__main__':

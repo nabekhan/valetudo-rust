@@ -69,6 +69,82 @@ impl TimerRun {
     }
 }
 
+// ValetudoTimer sorts with (a, b) => a - b. The HTTP router can pass
+// numeric strings, null and booleans through. Only coerce the sort key.
+fn weekday_number(day: &Value) -> Option<f64> {
+    match day {
+        Value::Null => Some(0.0),
+        Value::Bool(value) => Some(f64::from(*value)),
+        Value::String(text) => {
+            let text = text.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}');
+            if text.is_empty() {
+                return Some(0.0);
+            }
+            let radix = match text.get(..2) {
+                Some("0x" | "0X") => 16,
+                Some("0b" | "0B") => 2,
+                Some("0o" | "0O") => 8,
+                _ => return text.parse::<f64>().ok().filter(|n| n.is_finite()),
+            };
+            let digits = &text[2..];
+            if digits.is_empty() {
+                return None;
+            }
+            digits.chars().try_fold(0.0, |n, c| {
+                Some(n * f64::from(radix) + f64::from(c.to_digit(radix)?))
+            })
+        }
+        Value::Array(items) if items.is_empty() => Some(0.0),
+        Value::Array(items) if items.len() == 1 && !items[0].is_boolean() => {
+            weekday_number(&items[0])
+        }
+        _ => day.as_f64(),
+    }
+}
+
+fn sort_weekdays(days: &mut [Value]) {
+    // A non-number compares equal to every neighbour in JS. This is not a
+    // total order, so never pass that comparator to Rust's slice sort.
+    // For short arrays the pinned engine extends its first ordered run by
+    // binary insertion. Bound the quadratic path for oversized HTTP input.
+    if days.len() < 64 && days.iter().any(|day| weekday_number(day).is_none()) {
+        let less = |a: &Value, b: &Value| {
+            weekday_number(a)
+                .zip(weekday_number(b))
+                .is_some_and(|(x, y)| x < y)
+        };
+        let descending = days.len() > 1 && less(&days[1], &days[0]);
+        let run = 1 + days
+            .windows(2)
+            .take_while(|p| less(&p[1], &p[0]) == descending)
+            .count();
+        if descending {
+            days[..run].reverse();
+        }
+        for i in run..days.len() {
+            let mut lo = 0;
+            let mut hi = i;
+            while lo < hi {
+                let mid = (lo + hi) / 2;
+                if less(&days[i], &days[mid]) {
+                    hi = mid;
+                } else {
+                    lo = mid + 1;
+                }
+            }
+            days[lo..=i].rotate_right(1);
+        }
+    } else {
+        for run in days.split_mut(|day| weekday_number(day).is_none()) {
+            run.sort_by(|a, b| {
+                weekday_number(a)
+                    .partial_cmp(&weekday_number(b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+        }
+    }
+}
+
 fn timer_from_body(id: &str, body: &Value, validation: Validation) -> Result<Value, u16> {
     if validation == Validation::Schema && !TIMER.is_valid(body) {
         return Err(400);
@@ -80,11 +156,7 @@ fn timer_from_body(id: &str, body: &Value, validation: Validation) -> Result<Val
     {
         return Err(400);
     }
-    days.sort_by(|a, b| {
-        a.as_f64()
-            .partial_cmp(&b.as_f64())
-            .unwrap_or(std::cmp::Ordering::Equal)
-    });
+    sort_weekdays(&mut days);
     let mut params = json!({});
     let kind = &body["action"]["type"];
     if kind == "segment_cleanup" {
