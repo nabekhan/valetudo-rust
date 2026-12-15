@@ -473,9 +473,24 @@ async fn stabilizer_probes_every_fifteen_minutes_and_cancels_pending_echo() {
     let (packet, client) = paused_datagram(&peer).await;
     assert_eq!(packet, b"valetudo");
     peer.send_to(&packet, client).await.unwrap();
-    step(0).await;
-    step(900_000).await;
-    let (_, pending) = paused_datagram(&peer).await;
+    // The next sleep starts after the client consumes the echo. Keep virtual
+    // time frozen until the first socket closes, independent of I/O latency.
+    let deadline = std::time::Instant::now() + WAIT;
+    loop {
+        match std::net::UdpSocket::bind(client) {
+            Ok(_) => break,
+            Err(err) if err.kind() == std::io::ErrorKind::AddrInUse => {
+                assert!(std::time::Instant::now() < deadline, "echo not consumed");
+                tokio::task::yield_now().await;
+            }
+            Err(err) => panic!("checking probe socket: {err}"),
+        }
+    }
+    step(899_999).await;
+    assert!(peer.try_recv(&mut [0; 64]).is_err());
+    step(1).await;
+    let (second, pending) = paused_datagram(&peer).await;
+    assert_eq!(second, b"valetudo");
     stop.send_replace(());
     task.await.unwrap().unwrap();
     UdpSocket::bind(pending).await.unwrap();

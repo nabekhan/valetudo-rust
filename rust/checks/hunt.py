@@ -107,6 +107,22 @@ def replay(folder, seed):
                 weekdays.append(
                     rng.sample([False, None, 0, 5, 4, 3, "1", 2, "4", "bad", []], k=7)
                 )
+        if seed >= 40220:
+            weekdays.extend(
+                [
+                    ["0x1000000000000081", "0x1000000000000000"],
+                    ["0x1" + "0" * 32 + "81", "0x1" + "0" * 34],
+                    ["0x1" + "0" * 256, "1e308"],
+                    ["Infinity", 1],
+                    [2, "-Infinity"],
+                    ["1e999", 2],
+                    [2, "\u00851"],
+                    ["+Infinity", 3],
+                    ["inf", 4],
+                    ["infinity", 4],
+                    [3, "\ufeff1"],
+                ]
+            )
         for days in weekdays:
             exchange("PUT", TIMERS + ":id", dict(timer, dow=days))
             exchange("GET", TIMERS + ":id")

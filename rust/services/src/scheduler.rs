@@ -76,7 +76,8 @@ fn weekday_number(day: &Value) -> Option<f64> {
         Value::Null => Some(0.0),
         Value::Bool(value) => Some(f64::from(*value)),
         Value::String(text) => {
-            let text = text.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}');
+            let text = text
+                .trim_matches(|c: char| (c.is_whitespace() && c != '\u{85}') || c == '\u{feff}');
             if text.is_empty() {
                 return Some(0.0);
             }
@@ -84,15 +85,38 @@ fn weekday_number(day: &Value) -> Option<f64> {
                 Some("0x" | "0X") => 16,
                 Some("0b" | "0B") => 2,
                 Some("0o" | "0O") => 8,
-                _ => return text.parse::<f64>().ok().filter(|n| n.is_finite()),
+                _ => {
+                    return match text {
+                        "Infinity" | "+Infinity" => Some(f64::INFINITY),
+                        "-Infinity" => Some(f64::NEG_INFINITY),
+                        _ if text
+                            .bytes()
+                            .any(|b| b.is_ascii_alphabetic() && !matches!(b, b'e' | b'E')) =>
+                        {
+                            None
+                        }
+                        _ => text.parse().ok(),
+                    };
+                }
             };
             let digits = &text[2..];
             if digits.is_empty() {
                 return None;
             }
-            digits.chars().try_fold(0.0, |n, c| {
-                Some(n * f64::from(radix) + f64::from(c.to_digit(radix)?))
-            })
+            // Retain at least two bits beyond the 53-bit significand before
+            // dropping digits. A nonzero tail breaks a tie when casting once.
+            let mut leading = 0_u64;
+            let mut shift = 0;
+            for c in digits.chars() {
+                let digit = u64::from(c.to_digit(radix)?);
+                if leading < 1 << 54 {
+                    leading = leading * u64::from(radix) + digit;
+                } else {
+                    leading |= u64::from(digit != 0);
+                    shift = (shift + radix.ilog2()).min(1024);
+                }
+            }
+            Some(leading as f64 * 2_f64.powi(shift as i32))
         }
         Value::Array(items) if items.is_empty() => Some(0.0),
         Value::Array(items) if items.len() == 1 && !items[0].is_boolean() => {
