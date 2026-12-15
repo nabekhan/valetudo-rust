@@ -61,6 +61,7 @@ struct Session {
     topics: Topics,
     cache: HashMap<String, u64>,
     pending: VecDeque<Publish>,
+    pending_bytes: usize,
     dirty: HashSet<String>,
     last_refresh: Option<Instant>,
     last_commands: HashMap<String, String>,
@@ -185,6 +186,7 @@ impl Controller {
             topics,
             cache: HashMap::new(),
             pending: VecDeque::new(),
+            pending_bytes: 0,
             dirty: HashSet::new(),
             last_refresh: None,
             last_commands: HashMap::new(),
@@ -248,6 +250,7 @@ impl Controller {
                         return session.commands(robot, events, stats);
                     }
                     session.pending.clear();
+                    session.pending_bytes = 0;
                 }
                 Notice::Rejected => self.state = session.alert(stats),
                 Notice::Reconnecting => stats.reconnects += 1,
@@ -264,9 +267,8 @@ impl Controller {
                             self.state,
                             Phase::Subscribing | Phase::Announcing | Phase::Ready
                         )
-                        && session.pending.len() < 64
                     {
-                        session.pending.push_back(msg);
+                        session.queue(msg, stats);
                     }
                 }
             }
@@ -337,6 +339,23 @@ impl Controller {
 }
 
 impl Session {
+    fn queue(&mut self, mut msg: Publish, stats: &mut Stats) {
+        // Keep the previous worst-case payload budget (64 maximum packets).
+        // A sync batch is not a limit on how many small messages may arrive
+        // while waiting for SUBACK or for the broker to acknowledge discovery.
+        const MAX_BYTES: usize = 64 * 256 * 1024;
+        const MAX_MESSAGES: usize = 1024;
+        let size = msg.topic.len() + msg.payload.len();
+        if self.pending.len() >= MAX_MESSAGES || size > MAX_BYTES - self.pending_bytes {
+            stats.errors += 1;
+            return;
+        }
+        // A short slice can otherwise retain a large shared transport buffer.
+        msg.payload = msg.payload.to_vec().into();
+        self.pending_bytes += size;
+        self.pending.push_back(msg);
+    }
+
     fn commands(
         &mut self,
         robot: &mut DynRobot,
@@ -344,6 +363,7 @@ impl Session {
         stats: &mut Stats,
     ) -> Vec<Command> {
         let mut result = Vec::new();
+        self.pending_bytes = 0;
         while let Some(msg) = self.pending.pop_front() {
             let Ok(payload) = std::str::from_utf8(&msg.payload) else {
                 continue;
@@ -422,6 +442,7 @@ impl Session {
     fn alert(&mut self, stats: &mut Stats) -> Phase {
         stats.errors += 1;
         self.pending.clear();
+        self.pending_bytes = 0;
         self.announce("alert", stats);
         Phase::Alert(Some(Instant::now() + Duration::from_secs(3)))
     }

@@ -647,3 +647,102 @@ async fn publication_window_trace() {
         println!("WINDOW {}", json!(results));
     }
 }
+
+#[tokio::test]
+async fn delayed_announcement_keeps_a_burst_across_sync_calls() {
+    let (mut controller, actions) = run_broker(|listener| async move {
+        let mut peer = Peer::accept(&listener, 0, false).await;
+        let topics = peer.subscribe(1).await;
+        let Packet::Publish(first) = peer.next().await else {
+            panic!("missing metadata")
+        };
+        assert_eq!(first.topic, "lab/unit/$homie");
+        let topic = "lab/unit/hass/unit_vacuum/command";
+        assert!(topics.iter().any(|name| name == topic));
+        let mut bytes = BytesMut::new();
+        for i in 0..65 {
+            let mut msg = Publish::new(
+                topic,
+                QoS::AtLeastOnce,
+                if i == 64 { "STOP" } else { "START" },
+            );
+            msg.pkid = i + 1;
+            msg.write(&mut bytes).unwrap();
+        }
+        peer.send(&bytes).await;
+        // Wait for the wire acknowledgements before releasing discovery.
+        let mut acks = 0;
+        while acks < 65 {
+            match peer.next().await {
+                Packet::PubAck(ack) => {
+                    acks += 1;
+                    assert_eq!(ack.pkid, acks);
+                }
+                Packet::Publish(p) => {
+                    assert_ne!(p.topic, "lab/unit/$state");
+                    peer.ack(&p).await;
+                }
+                other => panic!("unexpected packet {other:?}"),
+            }
+        }
+        peer.ack(&first).await;
+        loop {
+            let Packet::Publish(p) = peer.next().await else {
+                panic!("expected announcement")
+            };
+            peer.ack(&p).await;
+            if p.topic == "lab/unit/$state" && p.payload.as_ref() == b"ready" {
+                break;
+            }
+        }
+        sleep(Duration::from_millis(100)).await;
+    })
+    .await;
+    assert_eq!(
+        controller.status()["stats"]["messages"]["count"]["received"],
+        65
+    );
+    assert_eq!(actions.len(), 65);
+    assert!(
+        actions[..64]
+            .iter()
+            .all(|v| *v == json!({"action":"start"}))
+    );
+    assert_eq!(actions[64], json!({"action":"stop"}));
+    controller.shutdown().await;
+}
+
+#[tokio::test]
+async fn pending_limits_are_reported_without_displacing_accepted_commands() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let config = json!({"enabled":true,"identity":{"identifier":"unit"},"customizations":{"topicPrefix":"lab"},
+        "connection":{"host":"127.0.0.1","port":listener.local_addr().unwrap().port()}});
+    let mut controller = Controller::default();
+    controller.configure(&config, "system", "Lab", "test.local", &Robot::default());
+    let session = controller.session.as_mut().unwrap();
+    let stats = &mut controller.stats;
+    let topic = "lab/unit/hass/unit_vacuum/command";
+    let small = Publish::new(topic, QoS::AtMostOnce, "START");
+    for _ in 0..1024 {
+        session.queue(small.clone(), stats);
+    }
+    assert_eq!(stats.errors, 0);
+    session.queue(Publish::new(topic, QoS::AtMostOnce, "STOP"), stats);
+    assert_eq!(stats.errors, 1);
+    assert_eq!(session.pending.len(), 1024);
+    assert_eq!(session.pending.back().unwrap().payload.as_ref(), b"START");
+    let commands = session.commands(&mut Robot::default(), &json!([]), stats);
+    assert_eq!(commands.len(), 1024);
+    assert_eq!(session.pending_bytes, 0);
+    let large = Publish::new(topic, QoS::AtMostOnce, vec![0; 256 * 1024 - 128]);
+    for _ in 0..64 {
+        session.queue(large.clone(), stats);
+    }
+    assert_eq!(stats.errors, 1);
+    session.queue(large, stats);
+    assert_eq!(stats.errors, 2);
+    assert_eq!(session.pending.len(), 64);
+    session.alert(stats);
+    assert!(session.pending.is_empty());
+    assert_eq!(session.pending_bytes, 0);
+}

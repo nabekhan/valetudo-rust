@@ -20,6 +20,8 @@ for profile in desktop mobile; do
     node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile"
     node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" navigation
     node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" provision
+    node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" controls
+    node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" readonlyWifi
 done
 sh tests/dom/run.sh
 node tests/dom/device.mjs directVideo

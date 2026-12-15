@@ -525,6 +525,10 @@ fn install_listeners() {
         let Some(element) = event.target().and_then(|v| v.dyn_into::<Element>().ok()) else {
             return;
         };
+        if element.id() == "nav" || element.matches("#nav > hr").unwrap_or(false) {
+            close("drawer");
+            return;
+        }
         if matches!(element.id().as_str(), "drawer" | "events" | "modal")
             && !element.has_attribute("data-wifi-success")
             && let Some(mouse) = event.dyn_ref::<web_sys::MouseEvent>()
@@ -575,6 +579,19 @@ fn install_listeners() {
     })
     .forget();
     EventListener::new(&window(), "keydown", |event| {
+        // Keep keyboard traversal and activation available inside the dialog.
+        if let Some(key) = event.dyn_ref::<web_sys::KeyboardEvent>()
+            && (key.key() == "Escape"
+                || (!key.ctrl_key()
+                    && !key.alt_key()
+                    && !key.meta_key()
+                    && key.key().len() == 1
+                    && key.key() != " "))
+            && let Some(element) = key.target().and_then(|v| v.dyn_into::<Element>().ok())
+            && element.closest("#nav").ok().flatten().is_some()
+        {
+            close("drawer");
+        }
         if event
             .dyn_ref::<web_sys::KeyboardEvent>()
             .is_some_and(|k| k.key() == "Escape")

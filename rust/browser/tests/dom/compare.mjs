@@ -43,7 +43,7 @@ async function openPage(origin,rust,intercept){
     class Source extends EventSource {
         constructor(path,options){
             const endpoint=local(path);
-            assert.ok([map+"/sse",attributes+"/sse"].includes(endpoint) || (intercept && endpoint==="/api/v2/valetudo/log/content/sse"));
+            assert.ok([map+"/sse",attributes+"/sse"].includes(endpoint) || (process.argv[3]==="navigation" && intercept && endpoint==="/api/v2/valetudo/log/content/sse"));
             assert.equal(options.withCredentials,true);
             super(new URL(path,origin),options);
             sources.push(this);
@@ -278,7 +278,10 @@ async function exercise(origin,rust){
 }
 
 try{
-    if(process.argv[3]==="provision"){
+    if(["controls","readonlyWifi"].includes(process.argv[3])){
+        const {controls}=await import("./navigation.mjs");
+        await controls(openPage,original,profile,process.argv[3]);
+    } else if(process.argv[3]==="provision"){
         const {provision}=await import("./navigation.mjs");
         await provision(openPage,original,profile);
     } else if(process.argv[3]==="navigation"){

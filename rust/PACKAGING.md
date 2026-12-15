@@ -147,6 +147,8 @@ both UIs. Only the packaged simulator test above imports the downloaded pair.
     node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" || exit 1
     node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" navigation || exit 1
     node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" provision || exit 1
+    node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" controls || exit 1
+    node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" readonlyWifi || exit 1
   done
   for scenario in setup schedule admin; do
     node "tests/dom/$scenario-simulator.mjs" || exit 1

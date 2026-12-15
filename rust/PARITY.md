@@ -281,3 +281,23 @@ The reference replaces the first backup on a second invalid input. The
 native service preserves that backup and rejects the second recovery.
 The standalone and device executables refuse malformed settings without
 resetting authentication or overwriting the backup.
+
+### Startup bursts and navigation boundaries
+
+The loopback MQTT test withholds the first metadata acknowledgement and
+sends 65 nonretained commands. It checks every acknowledgement and the
+final STOP after discovery completes. Rust limits pending messages to
+1,024 and combined topic and payload bytes to 16 MiB. Additional messages
+increment the error count. The test covers the native controller. It does
+not establish equivalence with the original broker client under overload.
+
+The desktop and mobile fixtures intercept Wi-Fi changes, check cancellation
+and confirmation, and return an inert document for the final reload.
+They also verify that the read-only page omits the form. A drawer panel
+click, an ordinary letter and Escape dismiss the drawer. Tab keeps the
+Rust drawer open for keyboard navigation. The reference closes it.
+
+Chrome and WebKit record history separately from the destination check.
+From Connectivity, an invalid route adds two entries in the reference
+and one in Rust. Back redirects home again in the reference. Rust replaces
+the invalid entry so Back returns to Connectivity.

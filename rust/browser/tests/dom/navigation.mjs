@@ -166,3 +166,173 @@ export async function provision(openPage,original,profile){
     await writeFile("target/provision-"+profile+".json",JSON.stringify(pair));
     console.log(profile,"embedded scan, selection, Wi-Fi edit and simulated submission matched");
 }
+
+async function configureWifi(openPage,origin,rust){
+    const writes=[];
+    let reads=0,reloads=0;
+    const intercept=async({request,window})=>{
+        const path=new URL(request.url).pathname;
+        if(request.method==="PUT"){
+            assert.equal(path,wifi);
+            writes.push(await request.json());
+            return new window.Response("OK");
+        }
+        assert.equal(request.method,"GET");
+        if(path==="/"&&writes.length){
+            reloads++;
+            return new window.Response("<!doctype html><title>Reload</title>",{headers:{"Content-Type":"text/html"}});
+        }
+        if(path===wifi+"/properties")return window.Response.json({provisionedReconfigurationSupported:true});
+        if(path===wifi){
+            reads++;
+            return window.Response.json({state:"connected",details:{ssid:"Lab"+reads,signal:-65,ips:["127.0.0.1"]}});
+        }
+    };
+    const {w,errors,close}=await openPage(origin,rust,intercept);
+    const doc=w.document;
+    const find=s=>doc.querySelector(s);
+    const button=text=>[...doc.querySelectorAll("button")].find(b=>b.textContent.trim()===text);
+    const menu=()=>find('[aria-label="menu"]');
+    const visible=()=>!!find(rust?"#drawer[open]":".MuiDrawer-root");
+    const anchors=()=>[...doc.querySelectorAll((rust?"#nav":".MuiDrawer-root")+' a[target="_blank"]')];
+    async function show(){
+        if(!visible())menu().click();
+        await until(()=>visible()&&anchors().length===4);
+        await sleep(260);
+    }
+    try{
+        await until(()=>find("canvas")&&menu());
+        await show();
+        const links=anchors().map(a=>a.getAttribute("href"));
+        assert.deepEqual(links,["./swagger/","https://valetudo.cloud","https://github.com/Hypfer/Valetudo","https://github.com/sponsors/Hypfer"]);
+        for(const link of anchors()){
+            // Exercise the listener only. No external navigation is permitted.
+            link.addEventListener("click",e=>e.preventDefault(),{once:true});
+            link.click();
+            await sleep(280);
+            assert.ok(visible());
+        }
+        const heads=[...doc.querySelectorAll(rust?"#nav h3":".MuiDrawer-root .MuiListSubheader-root")];
+        assert.deepEqual(heads.map(h=>h.textContent),["Robot","Options","Misc","Links"]);
+        for(const heading of heads){
+            heading.click();
+            await sleep(270);
+            assert.ok(visible());
+        }
+        const dark=find(rust?"#dark":".MuiDrawer-root input[type=checkbox]");
+        dark.click();
+        await sleep(360);
+        assert.ok(visible());
+        // Keep the intentional keyboard-access difference separate from paired results.
+        const press=key=>anchors()[0].dispatchEvent(new w.KeyboardEvent("keydown",{key,bubbles:true}));
+        press("Tab");
+        await sleep(450);
+        const tabKeptOpen=visible();
+        assert.equal(tabKeptOpen,rust);
+        const dismissed=[];
+        for(const gesture of ["x","Escape","panel"]){
+            await show();
+            if(gesture==="panel")find(rust?"#nav":".MuiDrawer-paper [role=presentation]").click();
+            else press(gesture);
+            await until(()=>!visible());
+            dismissed.push(gesture);
+        }
+        await show();
+        const backdrop=find(rust?"#drawer":".MuiDrawer-root .MuiBackdrop-root");
+        backdrop.dispatchEvent(new w.MouseEvent("click",{bubbles:true,clientX:w.innerWidth-1,clientY:720}));
+        await sleep(450);
+        assert.ok(!visible());
+        await show();
+        find('a[href="#/options/connectivity"]').click();
+        await until(()=>!visible()&&find('a[href="#/options/connectivity/wifi"]'));
+        find('a[href="#/options/connectivity/wifi"]').click();
+        await until(()=>find('input[type=password]')&&button("Save configuration"));
+        const ssid=find(rust?"#ssid":"main input[type=text]");
+        const password=find("main input[type=password]");
+        const save=()=>button("Save configuration");
+        assert.ok(save().disabled);
+        const fill=(field,value)=>{
+            Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,"value").set.call(field,value);
+            field.dispatchEvent(new w.Event("input",{bubbles:true}));
+        };
+        fill(ssid,"Guest");
+        fill(password,"fixture-only");
+        await until(()=>!save().disabled);
+        await until(()=>doc.body.textContent.includes("Lab"+reads));
+        const before=reads;
+        const refresh=find(rust?"#refresh-status":'main [title="Refresh"]');
+        await until(()=>!refresh.disabled);
+        refresh.click();
+        await until(()=>reads===before+1&&doc.body.textContent.includes("Lab"+reads));
+        assert.equal(ssid.value,"Guest");
+        assert.equal(password.value,"fixture-only");
+        const eye=find('[aria-label="toggle password visibility"]');
+        password.focus();
+        const down=new w.MouseEvent("mousedown",{bubbles:true,cancelable:true});
+        eye.dispatchEvent(down);
+        assert.ok(down.defaultPrevented);
+        for(const type of ["text","password"]){
+            eye.click();
+            await until(()=>password.type===type);
+            assert.equal(doc.activeElement===password,true);
+        }
+        for(const choice of ["No","Yes"]){
+            save().click();
+            await until(()=>button(choice));
+            button(choice).click();
+            if(choice==="No"){
+                await sleep(450);
+                assert.equal(writes.length,0);
+                assert.equal(ssid.value,"Guest");
+                assert.equal(password.value,"fixture-only");
+            }
+        }
+        await until(()=>button("OK"));
+        assert.deepEqual(writes,[{ssid:"Guest",credentials:{type:"wpa2_psk",typeSpecificSettings:{password:"fixture-only"}}}]);
+        assert.deepEqual(errors,[]);
+        const groups=heads.map(h=>h.textContent);
+        button("OK").click();
+        await until(()=>reloads===1);
+        assert.equal(writes.length,1);
+        return {tabKeptOpen,matched:{links,groups,dismissed,reads,confirmed:writes.length,reloads}};
+    }finally{await close();}
+}
+
+
+async function readonlyWifi(openPage,origin,rust){
+    const intercept=async({request,window})=>{
+        assert.equal(request.method,"GET");
+        const path=new URL(request.url).pathname;
+        if(path===wifi+"/properties")return window.Response.json({provisionedReconfigurationSupported:false});
+        if(path===wifi)return window.Response.json({state:"connected",details:{ssid:"Lab",signal:-65,ips:["127.0.0.1"]}});
+    };
+    const {w,errors,close}=await openPage(origin,rust,intercept);
+    try{
+        const doc=w.document;
+        await until(()=>doc.querySelector("canvas")&&doc.querySelector('[aria-label="menu"]'));
+        w.location.hash="#/options/connectivity/wifi";
+        if(!rust)w.dispatchEvent(new w.PopStateEvent("popstate"));
+        await until(()=>doc.body.textContent.includes("factory-reset"));
+        const link=doc.querySelector('main a[href="https://valetudo.cloud"]');
+        assert.equal(link.target,"_blank");
+        assert.ok(link.relList.contains("noreferrer"));
+        assert.ok(!doc.querySelector('main input[type=password]'));
+        assert.ok(!doc.body.textContent.includes("Save configuration"));
+        assert.deepEqual(errors,[]);
+        return {help:link.getAttribute("href"),editable:false};
+    }finally{await close();}
+}
+
+export async function controls(openPage,original,profile,scenario){
+    const exercise=scenario==="controls"?configureWifi:readonlyWifi;
+    const run=(assets,rust)=>simulator(assets,url=>exercise(openPage,url,rust),{embeddedMock:true});
+    const before=await run(original,false);
+    const after=await run("target/assets",true);
+    const pair=scenario==="controls"?{
+        original:before.matched,rust:after.matched,
+        tabKeptOpen:{original:before.tabKeptOpen,rust:after.tabKeptOpen}
+    }:{original:before,rust:after};
+    assert.deepEqual(pair.original,pair.rust);
+    await writeFile("target/"+scenario+"-"+profile+".json",JSON.stringify(pair));
+    console.log(profile,scenario,"Wi-Fi checks matched",pair.tabKeptOpen??"read only");
+}

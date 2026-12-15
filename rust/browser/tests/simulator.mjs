@@ -93,3 +93,28 @@ for(const mobile of [false,true]){
     const profile=(webkit?"webkit":"chrome")+(mobile?"-mobile":"-desktop");
     await writeFile("target/"+profile+".json",JSON.stringify({original:reference,rust:actual}));
 }
+
+// Keep the Back-button difference visible, separate from matching route titles.
+async function redirectHistory(url){
+    return browser(async({call,until,evaluate})=>{
+        await call("Emulation.setDeviceMetricsOverride",{width:1200,height:864,mobile:false,deviceScaleFactor:1});
+        await call("Page.navigate",{url:url+"/#/options/connectivity"});
+        await until('document.title.includes("Connectivity") && document.querySelector(\'a[href="#/options/connectivity/auth"]\')');
+        await until('[...document.querySelectorAll("button")].some(b=>b.textContent==="Hide")');
+        await evaluate('[...document.querySelectorAll("button")].find(b=>b.textContent==="Hide").click()');
+        await until('!document.querySelector(\'dialog[open],[role="dialog"]\')');
+        const start=await evaluate("history.length");
+        await evaluate('location.hash="#/unknown-route"');
+        await until('location.hash==="#/" && document.title==="Valetudo"');
+        const added=await evaluate("history.length")-start;
+        await evaluate('window.backSeen=false; window.addEventListener("popstate",()=>{window.backSeen=true},{once:true}); history.back()');
+        await until('window.backSeen && location.hash!=="#/unknown-route"');
+        return {added,back:await evaluate("location.hash")};
+    });
+}
+const original=await simulator((process.env.VALETUDO_ORIGINAL ?? "../..")+"/frontend/build",redirectHistory);
+const rust=await simulator("target/assets",redirectHistory);
+assert.deepEqual(original,{added:2,back:"#/"});
+assert.deepEqual(rust,{added:1,back:"#/options/connectivity"});
+console.log("Known invalid-route history difference",{original,rust});
+await writeFile("target/"+(webkit?"webkit":"chrome")+"-history.json",JSON.stringify({original,rust}));

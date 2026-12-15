@@ -121,7 +121,7 @@ def collect(inventory):
     for engine in ENGINES:
         pairs[engine + "-wifi"] = paired(engine + "-wifi")
     for view in VIEWS:
-        for scenario in ("navigation", "provision"):
+        for scenario in ("navigation", "provision", "controls", "readonlyWifi"):
             name = scenario + "-" + view
             pairs[name] = paired(name)
         navigation = pairs["navigation-" + view]["rust"]
@@ -135,6 +135,11 @@ def collect(inventory):
             and provision["submitted"] == 1
             and provision["success"]
         )
+        controls = pairs["controls-" + view]
+        assert controls["tabKeptOpen"] == {"original": False, "rust": True}
+        assert controls["rust"]["dismissed"] == ["x", "Escape", "panel"]
+        assert controls["rust"]["confirmed"] == controls["rust"]["reloads"] == 1
+        assert pairs["readonlyWifi-" + view]["rust"]["editable"] is False
         name = "dom-" + view
         pairs[name] = paired(name)
         sample = pairs[name]["rust"]
@@ -201,6 +206,19 @@ def collect(inventory):
             "provision-mobile",
         ),
         ("components/ValetudoAppBar", [477, 502, 586, 609], "dom-desktop"),
+        (
+            "components/ValetudoAppBar",
+            [418, 458, 491, 515, 521, 524, 534, 537, 546, 549, 558, 561, 644],
+            "controls-desktop",
+        ),
+        ("components/ConfirmationDialog", [42, 48], "controls-mobile"),
+        ("components/DetailPageHeaderRow", [76], "controls-mobile"),
+        (
+            "options/connectivity/WifiConnectivityPage",
+            [227, 245, 248, 257, 305, 318, 321, 355, 379],
+            "controls-mobile",
+        ),
+        ("options/connectivity/WifiConnectivityPage", [282], "readonlyWifi-desktop"),
         ("options/connectivity/AuthSettingsPage", [68, 103, 106], "dom-mobile"),
         ("valetudo/timers/TimerEditDialog", [227], "labels"),
         ("valetudo/timers/TimerEditDialog", [344, 352], "timer-card"),
@@ -233,6 +251,7 @@ def collect(inventory):
             "TimerCard compares React and Wasm callbacks. The DOM harness supplies native dialog cancel behavior for Escape.",
             "Hash destinations, document titles and embedded Wi-Fi bypass use simulated network status. Hidden conditional routes stay open.",
             "Node UI probes unavailable camera and quirks. Rust bounds log reads and retries the short fixture. These request differences are asserted separately.",
+            "Wi-Fi changes are intercepted. Tab closes the reference drawer but keeps Rust keyboard access. AppBar:421 remains open.",
             "Cache, consent, polling and standalone reconnect checks exercise Rust only.",
         ],
     }
