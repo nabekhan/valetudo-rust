@@ -79,6 +79,27 @@ def route_witnesses():
         "MideaValetudoRobot/POST /v1/ota/version/check",
         {"robots/midea/MideaValetudoRobot": [473]},
     )
+    for path, name, lines in [
+        ("GET /api/v2/robot/capabilities/", "CapabilitiesRouter", [22, 26]),
+        ("GET /_killswitch/camera", "KillswitchRouter", [21, 25]),
+        ("GET /api/v2/mqtt/properties", "MQTTRouter", [18, 22]),
+        ("GET /api/v2/ntpclient/status", "NTPClientRouter", [18, 22]),
+        (
+            "GET /api/v2/networkadvertisement/properties",
+            "NetworkAdvertisementManagerRouter",
+            [18, 22],
+        ),
+        ("GET /_ssdp/valetudo.xml", "SSDPRouter", [22, 26]),
+        ("GET /api/v2/system/host/info", "SystemRouter", [15, 19]),
+        ("PUT /api/v2/timers/:id/action", "TimerRouter", [27, 31]),
+        ("GET /api/v2/updater/state", "UpdaterRouter", [19, 23]),
+        ("GET /api/v2/events/", "ValetudoEventRouter", [16, 20]),
+    ]:
+        yield path, {"webserver/" + name: lines}
+    yield (
+        "PUT /api/v2/valetudo/config/interfaces/http/auth/basic",
+        {"webserver/WebServer": [92]},
+    )
     yield state, {router: [22, 27]}
     yield (
         state + "/sse",
@@ -129,6 +150,12 @@ def collect(source, files):
     identity = candidate()
     inventory = discover(source)
     results = {}
+
+    router_sites = {
+        (Path(v["reference"].split(":")[0]).stem, v["fixture"].split(" ")[0]): k
+        for k, v in inventory.items()
+        if k.startswith("lifecycle/backend/lib/webserver/capabilityRouters/")
+    }
 
     def add(key, case):
         if (
@@ -199,6 +226,24 @@ def collect(source, files):
                 if all(evidence[side]["result"] is not None for side in SIDES):
                     add(endpoint, evidence)
                     add("export/" + name, evidence)
+                    for file, method in request.get("hooks", []):
+                        # Only credit an initializer with a paired dispatched
+                        # read or write on that same capability instance.
+                        if method not in ("preInit", "initRoutes"):
+                            raise ValueError("Unexpected router hook")
+                        for site in [
+                            (file, "method." + method),
+                            ("CapabilityRouter", "this." + method),
+                        ]:
+                            if router_sites[site] not in results:
+                                add(router_sites[site], evidence)
+                        if method == "initRoutes":
+                            for operation in evidence["original"].get("calls", []):
+                                site = router_sites.get(
+                                    (file, "this.capability." + operation)
+                                )
+                                if site and site not in results:
+                                    add(site, evidence)
                     for base in request.get("bases", []):
                         expected = {
                             "PresetSelectionCapability": "presets",

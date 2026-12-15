@@ -145,6 +145,8 @@ both UIs. Only the packaged simulator test above imports the downloaded pair.
   export VALETUDO_TEST_APP="$PWD/../app/target/dist/valetudo"
   for profile in desktop mobile; do
     node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" || exit 1
+    node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" navigation || exit 1
+    node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" provision || exit 1
   done
   for scenario in setup schedule admin; do
     node "tests/dom/$scenario-simulator.mjs" || exit 1
@@ -249,6 +251,13 @@ UPX 3.96. A release build has no dependency on a Valetudo checkout.
 Repeat with `VALETUDO_REBUILD=1` after building the second target set.
 Run `python3 -B rust/checks/release_compare.py` with VALETUDO_ORIGINAL set
 for a test against the pinned workflow and original manifest builder.
+
+For a local nightly inventory, set `VALETUDO_NIGHTLY=1` for both
+release builds and the comparison. The version then uses the current
+commit. To include change notes, place identical UTF-8 files named
+`changelog_nightly.md` in each target distribution directory first.
+The manifest helper reports absent binaries individually. Packaging
+still requires all six. Neither mode publishes artifacts.
 
 The six upstream service names cover raw and UPX-compressed ARMv7,
 low-memory ARMv7 and AArch64 builds. The local build uses UPX level 1

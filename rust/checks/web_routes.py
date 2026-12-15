@@ -5,10 +5,11 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import tempfile
 import time
-from contextlib import closing
+from contextlib import ExitStack, closing
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
@@ -152,6 +153,102 @@ def readbacks(side, port, revision):
     return rows
 
 
+def stream_lifecycle(side, root, folder):
+    # The sixth subscriber evicts the oldest. Keep five attribute clients
+    # and a log client open across SIGTERM to test both shutdown paths.
+    with ExitStack() as sockets:
+        server = (
+            http_diff.original(folder, "--shutdown-trace")
+            if side == "original"
+            else traces.mock_api(side, root, folder)
+        )
+        with server as port:
+
+            def subscribe(path):
+                conn = sockets.enter_context(
+                    closing(http.client.HTTPConnection("127.0.0.1", port, timeout=9))
+                )
+                conn.request("GET", path + "/sse")
+                response = sockets.enter_context(conn.getresponse())
+                assert (
+                    response.status == 200
+                    and response.getheader("Content-Type")
+                    == "text/event-stream; charset=utf-8"
+                )
+                return response
+
+            clients = [subscribe(STATE + "/attributes") for _ in range(6)]
+            assert clients.pop(0).read(1) == b""
+            started = time.monotonic()
+            for response in clients:
+                assert response.readline(64) == b": sse-keep-alive\n"
+            assert 3 < time.monotonic() - started < 9
+            log = subscribe(LOG)
+        for response in clients:
+            assert response.read(1) == b""
+        # Log shutdown messages are runtime-specific but the stream must end.
+        assert len(log.read(65536)) < 65536 and log.isclosed()
+        with socket.socket() as peer:
+            peer.settimeout(1)
+            assert peer.connect_ex(("127.0.0.1", port)) != 0
+    return {
+        "evicted": 1,
+        "heartbeats": len(clients),
+        "finished": len(clients) + 1,
+        "listener": "closed",
+    }
+
+
+def shutdown_cases(root, folder, inventory, results):
+    lifecycle = {
+        side: stream_lifecycle(side, root, folder) for side in ("original", "rust")
+    }
+    stopped = json.loads((folder / "shutdown.json").read_text())
+    assert stopped == {
+        "code": 0,
+        "trace": [
+            "scheduler/Scheduler",
+            "webserver/RobotRouter",
+            "webserver/ValetudoRouter",
+        ],
+    }
+    assert lifecycle["original"] == lifecycle["rust"]
+    sites = {
+        v["reference"]: k
+        for k, v in inventory.items()
+        if k.startswith("lifecycle/backend/")
+    }
+    for path, lines in {
+        "index": [27, 29, 39, 56],
+        "lib/Valetudo": [246, 261, 266],
+        "lib/scheduler/Scheduler": [29, 187, 191],
+        "lib/webserver/WebServer": [175, 217, 220, 221, 224],
+        "lib/webserver/RobotRouter": [145, 147],
+        "lib/webserver/ValetudoRouter": [262, 264],
+        "lib/webserver/middlewares/sse/SSEHub": [44, 46],
+        "lib/webserver/middlewares/sse/SSEMiddleware": [
+            27,
+            36,
+            43,
+            47,
+            60,
+            102,
+            106,
+            109,
+            110,
+        ],
+    }.items():
+        for line in lines:
+            ref = f"backend/{path}.js:{line}"
+            results[sites[ref]] = {
+                "reference": ref,
+                "command": COMMAND,
+                "status": "completed",
+                "fixture": "Six subscriptions, eviction, heartbeat and graceful SIGTERM",
+                **lifecycle,
+            }
+
+
 def main():
     source = Path(os.environ["VALETUDO_ORIGINAL"])
     identity = candidate()
@@ -278,6 +375,7 @@ def main():
                         right[route],
                         "common identity, explicit attribute notification, updater warning and platform telemetry contract",
                     )
+            shutdown_cases(root, folder, inventory, results)
             http_diff.compare_media(folder, observe)
             with (
                 http_diff.original(folder) as js,
@@ -306,7 +404,7 @@ def main():
         json.dumps({"candidate": identity, "results": results, "differences": errors})
         + "\n"
     )
-    print(len(results), "routes,", len(errors), "differences")
+    print(len(results), "web and shutdown checks,", len(errors), "differences")
     return int(bool(errors))
 
 

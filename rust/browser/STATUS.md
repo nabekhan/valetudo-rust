@@ -151,6 +151,8 @@ node tests/reference.mjs --check
 node tests/video-reference.mjs --check
 for profile in desktop mobile; do
   node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile"
+  node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" navigation
+  node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" provision
 done
 node tests/simulator.mjs
 # Both engines are required for the combined report

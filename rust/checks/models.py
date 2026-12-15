@@ -123,7 +123,22 @@ def requests(data):
             ):
                 yield dict(case, variant="storedRooms")
 
+            if name in caps and name in (
+                "MopDockDryManualTriggerCapability",
+                "MopDockCleanManualTriggerCapability",
+            ):
+                op = "stopDrying" if name.startswith("MopDockDry") else "stopCleaning"
+                yield dict(
+                    case, variant="stop", body={"action": "stop"}, operations=[op]
+                )
             if name in caps and name == "BasicControlCapability":
+                for action in ("stop", "pause", "home"):
+                    yield dict(
+                        case,
+                        variant=action,
+                        body={"action": action},
+                        operations=[action],
+                    )
                 yield dict(
                     case, variant="invalid", body={"action": "invalid"}, operations=[]
                 )
@@ -296,6 +311,10 @@ def compare(stage, cases, inventory, start):
     for case, left, right in zip(cases, originals, native):
         key = "/".join(case[k] for k in ("model", "mode", "name"))
         variant = case.get("variant", "default")
+        hooks = left.pop("hooks")
+        if hooks:
+            assert case["supported"] and left["result"]
+            case["hooks"] = hooks
         bases = left.pop("bases")
         if bases:
             assert case["supported"] and left["result"][0] == 200

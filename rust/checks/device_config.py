@@ -13,6 +13,35 @@ from smoke import ROOT, call, simulator
 from vendor_smoke import packet
 
 
+def recovery_collision(binary, original):
+    # Same two inputs as the service-layer recovery test. The standalone
+    # executable is stricter and must leave both files intact at both boots.
+    with tempfile.TemporaryDirectory() as tmp:
+        home = Path(tmp)
+        ref, native = home/'original.json', home/'native.json'
+        backup = native.with_suffix('.json.backup')
+        env = dict(HOME=tmp, TMPDIR=tmp, PATH=os.environ['PATH'], VALETUDO_LOG_PATH=str(home/'js.log'))
+        first = b'invalid'
+        for content in (first, b'another invalid file'):
+            for path in (ref, native):
+                path.write_bytes(content)
+            subprocess.run(['node', '-e', 'new (require(process.argv[1]))()', original/'backend/lib/Configuration.js'],
+                           cwd=tmp, env=dict(env, VALETUDO_CONFIG_PATH=str(ref)),
+                           check=True, timeout=15, capture_output=True)
+            assert ref.with_suffix('.json.backup').read_bytes() == content
+            assert json.loads(ref.read_text())['mqtt']['enabled'] is False
+            result = subprocess.run([binary], cwd=tmp, env=dict(env, VALETUDO_CONFIG_PATH=str(native), PORT='0'),
+                                    timeout=10, capture_output=True)
+            assert result.returncode != 0 and b'expected' in result.stderr, result.stderr[:180]
+            assert native.read_bytes() == content
+            if content == first:
+                assert not backup.exists()
+                backup.write_bytes(first)
+            else:
+                assert backup.read_bytes() == first
+    print('Recovery difference: JS replaces the backup, standalone refuses both inputs and preserves files')
+
+
 def compare(binary, original, label, seed, *, invalid=False, index=None):
     with tempfile.TemporaryDirectory() as tmp, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as peer:
         home = Path(tmp).resolve()
@@ -44,7 +73,13 @@ def compare(binary, original, label, seed, *, invalid=False, index=None):
                                         capture_output=True, timeout=10)
                 assert result.returncode != 0 and b'Invalid embedded device configuration' in result.stderr
                 assert config.read_bytes() == before and Path(str(expected)+'.backup').exists()
-                print('invalid input: reference backed up and reset, device refused without modifying settings')
+                backup = Path(str(config)+'.backup')
+                backup.write_bytes(b'prior copy')
+                again = subprocess.run([binary], env=dict(os.environ, VALETUDO_CONFIG_PATH=str(config), PORT='0'),
+                                       capture_output=True, timeout=10)
+                assert again.returncode != 0 and b'Invalid embedded device configuration' in again.stderr
+                assert config.read_bytes() == before and backup.read_bytes() == b'prior copy'
+                print('invalid input: reference backed up and reset, device refused without modifying settings or backup')
                 return
             guard = None
             if index is not None:
@@ -80,6 +115,7 @@ if __name__ == '__main__':
     root = Path(os.environ['VALETUDO_ORIGINAL'])
     assert git(root, 'rev-parse', 'HEAD') == PIN
     binary = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT/'rust/app/target/dist/valetudo'
+    recovery_collision(binary, root)
     compare(binary, root, 'first boot', None)
     legacy = {
         'embedded': True, '_version': '2021.01.0', 'robot': {'implementation': 'auto'},

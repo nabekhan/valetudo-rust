@@ -32,7 +32,7 @@ async function loadFont(face){
     return [font];
 }
 
-async function openPage(origin,rust){
+async function openPage(origin,rust,intercept){
     const requests=[],events=[],sources=[],errors=[],workers=[];
     const trace=[],traceStart=performance.now();
     const local=path=>{
@@ -43,7 +43,7 @@ async function openPage(origin,rust){
     class Source extends EventSource {
         constructor(path,options){
             const endpoint=local(path);
-            assert.ok([map+"/sse",attributes+"/sse"].includes(endpoint));
+            assert.ok([map+"/sse",attributes+"/sse"].includes(endpoint) || (intercept && endpoint==="/api/v2/valetudo/log/content/sse"));
             assert.equal(options.withCredentials,true);
             super(new URL(path,origin),options);
             sources.push(this);
@@ -92,7 +92,7 @@ async function openPage(origin,rust){
             }
         }},
         fetch:{interceptor:{
-            async beforeAsyncRequest({request}){local(request.url)},
+            async beforeAsyncRequest(args){local(args.request.url);return intercept?.(args)},
             async afterAsyncResponse({request,response}){
                 const path=local(request.url);
                 if(path.startsWith("/api/"))requests.push([request.method,path,response.status]);
@@ -278,18 +278,26 @@ async function exercise(origin,rust){
 }
 
 try{
-    const reference=await simulator(original,url=>exercise(url,false));
-    const actual=await simulator("target/assets",url=>exercise(url,true));
-    assert.deepEqual(actual,reference);
-    const summarize=({view,initial,updated,controls,states,movement,menu,requests,settings,auth,authStates})=>({
-        dimensions:view.dimensions,light:initial,dark:updated,controls,states,mapEvents:movement.length,
-        menu,requests,settings,auth,authStates
-    });
-    await writeFile("target/dom-"+profile+".json",JSON.stringify({
-        original:summarize(reference),rust:summarize(actual)
-    }));
-    console.log(profile,actual.view.dimensions,"light and dark RGBA",actual.initial,actual.updated);
-    console.log(actual.menu.length,"routes,",actual.requests.length,"API responses,",actual.states,
-        actual.movement.length,"map events, controls, settings and back navigation matched");
+    if(process.argv[3]==="provision"){
+        const {provision}=await import("./navigation.mjs");
+        await provision(openPage,original,profile);
+    } else if(process.argv[3]==="navigation"){
+        const {navigation}=await import("./navigation.mjs");
+        await navigation(openPage,original,profile);
+    } else {
+        const reference=await simulator(original,url=>exercise(url,false));
+        const actual=await simulator("target/assets",url=>exercise(url,true));
+        assert.deepEqual(actual,reference);
+        const summarize=({view,initial,updated,controls,states,movement,menu,requests,settings,auth,authStates})=>({
+            dimensions:view.dimensions,light:initial,dark:updated,controls,states,mapEvents:movement.length,
+            menu,requests,settings,auth,authStates
+        });
+        await writeFile("target/dom-"+profile+".json",JSON.stringify({
+            original:summarize(reference),rust:summarize(actual)
+        }));
+        console.log(profile,actual.view.dimensions,"light and dark RGBA",actual.initial,actual.updated);
+        console.log(actual.menu.length,"routes,",actual.requests.length,"API responses,",actual.states,
+            actual.movement.length,"map events, controls, settings and back navigation matched");
+    }
 } catch(e){console.error(e);process.exitCode=1}
 finally{process.exit(process.exitCode??0)}

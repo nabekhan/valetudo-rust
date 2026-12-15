@@ -196,6 +196,135 @@ def mock_api(side, root, folder):
             yield port
 
 
+class ResetBroker(Broker):
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.repeated = set()
+        self.batches = []
+
+    def read(self):
+        if self.stream.peek(1)[:1] == b"\x82":
+            before = self.filters
+            self.filters = set()
+            result = super().read()
+            self.batches.append(len(self.filters))
+            self.repeated.update(before.intersection(self.filters))
+            self.filters.update(before)
+            return result
+        return super().read()
+
+
+def broker_error(side, root, folder, code, *, reset=False, disable=False):
+    with socket.socket() as listener, mock_api(side, root, folder) as port:
+        listener.bind(("127.0.0.1", 0))
+        listener.listen()
+        listener.settimeout(9)
+        config = json.loads(call(port, CONFIG))
+        config["enabled"] = True
+        config["identity"]["identifier"] = "unit"
+        config["customizations"]["topicPrefix"] = "errors"
+        connection = config["connection"]
+        connection.update(host="127.0.0.1", port=listener.getsockname()[1])
+        connection["authentication"]["credentials"].update(
+            enabled=True, username="fixture-user", password="fixture-password"
+        )
+        call(port, CONFIG, body=config)
+        peer = Broker(listener, "errors/unit/")
+        try:
+            if code in (1, 5):
+                peer.peer.sendall(bytes([32, 2, 0, code]))
+                expected = "disconnected"
+            else:
+                peer.connect()
+                status(port, "ready")
+                # Reserved and MQTT 5 AUTH inputs on an MQTT 3.1.1 fixture.
+                peer.peer.sendall(bytes([code, 0]))
+                expected = "ready" if code == 0 else "alert"
+            deadline = time.monotonic() + 2
+            while True:
+                first = json.loads(call(port, "/api/v2/mqtt/status"))
+                if first["stats"]["connection"]["errors"] == 1:
+                    break
+                assert time.monotonic() < deadline, (side, code, first)
+                time.sleep(0.025)
+            # mqtt.js can remain connected until the peer closes. rumqttc
+            # drops its transport when poll() rejects the packet.
+            assert first["state"] == (expected if side == "original" else "lost"), (
+                side,
+                code,
+                first,
+            )
+            try:
+                peer.peer.shutdown(socket.SHUT_WR)
+            except OSError:
+                if side != "rust":
+                    raise
+            while peer.stream.read(1024):
+                pass
+        finally:
+            peer.close()
+        final = status(port, "lost")["connection"]
+        assert (
+            final
+            == first["stats"]["connection"]
+            == {
+                "connects": int(code in (0, 240)),
+                "errors": 1,
+                "reconnects": 0,
+                "disconnects": 0,
+            }
+        )
+        if disable:
+            config["enabled"] = False
+            call(port, CONFIG, body=config)
+            reconnected = bool(select.select([listener], [], [], 5)[0])
+            snapshot = json.loads(call(port, "/api/v2/mqtt/status"))
+            assert json.loads(call(port, CONFIG))["enabled"] is False
+            assert reconnected == (side == "original")
+            assert snapshot["state"] == ("init" if reconnected else "disconnected")
+            return {
+                "whileDisabled": snapshot["state"],
+                "reconnected": reconnected,
+                "stats": snapshot["stats"]["connection"],
+            }
+        next_peer = (
+            ResetBroker(listener, "errors/unit/")
+            if reset
+            else Broker(listener, "errors/unit/")
+        )
+        try:
+            next_peer.connect(resumed=not reset and code in (0, 240))
+            topics = sorted(next_peer.filters)
+            repeated = []
+            if reset:
+                assert topics == sorted(peer.filters) and len(topics) == 11
+                repeated = sorted(next_peer.repeated)
+                assert repeated == (topics if side == "original" else [])
+                assert next_peer.batches == (
+                    [11] + [1] * 11 if side == "original" else [11]
+                )
+            recovered = status(port, "ready")["connection"]
+            assert recovered == dict(
+                final, connects=final["connects"] + 1, reconnects=1
+            )
+            config["enabled"] = False
+            call(port, CONFIG, body=config)
+            next_peer.shutdown()
+            status(port, "disconnected")
+        finally:
+            next_peer.close()
+        return {
+            "input": code,
+            "before_peer_close": first["state"],
+            "topics": topics,
+            "repeated": repeated,
+            "reset": reset,
+            "recovered": recovered,
+            "after_peer_close": "lost",
+            "connection": final,
+        }
+
+
 def mqtt(side, root, folder):
     with socket.socket() as listener, mock_api(side, root, folder) as port:
         listener.bind(("127.0.0.1", 0))
@@ -471,6 +600,26 @@ def run(folder):
         ),
         "rust": native_test("app", "interrupted_recovery_trace", "RECOVERY"),
     }
+    results["updater_jobs"] = {
+        "sequence": [
+            "idle",
+            "reject download and apply",
+            "failed check",
+            "failed download",
+            "50% progress",
+            "expire",
+            "failed apply",
+            "disable",
+            "enable",
+        ],
+        "original": json.loads(
+            subprocess.check_output(
+                ["node", CHECKS / "updater-jobs.cjs"], cwd=folder, timeout=15
+            )
+        ),
+        "rust": native_test("services", "updater_job_lifecycle", "UPDATER"),
+    }
+    assert len(results["updater_jobs"]["original"]) == 25
     results["clock"] = clock(root)
     for model, sample in [
         (
@@ -518,6 +667,27 @@ SITES = {
         ]
     },
     "mqtt_publish": {},
+    "updater_jobs": {
+        "updater/Updater.js": [
+            27,
+            29,
+            36,
+            42,
+            61,
+            65,
+            89,
+            101,
+            103,
+            117,
+            134,
+            135,
+            142,
+            161,
+            174,
+            189,
+            200,
+        ]
+    },
     "clock": {},
     "recovery": {},
     "DreameD9ValetudoRobot": {},
@@ -595,6 +765,40 @@ def main():
     )
     with tempfile.TemporaryDirectory(dir=target) as tmp:
         traces = run(Path(tmp))
+        with tempfile.TemporaryDirectory(dir=target) as sandbox:
+            folder = Path(sandbox)
+            root = stage_reference(folder)
+            faults = {
+                side: [
+                    broker_error(side, root, folder, code, reset=reset)
+                    for code, reset in [
+                        (1, False),
+                        (5, False),
+                        (0, False),
+                        (240, False),
+                        (0, True),
+                        (240, True),
+                    ]
+                ]
+                for side in ("original", "rust")
+            }
+            outage = {
+                side: broker_error(side, root, folder, 0, disable=True)
+                for side in ("original", "rust")
+            }
+        for left, right in zip(faults["original"], faults["rust"]):
+            assert left["topics"] == right["topics"]
+            assert left["connection"] == right["connection"]
+            assert left["recovered"] == right["recovered"]
+            assert left["after_peer_close"] == right["after_peer_close"] == "lost"
+        print(
+            "MQTT before peer close",
+            {
+                side: [f["before_peer_close"] for f in rows]
+                for side, rows in faults.items()
+            },
+        )
+        print("MQTT after peer close: six matching lost states, filters and counters")
     results = observations(inventory, traces)
     differences = [
         k for k, v in traces.items() if digest(v["original"]) != digest(v["rust"])
@@ -604,6 +808,8 @@ def main():
     report = {
         "candidate": identity,
         "traces": traces,
+        "transportDifferences": faults,
+        "disableDuringOutage": outage,
         "results": results,
         "differences": differences,
         "scope": "MQTT compares granted commands, subscriptions, counters, state and teardown. "

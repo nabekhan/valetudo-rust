@@ -30,6 +30,79 @@ def paired(name):
     return pair
 
 
+def route_results(inventory, pair):
+    rows = {
+        path: (resolved, title) for path, resolved, title in pair["original"]["rows"]
+    }
+    assert len(rows) == 37
+    prefixes = {
+        "AppRouter": "",
+        "robot/RobotRouter": "/robot",
+        "valetudo/ValetudoRouter": "/valetudo",
+        "options/OptionsRouter": "/options",
+        "options/ConnectivityOptionsRouter": "/options/connectivity",
+        "options/RobotOptionsRouter": "/options/robot",
+        "options/ValetudoOptionsRouter": "/options/valetudo",
+        "options/MapManagementOptionsRouter": "/options/map_management",
+    }
+    for key, case in inventory.items():
+        if not key.startswith("ui/") or not case["fixture"].startswith(
+            ("Route.path ", "Navigate.to ")
+        ):
+            continue
+        file, _ = case["reference"].split(":")
+        prefix = prefixes[file.removeprefix("frontend/src/").removesuffix(".tsx")]
+        # Multiple JSX attributes can occur on one line. Match the exact route
+        # that caused each Navigate, including capability-dependent redirects.
+        if case["fixture"].startswith("Navigate.to "):
+            sibling = [
+                item["fixture"]
+                for k, item in inventory.items()
+                if k.startswith("ui/")
+                and item["reference"] == case["reference"]
+                and item["fixture"].startswith("Route.path ")
+            ]
+            assert len(sibling) == 1
+            descriptor = sibling[0]
+        else:
+            descriptor = case["fixture"]
+        segment = json.loads(descriptor.split(" ", 1)[1].strip("{}"))
+        if segment.endswith("/*"):
+            base = prefix + "/" + segment[:-2]
+            path = next(
+                p
+                for p, (dest, _) in rows.items()
+                if p.startswith(base + "/") and dest == "#" + p
+            )
+        else:
+            path = (
+                prefix + "/" + ("unknown-route" if segment == "*" else segment)
+            ).rstrip("/") or "/"
+        dest, _ = rows[path]
+        if case["fixture"].startswith("Navigate.to "):
+            assert dest == "#" + json.loads(case["fixture"].split(" ", 1)[1])
+        elif (
+            segment != "*"
+            and dest != "#" + path
+            and segment not in ("camera", "spectator")
+        ):
+            # Conditional route was absent from the rendered route table.
+            continue
+        yield (
+            key,
+            {
+                "status": "completed",
+                "reference": case["reference"],
+                "fixture": "navigation-desktop " + path,
+                "command": "node tests/dom/compare.mjs desktop navigation",
+                **{
+                    side: next(row for row in pair[side]["rows"] if row[0] == path)
+                    for side in ("original", "rust")
+                },
+            },
+        )
+
+
 def collect(inventory):
     pairs = {"markdown": paired("markdown"), "labels": paired("labels")}
     pairs["timer-card"] = paired("timer-card")
@@ -48,6 +121,20 @@ def collect(inventory):
     for engine in ENGINES:
         pairs[engine + "-wifi"] = paired(engine + "-wifi")
     for view in VIEWS:
+        for scenario in ("navigation", "provision"):
+            name = scenario + "-" + view
+            pairs[name] = paired(name)
+        navigation = pairs["navigation-" + view]["rust"]
+        assert (
+            navigation["transition"] == ["connected", "not_connected"]
+            and navigation["theme"] == '"dark"'
+        )
+        provision = pairs["provision-" + view]["rust"]
+        assert (
+            provision["scans"] == 2
+            and provision["submitted"] == 1
+            and provision["success"]
+        )
         name = "dom-" + view
         pairs[name] = paired(name)
         sample = pairs[name]["rust"]
@@ -104,8 +191,15 @@ def collect(inventory):
 
     # Each entry references an action invoked in the named paired fixture.
     sites = {v["reference"]: k for k, v in inventory.items() if k.startswith("ui/")}
-    results = {}
+    results = dict(route_results(inventory, pairs["navigation-desktop"]))
     for file, lines, fixture in [
+        ("RouterChoice", [29, 44], "navigation-desktop"),
+        ("RouterChoice", [48], "dom-desktop"),
+        (
+            "ProvisioningPage",
+            [112, 136, 173, 300, 316, 334, 337, 346, 358],
+            "provision-mobile",
+        ),
         ("components/ValetudoAppBar", [477, 502, 586, 609], "dom-desktop"),
         ("options/connectivity/AuthSettingsPage", [68, 103, 106], "dom-mobile"),
         ("valetudo/timers/TimerEditDialog", [227], "labels"),
@@ -137,6 +231,8 @@ def collect(inventory):
             "Map hashes compare Skia RGBA. Video hashes compare row 41 with JSMpeg after a 503.",
             "Markdown compares link, code, emphasis and disclosure semantics.",
             "TimerCard compares React and Wasm callbacks. The DOM harness supplies native dialog cancel behavior for Escape.",
+            "Hash destinations, document titles and embedded Wi-Fi bypass use simulated network status. Hidden conditional routes stay open.",
+            "Node UI probes unavailable camera and quirks. Rust bounds log reads and retries the short fixture. These request differences are asserted separately.",
             "Cache, consent, polling and standalone reconnect checks exercise Rust only.",
         ],
     }

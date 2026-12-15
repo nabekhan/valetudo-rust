@@ -156,6 +156,7 @@ def discover(original):
     # recovered store alone cannot certify individual event callbacks.
     for name, path, token in [
         ('clock', 'scheduler/Scheduler.js', 'evaluateTimers() {'),
+        ('updater_jobs', 'updater/Updater.js', 'triggerCheck(force) {'),
         ('recovery', 'PhoenixManager.js', 'restoreState() {'),
         ('miio', 'miio/RetryWrapper.js', 'sendMessageHelper(msg, options) {'),
         ('mqtt_publish', 'mqtt/MqttController.js', 'async publish(topic, message, options) {'),

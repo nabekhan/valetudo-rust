@@ -15,7 +15,10 @@ VARIANTS = ("armv7", "armv7-lowmem", "aarch64")
 
 def checksum(path):
     with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+        h = hashlib.sha256()
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+        return h.hexdigest()
 
 
 def pack(variant):
@@ -36,6 +39,36 @@ def pack(variant):
     return {raw.name: checksum(raw), packed.name: checksum(packed)}
 
 
+def missing_asset(name):
+    print(f"Missing release binary {name}", file=sys.stderr)
+
+
+def manifest(folder, version, epoch, *, nightly=None, warn=missing_asset):
+    """Build an inventory even for a partial local build. Packaging requires all six."""
+    sums = {}
+    for variant in VARIANTS:
+        for suffix in ("", ".upx"):
+            name = f"valetudo-{variant}{suffix}"
+            try:
+                sums[name] = checksum(folder / name)
+            except FileNotFoundError:
+                warn(name)
+    stamp = datetime.fromtimestamp(epoch, timezone.utc)
+    result = {
+        "version": nightly or version,
+        "timestamp": stamp.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+        "sha256sums": sums,
+    }
+    if nightly:
+        try:
+            result["changelog"] = (
+                (folder / "changelog_nightly.md").read_bytes().decode()
+            )
+        except FileNotFoundError:
+            pass
+    return result
+
+
 def main():
     index = json.loads((DIST / "valetudo-release.json").read_text())
     expected = {
@@ -52,18 +85,22 @@ def main():
     assets = {}
     for variant in VARIANTS:
         assets.update(pack(variant))
-    stamp = datetime.fromtimestamp(int(os.environ["SOURCE_DATE_EPOCH"]), timezone.utc)
-    manifest = {
-        "version": index["version"],
-        "timestamp": stamp.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
-        "sha256sums": assets,
-    }
+    nightly = (
+        os.environ["VALETUDO_REVISION"]
+        if os.environ.get("VALETUDO_NIGHTLY") == "1"
+        else None
+    )
+    release = manifest(
+        DIST, index["version"], int(os.environ["SOURCE_DATE_EPOCH"]), nightly=nightly
+    )
+    if release["sha256sums"] != assets or len(assets) != 6:
+        raise ValueError("Missing or changed release assets")
     with tempfile.TemporaryDirectory(dir=DIST) as folder:
         for name, data in [
             ("valetudo.openapi.schema.json", schema.read_bytes()),
             (
                 "valetudo_release_manifest.json",
-                json.dumps(manifest, indent=2, sort_keys=True).encode(),
+                json.dumps(release, indent=2, sort_keys=True).encode(),
             ),
         ]:
             path = Path(folder) / name

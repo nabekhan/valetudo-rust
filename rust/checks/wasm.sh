@@ -18,6 +18,8 @@ node tests/video-reference.mjs --check
 # These comparisons observe real simulator ticks. Keep them sequential.
 for profile in desktop mobile; do
     node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile"
+    node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" navigation
+    node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" provision
 done
 sh tests/dom/run.sh
 node tests/dom/device.mjs directVideo

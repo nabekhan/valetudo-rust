@@ -235,6 +235,8 @@ python3 -B rust/checks/browser_vendor.py --package
   node tests/video-reference.mjs --check
   for profile in desktop mobile; do
     node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile"
+    node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" navigation
+    node --disallow-code-generation-from-strings --frozen-intrinsics tests/dom/compare.mjs "$profile" provision
   done
   sh tests/dom/run.sh
   node tests/dom/schedule-simulator.mjs scheduled

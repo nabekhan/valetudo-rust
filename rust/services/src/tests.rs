@@ -108,6 +108,7 @@ fn invalid_input_is_backed_up_and_cannot_overwrite_an_existing_backup() {
     assert_eq!(std::fs::read(&backup).unwrap(), b"invalid");
     std::fs::write(&path, b"another invalid file").unwrap();
     assert!(Services::new(&path).is_err());
+    assert_eq!(std::fs::read(&path).unwrap(), b"another invalid file");
     assert_eq!(std::fs::read(&backup).unwrap(), b"invalid");
 }
 
@@ -811,3 +812,6 @@ fn fallback_mqtt_redacts_private_json_and_restores_absent_fields() {
     assert_eq!(svc.request_http("PUT", route, &public).unwrap().0, 200);
     assert_eq!(svc.config()["mqtt"], settings);
 }
+
+#[cfg(unix)]
+mod updater_jobs;

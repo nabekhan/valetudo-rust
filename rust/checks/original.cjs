@@ -86,4 +86,26 @@ if (process.argv.includes("--media")) {
     this.registerCapability(new Images({robot:this,fileFormat:"jpg",dimensions:{width:672,height:504}}));
   };
 }
+if (process.argv.includes("--shutdown-trace")) {
+  const assert = require("node:assert/strict");
+  const trace = [];
+  // Keep original implementations. Observe successful teardown and actual
+  // cleanup of the scheduler and all four subscription sets.
+  for (const name of ["scheduler/Scheduler", "webserver/RobotRouter", "webserver/ValetudoRouter"]) {
+    const proto = require("../../backend/lib/" + name).prototype;
+    const shutdown = proto.shutdown;
+    proto.shutdown = function (...args) {
+      const timer = this.timerEvaluationInterval;
+      if (timer) assert.equal(timer._destroyed, false);
+      const result = shutdown.apply(this,args);
+      if (name === "scheduler/Scheduler") assert.equal(timer._destroyed, true);
+      else for (const hub of Object.values(this.sseHubs)) assert.equal(hub.clients.size, 0);
+      trace.push(name);
+      return result;
+    };
+  }
+  process.on("exit",code => {
+    fs.writeFileSync(path.join(tmp,"..","shutdown.json"),JSON.stringify({code,trace}));
+  });
+}
 require("../../backend/index.js");

@@ -10,5 +10,5 @@ test -f "$out/dist/valetudo-release.json"
 export VALETUDO_REVISION=$(git rev-parse HEAD)
 export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
 docker run --rm --network none -v "$PWD:/src:ro" -v "$out/dist:/build/dist" \
-    -v "$VALETUDO_UPX:/tools/upx:ro" -e VALETUDO_REVISION -e SOURCE_DATE_EPOCH \
+    -v "$VALETUDO_UPX:/tools/upx:ro" -e VALETUDO_REVISION -e SOURCE_DATE_EPOCH -e VALETUDO_NIGHTLY \
     valetudo-targets:local python3 -B rust/checks/release_assets.py

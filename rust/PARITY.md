@@ -213,8 +213,10 @@ same files first. Then collect all observations into a fresh journal.
 
 ```sh
 target=rust/app/target
+python3 -B rust/checks/cloud_routes.py
+python3 -B rust/checks/web_routes.py
 python3 -B rust/checks/service_routes.py
-python3 -B rust/checks/sweep.py "$target/services.json" "$target/models.json" "$target/traces.json" \
+python3 -B rust/checks/sweep.py "$target/cloud.json" "$target/web.json" "$target/services.json" "$target/models.json" "$target/traces.json" \
   "$target/hunt-40217.json" "$target/hunt-40218.json" rust/browser/target/browser.json
 python3 -B rust/checks/parity.py matrix --state "$target/combined.json"
 python3 -B rust/checks/parity.py observe --state "$target/combined.json" --observations "$target/sweep.json"
@@ -246,3 +248,36 @@ native byte budget. Both accept a new value at 1 MiB and reject it one
 byte above. Queue accounting differs across transports. The native
 8 MiB packet ceiling remains in force. The replay does not establish
 identical buffering under arbitrary load.
+
+The cloud replay drives real Express handlers and native routers with
+synthetic registration, map, voice and upload requests. HTTPS, firmware
+and MQTT transports are local test doubles in that replay. Web checks
+use disposable loopback servers. The SSDP comparison uses one synthetic
+identity. Runtime info checks validate types, common fields and native
+environment redaction. CPU counters differ across operating systems.
+
+The stream replay compares first predictions, subsequent map reads,
+updater warnings for known actions, explicit attribute notifications,
+oldest-client eviction, heartbeats and shutdown. An injected notification
+exercises the original attribute listener because its mock fan setter
+changes an object in place. The native simulator sends an extra event
+without that injection. Unknown updater action values stay out of native logs.
+
+The updater replay controls asynchronous job completion and the expiry
+callback. It checks rejected transitions, errors, progress, staged-file
+cleanup and provider changes without installation. The MQTT error replay
+uses two refused connections and two protocol errors. Compare counters
+and state after peer closure and resumption. The report retains the earlier
+state difference in `transportDifferences`. Rust closes the transport when
+its client library rejects the input. The JavaScript client may remain
+disconnected, ready or alert until the peer closes. The replay checks both resumed and reset sessions.
+The original resubscribes twice to the same eleven topics after session
+loss. Native subscriptions cover those topics once. If disabled during
+an outage, the reference tries to reconnect while Rust stays disconnected.
+The report keeps this observation in `disableDuringOutage`.
+
+The configuration collision test runs entirely in a temporary directory.
+The reference replaces the first backup on a second invalid input. The
+native service preserves that backup and rejects the second recovery.
+The standalone and device executables refuse malformed settings without
+resetting authentication or overwriting the backup.

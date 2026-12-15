@@ -34,6 +34,23 @@ child.spawn = (tool,args) => {
 };
 const {PresetSelectionCapability, ValetudoBasedCapability} = require("../../../backend/lib/core/capabilities");
 const Router = require("../../../backend/lib/webserver/CapabilitiesRouter");
+// Observe the exact prototype that initialized the requested capability.
+// A base properties registration alone does not exercise an abstract method.
+const mounted=new WeakMap();
+const handlers=require("../../../backend/lib/webserver/capabilityRouters");
+const base=require("../../../backend/lib/webserver/capabilityRouters/CapabilityRouter");
+for (const [file,handler] of Object.entries({...handlers,CapabilityRouter:base})) {
+    for (const method of ["preInit","initRoutes"]) {
+        if(!Object.hasOwn(handler.prototype,method))continue;
+        const invoke=handler.prototype[method];
+        handler.prototype[method]=function(...args){
+            const result=invoke.apply(this,args);
+            if(!mounted.has(this.capability))mounted.set(this.capability,[]);
+            mounted.get(this.capability).push([file,method]);
+            return result;
+        };
+    }
+}
 const Packet = require("../../../backend/lib/msmart/MSmartPacket");
 const logger = require("../../../backend/lib/Logger");
 logger.warn = logger.info = logger.error = () => {};
@@ -202,7 +219,9 @@ async function run({model,mode,name,method,resource,body,variant,operations}) {
         router({method,url,path:url,body},res,err=>err?reject(err):resolve(null));
     });
     assert.equal(pending,undefined);
-    return copy({bases,before,wire,result,host,calls,after:robot.state.attributes,mapUpdates});
+    const hooks=mounted.get(capability)??[];
+    assert.deepEqual(hooks.map(h=>h[1]),capability?["preInit","initRoutes"]:[]);
+    return copy({hooks,bases,before,wire,result,host,calls,after:robot.state.attributes,mapUpdates});
 }
 (async ()=>{
     // The original distributes a universal registry. Scope the factory to
